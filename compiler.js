@@ -118,14 +118,14 @@ class FunctionOverloadManager {
 			
 			if (fn.signature.matchesInput(inputTypes)) return fn
 		}
-		throw new Error(`overload ${name} not found for "${inputTypes.map(a=>a??"undefined")}"`)
-	}
-	print() {
-		return Array.from(this.functions)	
-			.map(([name, overloads]) => 
-				name + "\n" + overloads.map(o => "  " + o.signature.print()).join("\n")
-			).join("\n\n");
-	}
+	throw new Error(`overload ${name} not found for "${inputTypes.map(a=>a??"undefined")}"`)
+}
+print() {
+	return Array.from(this.functions)	
+	.map(([name, overloads]) => 
+		name + "\n" + overloads.map(o => "  " + o.signature.print()).join("\n")
+		).join("\n\n");
+}
 
 }
 
@@ -207,6 +207,7 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 	
 	// Predeclare variables used inside switch cases
 	let localContext, argTypes, fn;
+	printErrors(err)
 	
 	try {
 		switch (ast.type) {
@@ -239,7 +240,7 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			
 		case "CallExpression":
 			ast.args.forEach(arg => inferTypes(arg, context, err, globalSet, internMap));
-			argTypes = ast.args.map(a => a.valueType || "undefined");
+			argTypes = ast.args.map(a => a?.valueType);
 			
 			try {
 				const fnOverload = overloadManager.find(ast.name, argTypes);
@@ -255,14 +256,13 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			break;
 			
 		case "CastExpression":
-			inferTypes(ast.expr, localContext, err, globalSet, internMap)
-			if (ast.type == "Literal"){
+			inferTypes(ast.expr, context, err, globalSet, internMap)
+			if (ast.expr.type == "Literal"){
 				ast.type = "Literal"
-				ast.value = value
-				ast.returnType = ast.returnType
+				ast.value = ast.expr.value
 				break
 			}
-			ast.function = overloadManager.find(ast.returnType.replace("*", "_ptr"), [ast.expr.valueType])
+			ast.function = overloadManager.find("cast_"+ast.returnType.replace("*", "_ptr"), [ast.expr.valueType])
 			ast.valueType = ast.returnType;
 			break
 			
@@ -271,21 +271,23 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			break;
 			
 		case "Identifier":
+			console.log(ast.name in context, ast.name, Object.keys(context));
 			if (ast.name in context) {
 				ast.valueType = context[ast.name];
-			} else if (globalSet.has(ast.name)) {
-				ast.valueType = globalSet.get(ast.name);
-			} else {
-				err.push({
-					error: `Identifier '${ast.name}' not found`,
-					name: ast.name,
-					context: { ...context },
-					pos: ast.pos,
-					node: ast
-				});
+				break;
 			}
-			break;
-			
+			if (globalSet.has(ast.name)) {
+				ast.valueType = globalSet.get(ast.name);
+				break;
+			}
+			err.push({
+				error: `Identifier '${ast.name}' not found`,
+				name: ast.name,
+				context: { ...context },
+				pos: ast.pos,
+				node: ast
+			});
+
 		case "BinaryExpression":
 			inferTypes(ast.left, context, err, globalSet, internMap);
 			inferTypes(ast.right, context, err, globalSet, internMap);
@@ -297,7 +299,7 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			} 
 			if (!ast.left.valueType || !ast.right.valueType) {
 				err.push({
-					error: "BinaryExpression operand missing type",
+					error: "BinaryExpression " + ast.operator + " operand missing type",
 					left: ast.left,
 					right: ast.right,
 					operator: ast.operator,
@@ -315,7 +317,7 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			ast.valueType = fn.signature.out;
 			if (!fn) {
 				err.push({
-					error: `No operator '${ast.operator}' for [${ast.left.valueType}, ${ast.right.valueType}]`,
+					err: `No operator '${ast.operator}' for [${ast.left.valueType}, ${ast.right.valueType}]`,
 					pos: ast.pos
 				});
 			}
@@ -323,13 +325,13 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			
 		case "UnaryExpression":
 			if (!ast.expr) {
-				err.push({ error: "UnaryExpression missing operand", operator: ast.operator, pos: ast.pos });
+				err.push({ err: "UnaryExpression missing operand", operator: ast.operator, pos: ast.pos });
 				break;
 			}
 			inferTypes(ast.expr, context, err, globalSet, internMap);
 			fn = overloadManager.find(ast.operator, [ast.expr.valueType])
 			if (!fn) {
-				err.push({ error: "no overload for " + ast.expr.valueType })
+				err.push({ err: "no overload for " + ast.expr.valueType })
 			}
 			ast.function = fn
 			ast.valueType = ast.expr.valueType;
@@ -358,17 +360,18 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 				ast.valueType = ast.returnType;
 			}
 			context[ast.name] = ast.valueType;
+			console.log(ast.name, ast.pos.line + ":" + ast.pos.col, context)
 			break;
 			
 		case "IfStatement":
 			inferTypes(ast.condition, context, err, globalSet, internMap);
-			ast.consequent.forEach(stmt => inferTypes(stmt, context, err, globalSet, internMap));
-			ast.alternate?.forEach(stmt => inferTypes(stmt, context, err, globalSet, internMap));
+			ast.consequent.forEach(stmt => inferTypes(stmt, { ...context }, err, globalSet, internMap));
+			ast.alternate?.forEach(stmt => inferTypes(stmt, { ...context }, err, globalSet, internMap));
 			break;
 			
 		case "WhileStatement":
 			inferTypes(ast.condition, context, err, globalSet, internMap);
-			ast.body.forEach(stmt => inferTypes(stmt, context, err, globalSet, internMap));
+			ast.body.forEach(stmt => inferTypes(stmt, { ...context }, err, globalSet, internMap));
 			break;
 			
 		case "ReturnStatement":
@@ -387,12 +390,9 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			ast.valueType = "i8*";
 			internMap.str.addStr(ast.value)
 			break;
-		case "StringLiteral":
-			ast.valueType = "u8*";
-			break;
 		default:
 			err.push({
-				error: `Unhandled AST node type: ${ast.type}`,
+				err: `Unhandled AST node type: ${ast.type}`,
 				node: ast,
 				pos: ast.pos
 			});
@@ -400,7 +400,7 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 		}
 	} catch (e) {
 		err.push({
-			error: "Exception during inference",
+			err: "Exception during inference",
 			details: e.message,
 			e,
 			node: ast,
@@ -421,6 +421,34 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 }
 // --- Compilation ---
 
+
+function stringifyWithCircularPaths(obj, space = 2) {
+    const seen = new WeakMap();
+
+    function recurse(value, path) {
+        if (typeof value === 'object' && value !== null) {
+            if (seen.has(value)) {
+                return `[Circular -> ${seen.get(value)}]`;
+            }
+            seen.set(value, path);
+
+            if (Array.isArray(value)) {
+                return value.map((v, i) => recurse(v, `${path}[${i}]`));
+            } else {
+                const out = {};
+                for (const k of Object.keys(value)) {
+                    out[k] = recurse(value[k], `${path}.${k}`);
+                }
+                return out;
+            }
+        }
+        return value;
+    }
+
+    return JSON.stringify(recurse(obj, 'root'), null, space);
+}
+
+
 function compile(ast) {
 	const globals = new Map();
 	const internMap = { str: new StringInterner() }
@@ -428,6 +456,7 @@ function compile(ast) {
 	
 	let err = inferTypes(ast, {}, [], globals, internMap);
 	internMap.str.compile(24) //offset=24
+	console.log(stringifyWithCircularPaths(ast, 4))
 	console.warn(printErrors(err))
 	let output = [];
 	
@@ -445,72 +474,113 @@ function compile(ast) {
 	
 }
 
+
+function toWatCType(type) {
+    if (!type) throw new Error("toWatCType called with undefined type");
+
+    // Pointers always become i32
+    if (type.includes("*")) return "i32";
+
+    // Promote all integer/floating types to WebAssembly types
+    switch (type) {
+        case "i8":
+        case "u8":
+        case "i16":
+        case "u16":
+        case "i32":
+        case "u32":
+            return "i32";
+        case "i64":
+        case "u64":
+            return "i64";
+        case "f32":
+            return "f32";
+        case "f64":
+            return "f64";
+        case "void":
+            return "void";
+        default:
+            throw new Error(`toWatCType: unsupported type '${type}'`);
+    }
+}
+
+function funcToWatCName(fnNode) {
+    let retType, paramTypes;
+
+    // Native or inline
+    if (fnNode?.signature) {
+        retType = fnNode.signature.out;
+        paramTypes = fnNode.signature.inp || [];
+    } else if (fnNode?.params) {
+        // AST function (including imports)
+        retType = fnNode.returnType || "void";
+        paramTypes = fnNode.params.map(p => p.paramType);
+    } else {
+        throw new Error("funcToWatCName got invalid AST node: " + JSON.stringify(fnNode));
+    }
+
+    const mangledRet = retType.replace(/\*/g, "_ptr");
+    const mangledParams = paramTypes.map(t => t.replace(/\*/g, "_ptr")).join("_");
+
+    return `${fnNode.name}@${mangledRet}__${mangledParams}`;
+}
+
+
 function compileFunction(fnNode, globalSet, internMap) {
-	const name = fnNode.name;
-	const ret = fnNode.returnType || "void";
-	const params = fnNode.params.map(p => `${p.paramType} ${p.name}`).join(" ");
-	const paramTypes = fnNode.params.map(p => p.paramType)
-	const isInline = fnNode.modifiers?.includes("inline") || false;
-	const isNative = fnNode.modifiers?.includes("native") || false;
-	const isExport = fnNode.modifiers?.includes("export") || false;
-	const isImport = fnNode.modifiers?.includes("import") || false;
-	const isStart = fnNode.modifiers?.includes("startup") || false;
-	const isFirstStart = fnNode.modifiers?.includes("startup") || false;
-	
-	const isVoid = fnNode.returnType == "void";
-	const localSet = new Map()
-	let exp = "";
-	if (isExport) exp += fnNode.export ?
-`export func ${name}_${paramTypes.join("_")} "${fnNode.export}"\n` :
-`export func ${name}_${paramTypes.join("_")} "${name}"\n`;
-if (isStart) exp += `export func ${name}_${paramTypes.join("_")} "startup.after.${name}_${paramTypes.join("_")}"\n`
-	if (isFirstStart) exp += `export func ${name}_${paramTypes.join("_")} "startup.before.${name}_${paramTypes.join("_")}"\n`
+    const mangledName = funcToWatCName(fnNode);
+    const retType = toWatCType(fnNode.returnType || "void");
 
-		if (isImport) return `import "${fnNode.module}" "${fnNode.path}" func ${name}_${paramTypes.join("_")} ${ret} (${paramTypes.join(" ")})\n${exp}`
-	if (isInline && !isExport) return ""; // Inline functions have no separate code block
+    const isInline = fnNode.modifiers.includes("inline") || false;
+    const isNative = fnNode.modifiers.includes("native") || false;
+    const isExport = fnNode.modifiers.includes("export") || false;
+    const isImport = fnNode.modifiers.includes("import") || false;
 
-if (isNative) {
-	const paramNames = fnNode.params.map(p => p.name);
+    let exp = "";
+    if (isExport) {
+        const exportName = fnNode.export || fnNode.name;
+        exp += `export func ${mangledName} "${exportName}"\n`;
+    }
 
-	const bodyStr = fnNode.body.source.map(token => {
-		if (paramNames.includes(token)) {
-			return `local.get ${token}`;
-		} else {
-			return token;
-		}
-	}).join("\n");
+    if (isImport) {
+    	const params = fnNode.params.map((p, i) => `${toWatCType(p.paramType)}`).join(" ");
+        return `import "${fnNode.module}" "${fnNode.path}" func ${mangledName} ${retType} (${params})\n${exp}`;
+    }
+   	const params = fnNode.params.map((p, i) => `${toWatCType(p.paramType)} ${p.name}`).join(" ");
 
-	return `func ${name}_${paramTypes.join("_")} ${ret} (${params})\n${bodyStr}\nend\n${exp}`;
-} else {
-	const localSet = new Map();
-	fnNode.params.forEach((p, i) => localSet.set(p.name, p.paramType));
-	if (!isVoid) {
-		localSet.set("__return_value__", fnNode.returnType)
-	}
-	let body = [];
-	for (const stmt of fnNode.body) {
-		body.push(...compileStatement(stmt, localSet, globalSet, 0, internMap));
-	}
+    if (isInline && !isExport) return ""; // Inline functions have no code block
 
-	const paramNames = fnNode.params.map(p => p.name);
-	const locals = [...localSet.entries()].filter(([name, type]) => !paramNames.includes(name));
+    if (isNative) {
+        const paramNames = fnNode.params.map(p => p.name);
+        const bodyStr = fnNode.body.source.map(token => {
+            return paramNames.includes(token) ? `local.get ${token}` : token;
+        }).join("\n");
 
-	const localDecls = locals.map(([name, type]) => `local ${type} ${name}`).join("\n");
-	return `;;###### ${
-		fnNode.modifiers.join(" ")
-		}${fnNode.modifiers.length>0?" ":""
-	} ${fnNode.returnType} ${fnNode.name}(${params}) {\n` +
-`func ${name}_${paramTypes.join("_")} ${ret} (${params})\n` +
-`${localDecls}\n` +
-(isVoid ? "" : "block void\n") +
-`    ${body.flat(Infinity).join("\n    ")}\n` +
-(isVoid ? "" : `end\nlocal.get __return_value__\n`) +
-";;###### }\n" +
-`end\n` +
-exp;
+        return `func ${mangledName} ${retType} (${params})\n${bodyStr}\nend\n${exp}`;
+    } else {
+        const localSet = new Map();
+        fnNode.params.forEach((p, i) => localSet.set(p.name, p.paramType));
+        if (retType !== "void") localSet.set("__return_value__", fnNode.returnType);
+
+        let body = [];
+        for (const stmt of fnNode.body) {
+            body.push(...compileStatement(stmt, localSet, globalSet, 0, internMap));
+        }
+
+        const paramNames = fnNode.params.map(p => p.name);
+        const locals = [...localSet.entries()].filter(([name, _]) => !paramNames.includes(name));
+        const localDecls = locals.map(([name, type]) => `local ${toWatCType(type)} ${name}`).join("\n");
+
+        return `;;###### ${fnNode.modifiers.join(" ")} ${fnNode.returnType} ${fnNode.name}(${params}) {\n` +
+            `func ${mangledName} ${retType} (${params})\n` +
+            `${localDecls}\n` +
+            (retType !== "void" ? "block void\n" : "") +
+            `    ${body.flat(Infinity).join("\n    ")}\n` +
+            (retType !== "void" ? `end\nlocal.get __return_value__\n` : "") +
+            ";;###### }\nend\n" +
+            exp;
+    }
 }
 
-}
 
 function compileStatement(stmt, localSet, globalSet, depth, internMap) {
 	switch (stmt.type) {
@@ -602,58 +672,45 @@ default:
 }
 
 function compileFunctionCall(callExpr, localSet, globalSet, drop = false, internMap) {
-	const fn = callExpr.function
-	// Compile all argument expressions once  
-	const argsCode = callExpr.args.map(arg => compileExpression(arg, localSet, globalSet, internMap));
-	let body = [];
-	// Handle inline functions  
-	console.log(overloadManager.print())
-	if (fn.inline) {
-		// --- Native inline function ---  
-		if (fn.native) {
-			const paramNames = fn.paramNames;
-			body = fn.body.source.map(token => {
-				const trimmed = token.trim();
-				const index = paramNames.indexOf(trimmed);
-				if (index !== -1) {
-					return argsCode[index];
-				}
-				return [token];
-			}).flat(2);
-		} else {
-			// Create temporary local names for each argument  
-			const tempArgNames = callExpr.args.map((_, i) => `__arg_${i}`);
-			const paramTypes = fn.signature.inp;
-			
-			// Compile each argument once and store it into a temp local  
-			for (let i = 0; i < tempArgNames.length; i++) {
-				localSet.set(tempArgNames[i], paramTypes[i]);
-				body.push(...compileExpression(callExpr.args[i], localSet, globalSet, internMap), `local.set ${tempArgNames[i]}`);
-			}
-			
-			const paramMap = {};
-			if (fn.paramNames) {
-				for (let i = 0; i < fn.paramNames.length; i++) {
-					paramMap[fn.paramNames[i]] = tempArgNames[i];
-				}
-			}
-			
-			// Compile each statement in the function body with locals remapped  
-			for (const s of fn.body) {
-				const remapped = remapLocals(s, name => paramMap[name] || `__inline_${fn.name}_${name}`);
-				body.push(...compileStatement(remapped, localSet, globalSet, 0, internMap));
-			}
-		}
-	} else {
-		// --- Regular (non-inline) function call ---  
-		body = [...argsCode.flat(Infinity), `call ${fn.name}_${fn.signature.inp.join("_")}`]
-	}
-	if (drop && fn.signature.out != "void") {
-		body.push("drop")
-	}
-	return body.map(e => "    " + e);
-	
+    const fn = callExpr.function;
+    const mangledName = funcToWatCName(fn);
+    const argsCode = callExpr.args.map(arg => compileExpression(arg, localSet, globalSet, internMap));
+
+    let body = [];
+
+    if (fn.inline) {
+        // Inline functions: replace params with compiled args
+        if (fn.native) {
+            const paramNames = fn.paramNames;
+            body = fn.body.source.map(token => {
+                const idx = paramNames.indexOf(token.trim());
+                return idx !== -1 ? argsCode[idx] : [token];
+            }).flat(2);
+        } else {
+            // Non-native inline
+            const tempArgNames = callExpr.args.map((_, i) => `__arg_${i}`);
+            fn.params.forEach((p, i) => localSet.set(tempArgNames[i], p.paramType));
+            for (let i = 0; i < tempArgNames.length; i++) {
+                body.push(...compileExpression(callExpr.args[i], localSet, globalSet, internMap), `local.set ${tempArgNames[i]}`);
+            }
+            const paramMap = {};
+            if (fn.paramNames) {
+                fn.paramNames.forEach((n, i) => paramMap[n] = tempArgNames[i]);
+            }
+            for (const s of fn.body) {
+                const remapped = remapLocals(s, name => paramMap[name] || `__inline_${fn.name}_${name}`);
+                body.push(...compileStatement(remapped, localSet, globalSet, 0, internMap));
+            }
+        }
+    } else {
+        // Regular function call
+        body = [...argsCode.flat(Infinity), `call ${mangledName}`];
+    }
+
+    if (drop && fn.signature.out !== "void") body.push("drop");
+    return body.map(e => "    " + e);
 }
+
 
 function compileExpression(expr, localSet, globalSet, internMap) {
 	let local;
@@ -666,33 +723,33 @@ function compileExpression(expr, localSet, globalSet, internMap) {
 		return [
 				...compileFunctionCall({ name: "cast_"+expr.valueType.replace(/\*/g, "_ptr"), args: [expr.expr], function: expr.function },
 			localSet, globalSet, false, internMap),
-		].map(a => "    " + a);
-	case "StringLiteral":
-		return [`i32.const ${internMap.str.getOffset(expr.value)}`]
-	case "Identifier":
-		if (localSet.has(expr.name)) return [`local.get ${expr.name}`];
-		else return [`global.get ${expr.name}`];
-	case "BinaryExpression":
-		return [
-			...compileFunctionCall({ name: expr.operator, args: [expr.left, expr.right], function: expr.function },
-				localSet, globalSet, false, internMap),
-		].map(a => "    " + a);
-	case "UnaryExpression":
-		return [
-			...compileFunctionCall({ name: expr.operator, args: [expr.expr], function: expr.function },
-				localSet, globalSet, false, internMap)
-		].map(a => "    " + a);
+			].map(a => "    " + a);
+		case "StringLiteral":
+			return [`i32.const ${internMap.str.getOffset(expr.value)}`]
+		case "Identifier":
+			if (localSet.has(expr.name)) return [`local.get ${expr.name}`];
+			else return [`global.get ${expr.name}`];
+		case "BinaryExpression":
+			return [
+				...compileFunctionCall({ name: expr.operator, args: [expr.left, expr.right], function: expr.function },
+					localSet, globalSet, false, internMap),
+			].map(a => "    " + a);
+		case "UnaryExpression":
+			return [
+				...compileFunctionCall({ name: expr.operator, args: [expr.expr], function: expr.function },
+					localSet, globalSet, false, internMap)
+			].map(a => "    " + a);
 			
-	case "CallExpression":
-		return [
-			...compileFunctionCall(expr, localSet, globalSet, false, internMap)
-		].map(a => "    " + a)
-	default:
-		return [
-			`;; Unsupported expression: ${expr?.type}`
-		].map(a => "    " + a);
+		case "CallExpression":
+			return [
+				...compileFunctionCall(expr, localSet, globalSet, false, internMap)
+			].map(a => "    " + a)
+		default:
+			return [
+				`;; Unsupported expression: ${expr?.type}`
+			].map(a => "    " + a);
+		}
 	}
-}
 
 // Utility: Remap local variable names in statements (for inline expansion)
 	function remapLocals(stmt, remapFn) {
@@ -739,7 +796,7 @@ function compileExpression(expr, localSet, globalSet, internMap) {
 					body: stmt.body.map(s => remapLocals(s, remapFn)),
 				};
 			case "ReturnStatement":
-			return stmt.expr ? { ...stmt, expr: remapLocals(stmt.expr, remapFn) } : stmt;
+				return stmt.expr ? { ...stmt, expr: remapLocals(stmt.expr, remapFn) } : stmt;
 			default:
 			// Recursively remap other properties if object or array
 				const newStmt = { ...stmt };
@@ -754,28 +811,28 @@ function compileExpression(expr, localSet, globalSet, internMap) {
 			}
 		}
 
-function stringifyExpr(expr) {
-	if (!expr) return ""
-	switch (expr.type) {
-		case "Literal":
-			return expr.value;
+		function stringifyExpr(expr) {
+			if (!expr) return ""
+				switch (expr.type) {
+				case "Literal":
+					return expr.value;
 
-		case "Identifier":
-			return expr.name;
+				case "Identifier":
+					return expr.name;
 
-		case "UnaryExpression":
-			return `${stringifyExpr(expr.argument)}(${expr.operator})`;
+				case "UnaryExpression":
+					return `${stringifyExpr(expr.argument)}(${expr.operator})`;
 
-		case "BinaryExpression":
-			return `(${stringifyExpr(expr.left)} ${expr.operator} ${stringifyExpr(expr.right)})`;
+				case "BinaryExpression":
+					return `(${stringifyExpr(expr.left)} ${expr.operator} ${stringifyExpr(expr.right)})`;
 
-		case "CallExpression":
-			const args = expr.args.map(stringifyExpr).join(', ');
-			return `${expr.name}(${args})`;
+				case "CallExpression":
+					const args = expr.args.map(stringifyExpr).join(', ');
+					return `${expr.name}(${args})`;
 
-		default:
+				default:
 			return `/* unsupported expr: ${expr.type} */`;
-	}
-}
+				}
+			}
 
-module.exports = {compile}
+			module.exports = {compile}

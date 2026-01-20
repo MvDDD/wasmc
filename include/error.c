@@ -1,10 +1,10 @@
-import . void abort() from "abort";
-
+import . void abort() from "native.abort";
 
 export void throw(i8* strptr){
+	i8 char = 0;
 	while (1) {
-		i32 char = get_i8(strptr);
-		if (!char) { return; }
+		char = *(strptr);
+		if (!char) { break; }
 		write_stderr(char);
 		strptr += 1;
 	}

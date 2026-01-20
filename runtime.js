@@ -87,7 +87,7 @@ class RingBuffer extends TrueInstance {
 			.filter(b => typeof b === 'number')
 			.map(b => String.fromCharCode(b))
 			.join('');
-		console.log(chars); // Should print "hello world"
+		console.log(chars);
 	}
 	
 	flush() {
@@ -168,7 +168,6 @@ class WasmInstance extends TrueInstance {
 		}
 		let flat = flatObj(imports)
 		this._memory = flat.env.memory = new WebAssembly.Memory({ initial: 1 })
-		console.log(flat)
 		this.w = WebAssembly.instantiate(wasm, flat)
 	}
 	static fromFile(...a) {
@@ -202,8 +201,11 @@ class WasmInstance extends TrueInstance {
 			})
 			if (typeof this.i[key] == "function") {
 				target[key.split(".").at(-1)] = (function(...a) {
+					
 					console.log("calling " + key + " with " + a.join(" "))
-					this._dirtyMem = true;
+					
+					// every call into wasm invalidates the memorybuffers in js
+					this._dirtyMem = true; 
 					let result;
 					try {
 						result = this.i[key](...a)
@@ -214,12 +216,10 @@ class WasmInstance extends TrueInstance {
 						console.error(this.stderr.flush())
 					}
 					console.log("result: " + result)
-					document.getElementById("1").value = putMem(this._get(0, 256))
 					return result;
 				}).bind(this)
 			}
 		}
-		console.log(this)
 		for (const key in this.startup?.before ?? {}) {
 			const fn = this.startup[key];
 			if (typeof fn === 'function') fn();

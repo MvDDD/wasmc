@@ -44,7 +44,7 @@ function assemble(source) {
 			const [, mutability, type, name] = match;
 			globals.push({ name, type, mut: mutability === 'rw', init: 0 });
 		} else if (line.startsWith("import")) {
-			const match = line.trim().match(/import\s*\"([^\"]*)\"\s*\"([^\"]*)\"\s*func\s+([\w\d]+)\s+([\w\d]+)\s*\(([^\)]*)\)/);
+			const match = line.trim().match(/import\s*\"([^\"]*)\"\s*\"([^\"]*)\"\s*func\s+([\w\d@]+)\s+([\w\d]+)\s*\(([^\)]*)\)/);
 			if (!match) throw new Error("Invalid import line: '" + line + "'. expected 'import \"\<module\>\" \"\<path\>\" func <name> <returntype>(<typelist>)")
 			const [, mod, name, funcName, returnType, paramString] = match;
 			const paramTypes = paramString ? paramString.trim().split(/\s+/).filter(Boolean) : [];
@@ -63,7 +63,7 @@ function assemble(source) {
 			currentFunc.localTypes.push(...types);
 			currentFunc.localNames.push(...names);
 		} else if (line.startsWith("export")) {
-			const match = line.match(/^export\s+func\s+(\w+)\s+"([^"]+)"$/);
+			const match = line.match(/^export\s+func\s+([\w\d\@]+)\s+"([^"]+)"$/);
 			if (!match) throw new Error("Invalid export line: " + line);
 			const [, funcName, exportName] = match;
 			if (currentFunc && currentFunc.funcName === funcName) {

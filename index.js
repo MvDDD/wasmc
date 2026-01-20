@@ -23,8 +23,8 @@ let wasm;
 (async () => {
 	wasm = await WasmInstance.fromFile("main.c")
 	await wasm.start()
-	document.getElementById("0").value = wasm._0//putMem(wasm._get(0, 256))
+	//document.getElementById("0").value = wasm._0//putMem(wasm._get(0, 256))
     wasm.main()
-	document.getElementById("1").value = putMem(wasm._get(0, 256))
+	console.log(putMem(wasm._get(0, 256)))
 	console.log(wasm.stdout.flush())
 })();

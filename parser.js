@@ -47,12 +47,12 @@ const OPERATORS = {
 };
 
 const unary = ["!", "~", "-", "*", "&"]
-const keywords = [
-	"void", "return", "i32", "u32", "i64", "u64", "f32", "f64", "v128", "auto", "if", "elif", "else",
-	"inline", "export", "import", "from", "extern", "native", "noinline", "while", "for", "memory", "break", "as", "startup", "beforestartup"
-];
 const modifiers = ["inline", "export", "extern", "native", "startup", "beforestartup"]
 const types = ["u8", "i8", "u16", "i16", "i32", "u32", "i64", "u64", "f32", "f64", "v128", "void"]
+const keywords = [
+	...types, "void", "return", "auto", "if", "elif", "else",
+	"inline", "export", "import", "from", "extern", "native", "noinline", "while", "for", "memory", "break", "as", "startup", "beforestartup"
+];
 
 const symbols = [
 	"...", ">=", "<=", "=>", "->", "==", "!=", "&&", "||", "<<", ">>", "<<<", ">>>", "+=", "-=", "*=", "/=", "^=", "<<=", ">>=", ">>>=", "&=", "|=", "%=",
@@ -297,7 +297,6 @@ function tokenize(input) {
 class Parser {
 	constructor(tokens) {
 		this.tokens = tokens;
-		console.log(tokens)
 		this.pos = 0;
 	}
 	
@@ -391,13 +390,13 @@ class Parser {
 		}
 		this.consume("symbol", ";");
 		
-		let module, path;
+		let m="", path="";
 		if (isNative) {
 			const t = p.split(".");
-			module = t[0];
+			m = t[0];
 			path = t.slice(1).join(".");
 		} else {
-			module = "env";
+			m = "env";
 			path = p;
 		}
 		params = params.filter(Boolean)
@@ -407,7 +406,7 @@ class Parser {
 			returnType,
 			name,
 			params,
-			module,
+			module:m,
 			path,
 			body: [],
 			pos: origin.pos
@@ -530,7 +529,6 @@ class Parser {
 			const token = this.peek();
 			if (!token || (token.type === "symbol" && token.value === ")")) break;
 			const paramType = this.parseType();
-			console.log(paramType)
 			const paramName = this.consume("identifier");
 			params.push({ type: "Parameter", name: paramName.value, paramType });
 			
@@ -572,12 +570,13 @@ class Parser {
 					return this.parseReturn();
 				default:
 					// Possibly variable declaration
-					if (["i32", "i64", "f32", "f64"].includes(token.value)) {
+					if (types.includes(token.value)) {
 						return this.parseVarDecl();
 					}
 					break;
 			}
 		}
+		
 		
 		if (token.type === "identifier") {
 			const next = this.peek(1);

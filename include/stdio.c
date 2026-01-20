@@ -1,6 +1,6 @@
-import . void write_stdin(i32) from "stdin.write";
-import . void write_stdout(i32) from "stdout.write";
-import . void write_stderr(i32) from "stderr.write";
+import . void write_stdin(i32) from "native.stdin.write";
+import . void write_stdout(i32) from "native.stdout.write";
+import . void write_stderr(i32) from "native.stderr.write";
 /*
 export void putch(i32 buffer, i32 char) {
 	if (buffer == 0) {
