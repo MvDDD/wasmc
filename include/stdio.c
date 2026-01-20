@@ -1,6 +1,11 @@
-import . void write_stdin(i32) from "native.stdin.write";
-import . void write_stdout(i32) from "native.stdout.write";
-import . void write_stderr(i32) from "native.stderr.write";
+import . void write_stdin(i8) from "native.stdin.write";  import . void write_stdout(i8) from "native.stdout.write";  import . void write_stderr(i8) from "native.stderr.write";
+import . void write_stdin(u8) from "native.stdin.write";  import . void write_stdout(u8) from "native.stdout.write";  import . void write_stderr(u8) from "native.stderr.write";
+import . void write_stdin(i16) from "native.stdin.write"; import . void write_stdout(i16) from "native.stdout.write"; import . void write_stderr(i16) from "native.stderr.write";
+import . void write_stdin(u16) from "native.stdin.write"; import . void write_stdout(u16) from "native.stdout.write"; import . void write_stderr(u16) from "native.stderr.write";
+import . void write_stdin(i32) from "native.stdin.write"; import . void write_stdout(i32) from "native.stdout.write"; import . void write_stderr(i32) from "native.stderr.write";
+import . void write_stdin(u32) from "native.stdin.write"; import . void write_stdout(u32) from "native.stdout.write"; import . void write_stderr(u32) from "native.stderr.write";
+import . void write_stdin(i64) from "native.stdin.write"; import . void write_stdout(i64) from "native.stdout.write"; import . void write_stderr(i64) from "native.stderr.write";
+import . void write_stdin(u64) from "native.stdin.write"; import . void write_stdout(u64) from "native.stdout.write"; import . void write_stderr(u64) from "native.stderr.write";
 /*
 export void putch(i32 buffer, i32 char) {
 	if (buffer == 0) {
