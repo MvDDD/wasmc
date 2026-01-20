@@ -165,9 +165,10 @@ export i32 realloc(i32 ptr, i32 new_size) {
     i32 curr_size = *((i32 *)(block)); // size of current block including header
     i32 total_new_size = (new_size + 16 + 15) & -16; // aligned total block size
     
+    i32 remaining = 0;
     if (total_new_size <= curr_size) {
         // Optional: split block if leftover space >= 32
-        i32 remaining = curr_size - total_new_size;
+        remaining = curr_size - total_new_size;
         if (remaining >= 32) {
             // Shrink current block
             set((i32 *)(block), total_new_size);

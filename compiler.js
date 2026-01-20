@@ -1,3 +1,5 @@
+fs = require("fs");
+
 // --- Signature and FunctionOverload management ---
 
 class StringInterner {
@@ -317,7 +319,7 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			ast.valueType = fn.signature.out;
 			if (!fn) {
 				err.push({
-					err: `No operator '${ast.operator}' for [${ast.left.valueType}, ${ast.right.valueType}]`,
+					error: `No operator '${ast.operator}' for [${ast.left.valueType}, ${ast.right.valueType}]`,
 					pos: ast.pos
 				});
 			}
@@ -325,7 +327,7 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			
 		case "UnaryExpression":
 			if (!ast.expr) {
-				err.push({ err: "UnaryExpression missing operand", operator: ast.operator, pos: ast.pos });
+				err.push({ error: "UnaryExpression missing operand", operator: ast.operator, pos: ast.pos });
 				break;
 			}
 			inferTypes(ast.expr, context, err, globalSet, internMap);
@@ -365,13 +367,13 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			
 		case "IfStatement":
 			inferTypes(ast.condition, context, err, globalSet, internMap);
-			ast.consequent.forEach(stmt => inferTypes(stmt, { ...context }, err, globalSet, internMap));
-			ast.alternate?.forEach(stmt => inferTypes(stmt, { ...context }, err, globalSet, internMap));
+			ast.consequent.forEach(stmt => inferTypes(stmt, context, err, globalSet, internMap));
+			ast.alternate?.forEach(stmt => inferTypes(stmt, context, err, globalSet, internMap));
 			break;
 			
 		case "WhileStatement":
 			inferTypes(ast.condition, context, err, globalSet, internMap);
-			ast.body.forEach(stmt => inferTypes(stmt, { ...context }, err, globalSet, internMap));
+			ast.body.forEach(stmt => inferTypes(stmt, context, err, globalSet, internMap));
 			break;
 			
 		case "ReturnStatement":
@@ -392,7 +394,7 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			break;
 		default:
 			err.push({
-				err: `Unhandled AST node type: ${ast.type}`,
+				error: `Unhandled AST node type: ${ast.type}`,
 				node: ast,
 				pos: ast.pos
 			});
@@ -400,7 +402,7 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 		}
 	} catch (e) {
 		err.push({
-			err: "Exception during inference",
+			error: "Exception during inference",
 			details: e.message,
 			e,
 			node: ast,
@@ -420,7 +422,6 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 	return err
 }
 // --- Compilation ---
-
 
 function stringifyWithCircularPaths(obj, space = 2) {
     const seen = new WeakMap();
@@ -456,7 +457,7 @@ function compile(ast) {
 	
 	let err = inferTypes(ast, {}, [], globals, internMap);
 	internMap.str.compile(24) //offset=24
-	console.log(stringifyWithCircularPaths(ast, 4))
+	fs.writeFileSync("tokenstream.json", stringifyWithCircularPaths(ast, 4))
 	console.warn(printErrors(err))
 	let output = [];
 	
