@@ -44,14 +44,15 @@ function assemble(source) {
 			const [, mutability, type, name] = match;
 			globals.push({ name, type, mut: mutability === 'rw', init: 0 });
 		} else if (line.startsWith("import")) {
-			const match = line.trim().match(/import\s*\"([^\"]*)\"\s*\"([^\"]*)\"\s*func\s+([\w\d@]+)\s+([\w\d]+)\s*\(([^\)]*)\)/);
+			// import "module" "path" func <importname> <retType> ( <args> )
+			const match = line.trim().match(/import\s*\"([^\"]*)\"\s*\"([^\"]*)\"\s*func\s+([\w\d\@\-,>\*]+)\s+([\w\d]+)\s*\(([^\)]*)\)/);
 			if (!match) throw new Error("Invalid import line: '" + line + "'. expected 'import \"\<module\>\" \"\<path\>\" func <name> <returntype>(<typelist>)")
 			const [, mod, name, funcName, returnType, paramString] = match;
 			const paramTypes = paramString ? paramString.trim().split(/\s+/).filter(Boolean) : [];
 			imports.push({ mod, name, funcName, returnType, paramTypes });
 		} else if (line.startsWith("func")) {
 			if (currentFunc) funcs.push(currentFunc);
-			const match = line.match(/^func\s+(?!\=\s)([^\s]+)\s+(\w+)\s*\(?([\w\s]*)\)?$/);
+			const match = line.match(/^func\s+(?!\=\s)([^\s]+)\s+([\w\d\@\-,>\*]+)\s*\(?([\w\s]*)\)?$/);
 			if (!match) throw new Error("Invalid func line: " + line);
 			const [, funcName, returnType, paramString] = match;
 			
@@ -63,7 +64,7 @@ function assemble(source) {
 			currentFunc.localTypes.push(...types);
 			currentFunc.localNames.push(...names);
 		} else if (line.startsWith("export")) {
-			const match = line.match(/^export\s+func\s+([\w\d\@]+)\s+"([^"]+)"$/);
+			const match = line.match(/^export\s+func\s+([\w\d\@\-,>\*]+)\s+"([^"]+)"$/);
 			if (!match) throw new Error("Invalid export line: " + line);
 			const [, funcName, exportName] = match;
 			if (currentFunc && currentFunc.funcName === funcName) {
@@ -238,8 +239,9 @@ function assemble(source) {
 		
 		// Compile instructions
 		const bodyCode = [];
-		for (const instr of f.body) {
+		f.body.forEach((instr,  i)=>{
 			bodyCode.push(...compileOpcode(
+				[f.funcName, i],
 				opcodeMap,
 				funcNameToIndex,
 				localNameToIndex,
@@ -247,7 +249,7 @@ function assemble(source) {
 				instr.mnemonic,
 				...instr.rest
 			));
-		}
+		})
 		
 		// Ensure 0x0b (end) at end
 		if (bodyCode.at(-1) !== 0x0b) bodyCode.push(0x0b);
@@ -292,7 +294,7 @@ function assemble(source) {
 		return [
 			valType, // value type
 			g.mut ? 0x01 : 0x00, // mutability
-			constOpcode, ...encodeLEB128(0), // constant expression for default 0
+			constOpcode, ...(valType > 0x7D?encodeLEB128(0):((valType==0x7D?[0,0,0,0]:[0,0,0,0,0,0,0,0]))), // constant expression for default 0
 			0x0b // end
 		];
 	});
@@ -377,10 +379,10 @@ function getValType(type) {
 }
 
 // Your compileOpcode must accept localNameToIndex as third param (and globalNameToIndex as fourth)
-function compileOpcode(opcodeMap, funcNameToIndex, localNameToIndex, globalNameToIndex, mnemonic, ...rest) {
+function compileOpcode(fname, opcodeMap, funcNameToIndex, localNameToIndex, globalNameToIndex, mnemonic, ...rest) {
 	const code = [];
 	const op = opcodeMap.find(o => o.mnemonic === mnemonic);
-	if (!op) throw new Error("Unknown opcode: " + mnemonic);
+	if (!op) throw new Error("Unknown opcode: " + mnemonic + " in function " + fname[0] + " at instruction " + fname[1]);
 	code.push(...op.bytes);
 	
 	if (mnemonic === 'i32.const' || mnemonic === 'i64.const') {

@@ -1,33 +1,32 @@
-import "native" "abort" func abort@void__ void ()
+import "native" "abort" func abort@void->void void ()
 
 
 ;;###### export void throw(i32 strptr) {
-func throw@void__i8_ptr void (i32 strptr)
+func throw@i8*->void void (i32 strptr)
 local i32 char
     ;;###### u8 char = 1;
-        i32.const 1
+    i32.const 1
     local.set char
     ;;###### while (char) {
     block void
         loop void
-            	local.get char
-                i32.eqz
+            local.get char
+            i32.eqz
             br_if 1
         ;;###### char = ((*) as u8);
-                i32.and i32.const 255
+        local.get strptr
+        i32.load8_s
         local.set char
         ;;###### if (char) {
         local.get char
         if void
             ;;###### write_stderr(char);
-                local.get char
-                call write_stderr@void__u8
+            local.get char
+            call write_stderr@u8->void
             ;;###### strptr = (strptr + 1);
-                    local.get strptr
-                        i32.const 1
-                    i32.const 4
-                    i32.mul
-                    i32.add
+            local.get strptr
+            i32.const 1
+            i32.add
             local.set strptr
         ;;###### }
         end
@@ -36,93 +35,118 @@ local i32 char
         end
     end
     ;;###### abort();
-        call abort@void__
+    call abort@void->void
 ;;###### }
 end
-export func throw@void__i8_ptr "throw"
+export func throw@i8*->void "throw"
 
 
 ;;###### export beforestartup void heapInit() {
-func heapInit@void__ void ()
+func heapInit@void->void void ()
 
-    ;;###### set((4 as i32*), 1);
-                    i32.const 4
-            i32.const 1
-        i32.store
-    ;;###### set((undefined as i32*), 65536);
-                    i32.const undefined
-            i32.const 65536
-        i32.store
-    ;;###### set((undefined as i32*), 0);
-                    i32.const undefined
-            i32.const 0
-        i32.store
-    ;;###### set((undefined as i32*), 0);
-                    i32.const undefined
-            i32.const 0
-        i32.store
-    ;;###### set((undefined as i32*), 0);
-                    i32.const undefined
-            i32.const 0
-        i32.store
+    ;;###### set(((4 + __heapstart__) as i32*), 1);
+    i32.const 4
+    i32.const 112
+    i32.add
+    i32.const 1
+    i32.store
+    ;;###### set((((8 + 0) + __heapstart__) as i32*), 65536);
+    i32.const 8
+    i32.const 0
+    i32.add
+    i32.const 112
+    i32.add
+    i32.const 65536
+    i32.store
+    ;;###### set((((8 + 4) + __heapstart__) as i32*), 0);
+    i32.const 8
+    i32.const 4
+    i32.add
+    i32.const 112
+    i32.add
+    i32.const 0
+    i32.store
+    ;;###### set((((8 + 8) + __heapstart__) as i32*), 0);
+    i32.const 8
+    i32.const 8
+    i32.add
+    i32.const 112
+    i32.add
+    i32.const 0
+    i32.store
+    ;;###### set((((8 + 12) + __heapstart__) as i32*), 0);
+    i32.const 8
+    i32.const 12
+    i32.add
+    i32.const 112
+    i32.add
+    i32.const 0
+    i32.store
 ;;###### }
 end
-export func heapInit@void__ "heapInit"
+export func heapInit@void->void "heapInit"
 
 
 ;;######  i32 find_free(i32 curr i32 total) {
-func find_free@i32__i32_i32 i32 (i32 curr i32 total)
+func find_free@i32,i32->i32 i32 (i32 curr i32 total)
 local i32 __return_value__
 local i32 curr_size
 local i32 curr_flags
 block void
     ;;###### if ((curr == 0)) {
-            local.get curr
-                i32.const 0
-            i32.eq
+    local.get curr
+    i32.const 0
+    i32.eq
     if void
-            ;;###### return 0;
-                i32.const 0
-            local.set __return_value__
-            br 1
+        ;;###### return 0;
+        i32.const 0
+        local.set __return_value__
+        br 1
     ;;###### }
     end
-    ;;###### i32 curr_size = get((curr as i32*));
-                    local.get curr
-            i32.load
+    ;;###### i32 curr_size = (*);
+    local.get curr
+    i32.load
     local.set curr_size
-    ;;###### i32 curr_flags = get(((curr + 12) as i32*));
-                            local.get curr
-                                i32.const 12
-                            i32.add
-            i32.load
+    ;;###### i32 curr_flags = (*);
+    local.get curr
+    i32.const 12
+    i32.add
+    i32.load
     local.set curr_flags
     ;;###### if ((((curr_flags & 1) == 0) && (curr_size >= total))) {
-                            local.get curr_flags
-                                i32.const 1
-                            i32.and
-                        i32.const 0
-                    i32.eq
-                    local.get curr_size
-                    local.get total
-                    i32.ge_s
-            i32.and
+    local.get curr_flags
+    i32.const 1
+    i32.and
+    i32.const 0
+    i32.eq
+    i32.const 0
+    i32.ne
+    if i32
+    local.get curr_size
+    local.get total
+    i32.ge_s
+    i32.const 0
+    i32.ne
+    else
+    i32.const 0
+    end
     if void
-            ;;###### return curr;
-            local.get curr
-            local.set __return_value__
-            br 1
+        ;;###### return curr;
+        local.get curr
+        local.set __return_value__
+        br 1
     ;;###### }
     end
-        ;;###### return find_free(get(((curr + 4) as i32*)), total);
-                                        local.get curr
-                                            i32.const 4
-                                        i32.add
-                        i32.load
-                local.get total
-                call find_free@i32__i32_i32
-        local.set __return_value__
-        br 0
+    ;;###### return find_free((*), total);
+    local.get curr
+    i32.const 4
+    i32.add
+    i32.load
+    local.get total
+    call find_free@i32,i32->i32
+    local.set __return_value__
+    br 0
 end
 local.get __return_value__
 ;;###### }
@@ -130,7 +154,7 @@ end
 
 
 ;;###### export i32 malloc(i32 size) {
-func malloc@i32__i32 i32 (i32 size)
+func malloc@i32->i32 i32 (i32 size)
 local i32 __return_value__
 local i32 total
 local i32 curr
@@ -146,285 +170,304 @@ local i32 last
 local i32 combined_size
 block void
     ;;###### i32 total = (((size + 16) + 15) & (-));
-                            local.get size
-                                i32.const 16
-                            i32.add
-                        i32.const 15
-                    i32.add
-                    i32.const 0
-                        i32.const 16
-                    i32.sub
-            i32.and
+    local.get size
+    i32.const 16
+    i32.add
+    i32.const 15
+    i32.add
+    i32.const 0
+    i32.const 16
+    i32.sub
+    i32.and
     local.set total
-    ;;###### i32 curr = 8;
-        i32.const 8
+    ;;###### i32 curr = (8 + __heapstart__);
+    i32.const 8
+    i32.const 112
+    i32.add
     local.set curr
     ;;###### i32 page = 65536;
-        i32.const 65536
+    i32.const 65536
     local.set page
     ;;###### i32 block = find_free(curr, total);
-            local.get curr
-            local.get total
-            call find_free@i32__i32_i32
+    local.get curr
+    local.get total
+    call find_free@i32,i32->i32
     local.set block
     ;;###### if ((block != 0)) {
-            local.get block
-                i32.const 0
-            i32.ne
+    local.get block
+    i32.const 0
+    i32.ne
     if void
-        ;;###### i32 curr_size = get((block as i32*));
-                        local.get block
-                i32.load
+        ;;###### i32 curr_size = (*);
+        local.get block
+        i32.load
         local.set curr_size
-        ;;###### i32 curr_flags = get(((block + 12) as i32*));
-                                local.get block
-                                    i32.const 12
-                                i32.add
-                i32.load
+        ;;###### i32 curr_flags = (*);
+        local.get block
+        i32.const 12
+        i32.add
+        i32.load
         local.set curr_flags
         ;;###### set(((block + 12) as i32*), (curr_flags | 1));
-                            local.get block
-                                i32.const 12
-                            i32.add
-                    local.get curr_flags
-                        i32.const 1
-                    i32.or
-            i32.store
+        local.get block
+        i32.const 12
+        i32.add
+        local.get curr_flags
+        i32.const 1
+        i32.or
+        i32.store
         ;;###### set((block as i32*), total);
-                    local.get block
-            local.get total
-            i32.store
+        local.get block
+        local.get total
+        i32.store
         ;;###### i32 remaining = (curr_size - total);
-                local.get curr_size
-                local.get total
-                i32.sub
+        local.get curr_size
+        local.get total
+        i32.sub
         local.set remaining
         ;;###### if ((remaining >= 32)) {
-                local.get remaining
-                    i32.const 32
-                i32.ge_s
+        local.get remaining
+        i32.const 32
+        i32.ge_s
         if void
-            ;;###### set((4 as i32*), (get((4 as i32*)) + 1));
-                            i32.const 4
-                                            i32.const 4
-                                i32.load
-                            i32.const 1
-                        i32.add
-                i32.store
+            ;;###### set(((4 + __heapstart__) as i32*), ((*) + 1));
+            i32.const 4
+            i32.const 112
+            i32.add
+            i32.const 4
+            i32.const 112
+            i32.add
+            i32.load
+            i32.const 1
+            i32.add
+            i32.store
             ;;###### i32 split = (block + total);
-                    local.get block
-                    local.get total
-                    i32.add
+            local.get block
+            local.get total
+            i32.add
             local.set split
             ;;###### set((split as i32*), remaining);
-                        local.get split
-                local.get remaining
-                i32.store
-            ;;###### set(((split + 4) as i32*), get(((block + 4) as i32*)));
-                                local.get split
-                                    i32.const 4
-                                i32.add
-                                        local.get block
-                                            i32.const 4
-                                        i32.add
-                        i32.load
-                i32.store
+            local.get split
+            local.get remaining
+            i32.store
+            ;;###### set(((split + 4) as i32*), (*));
+            local.get split
+            i32.const 4
+            i32.add
+            local.get block
+            i32.const 4
+            i32.add
+            i32.load
+            i32.store
             ;;###### set(((split + 8) as i32*), block);
-                                local.get split
-                                    i32.const 8
-                                i32.add
-                local.get block
-                i32.store
+            local.get split
+            i32.const 8
+            i32.add
+            local.get block
+            i32.store
             ;;###### set(((split + 12) as i32*), 0);
-                                local.get split
-                                    i32.const 12
-                                i32.add
-                    i32.const 0
-                i32.store
-            ;;###### i32 next_ptr = get(((block + 4) as i32*));
-                                    local.get block
-                                        i32.const 4
-                                    i32.add
-                    i32.load
+            local.get split
+            i32.const 12
+            i32.add
+            i32.const 0
+            i32.store
+            ;;###### i32 next_ptr = (*);
+            local.get block
+            i32.const 4
+            i32.add
+            i32.load
             local.set next_ptr
             ;;###### if ((next_ptr != 0)) {
-                    local.get next_ptr
-                        i32.const 0
-                    i32.ne
+            local.get next_ptr
+            i32.const 0
+            i32.ne
             if void
                 ;;###### set(((next_ptr + 8) as i32*), split);
-                                    local.get next_ptr
-                                        i32.const 8
-                                    i32.add
-                    local.get split
-                    i32.store
+                local.get next_ptr
+                i32.const 8
+                i32.add
+                local.get split
+                i32.store
             ;;###### }
             end
             ;;###### set(((block + 4) as i32*), split);
-                                local.get block
-                                    i32.const 4
-                                i32.add
-                local.get split
-                i32.store
+            local.get block
+            i32.const 4
+            i32.add
+            local.get split
+            i32.store
         ;;###### }
         end
-            ;;###### return (block + 16);
-                    local.get block
-                        i32.const 16
-                    i32.add
-            local.set __return_value__
-            br 1
+        ;;###### return (block + 16);
+        local.get block
+        i32.const 16
+        i32.add
+        local.set __return_value__
+        br 1
     ;;###### } else {
     else
         ;;###### i32 addr = (memory_size() * page);
-                        memory.size
-                local.get page
-                i32.mul
+        memory.size
+        local.get page
+        i32.mul
         local.set addr
         ;;###### if ((!)) {
-                i32.eqz
+        i32.const 1
+        memory.grow 0
+        i32.const 0
+        i32.eq
         if void
-                ;;###### return 0;
-                    i32.const 0
-                local.set __return_value__
-                br 2
+            ;;###### return 0;
+            i32.const 0
+            local.set __return_value__
+            br 2
         ;;###### }
         end
-        ;;###### set((4 as i32*), (get((4 as i32*)) + 1));
-                        i32.const 4
-                                        i32.const 4
-                            i32.load
-                        i32.const 1
-                    i32.add
-            i32.store
+        ;;###### set(((4 + __heapstart__) as i32*), ((*) + 1));
+        i32.const 4
+        i32.const 112
+        i32.add
+        i32.const 4
+        i32.const 112
+        i32.add
+        i32.load
+        i32.const 1
+        i32.add
+        i32.store
         ;;###### set((addr as i32*), page);
-                    local.get addr
-            local.get page
-            i32.store
+        local.get addr
+        local.get page
+        i32.store
         ;;###### set(((addr + 4) as i32*), 0);
-                            local.get addr
-                                i32.const 4
-                            i32.add
-                i32.const 0
-            i32.store
+        local.get addr
+        i32.const 4
+        i32.add
+        i32.const 0
+        i32.store
         ;;###### set(((addr + 8) as i32*), 0);
-                            local.get addr
-                                i32.const 8
-                            i32.add
-                i32.const 0
-            i32.store
+        local.get addr
+        i32.const 8
+        i32.add
+        i32.const 0
+        i32.store
         ;;###### set(((addr + 12) as i32*), 0);
-                            local.get addr
-                                i32.const 12
-                            i32.add
-                i32.const 0
-            i32.store
-        ;;###### i32 last = 8;
-            i32.const 8
+        local.get addr
+        i32.const 12
+        i32.add
+        i32.const 0
+        i32.store
+        ;;###### i32 last = (8 + __heapstart__);
+        i32.const 8
+        i32.const 112
+        i32.add
         local.set last
-        ;;###### while ((get(((last + 4) as i32*)) != 0)) {
+        ;;###### while (((*) != 0)) {
         block void
             loop void
-                	                                local.get last
-                	                                    i32.const 4
-                	                                i32.add
-                	                i32.load
-                	            i32.const 0
-                	        i32.ne
-                    i32.eqz
+                local.get last
+                i32.const 4
+                i32.add
+                i32.load
+                i32.const 0
+                i32.ne
+                i32.eqz
                 br_if 1
-            ;;###### last = get(((last + 4) as i32*));
-                                    local.get last
-                                        i32.const 4
-                                    i32.add
-                    i32.load
+            ;;###### last = (*);
+            local.get last
+            i32.const 4
+            i32.add
+            i32.load
             local.set last
                 br 0
         ;;###### }
             end
         end
         ;;###### set(((addr + 8) as i32*), last);
-                            local.get addr
-                                i32.const 8
-                            i32.add
-            local.get last
-            i32.store
+        local.get addr
+        i32.const 8
+        i32.add
+        local.get last
+        i32.store
         ;;###### set(((last + 4) as i32*), addr);
-                            local.get last
-                                i32.const 4
-                            i32.add
-            local.get addr
-            i32.store
-        ;;###### if (((get(((last + 12) as i32*)) & 1) == 0)) {
-                                                local.get last
-                                                    i32.const 12
-                                                i32.add
-                                i32.load
-                            i32.const 1
-                        i32.and
-                    i32.const 0
-                i32.eq
+        local.get last
+        i32.const 4
+        i32.add
+        local.get addr
+        i32.store
+        ;;###### if ((((*) & 1) == 0)) {
+        local.get last
+        i32.const 12
+        i32.add
+        i32.load
+        i32.const 1
+        i32.and
+        i32.const 0
+        i32.eq
         if void
-            ;;###### set((4 as i32*), (get((4 as i32*)) - 1));
-                            i32.const 4
-                                            i32.const 4
-                                i32.load
-                            i32.const 1
-                        i32.sub
-                i32.store
-            ;;###### i32 combined_size = (get((last as i32*)) + page);
-                                    local.get last
-                            i32.load
-                    local.get page
-                    i32.add
+            ;;###### set(((4 + __heapstart__) as i32*), ((*) - 1));
+            i32.const 4
+            i32.const 112
+            i32.add
+            i32.const 4
+            i32.const 112
+            i32.add
+            i32.load
+            i32.const 1
+            i32.sub
+            i32.store
+            ;;###### i32 combined_size = ((*) + page);
+            local.get last
+            i32.load
+            local.get page
+            i32.add
             local.set combined_size
-            ;;###### i32 next_ptr = get(((addr + 4) as i32*));
-                                    local.get addr
-                                        i32.const 4
-                                    i32.add
-                    i32.load
+            ;;###### i32 next_ptr = (*);
+            local.get addr
+            i32.const 4
+            i32.add
+            i32.load
             local.set next_ptr
             ;;###### set((last as i32*), combined_size);
-                        local.get last
-                local.get combined_size
-                i32.store
+            local.get last
+            local.get combined_size
+            i32.store
             ;;###### set(((last + 4) as i32*), next_ptr);
-                                local.get last
-                                    i32.const 4
-                                i32.add
-                local.get next_ptr
-                i32.store
+            local.get last
+            i32.const 4
+            i32.add
+            local.get next_ptr
+            i32.store
             ;;###### if ((next_ptr != 0)) {
-                    local.get next_ptr
-                        i32.const 0
-                    i32.ne
+            local.get next_ptr
+            i32.const 0
+            i32.ne
             if void
                 ;;###### set(((next_ptr + 8) as i32*), last);
-                                    local.get next_ptr
-                                        i32.const 8
-                                    i32.add
-                    local.get last
-                    i32.store
+                local.get next_ptr
+                i32.const 8
+                i32.add
+                local.get last
+                i32.store
             ;;###### }
             end
         ;;###### }
         end
-            ;;###### return malloc(size);
-                    local.get size
-                    call malloc@i32__i32
-            local.set __return_value__
-            br 1
+        ;;###### return malloc(size);
+        local.get size
+        call malloc@i32->i32
+        local.set __return_value__
+        br 1
     ;;###### }
     end
 end
 local.get __return_value__
 ;;###### }
 end
-export func malloc@i32__i32 "malloc"
+export func malloc@i32->i32 "malloc"
 
 
 ;;###### export void free(i32 ptr) {
-func free@void__i32 void (i32 ptr)
+func free@i32->void void (i32 ptr)
 local i32 block
 local i32 flags
 local i32 nextBlock
@@ -437,169 +480,191 @@ local i32 curr
 local i32 memsize
 local i32 next
     ;;###### if ((ptr < 16)) {
-            local.get ptr
-                i32.const 16
-            i32.lt_s
+    local.get ptr
+    i32.const 16
+    i32.lt_s
     if void
-            br 1
+        br 1
     ;;###### }
     end
     ;;###### i32 block = (ptr - 16);
-            local.get ptr
-                i32.const 16
-            i32.sub
+    local.get ptr
+    i32.const 16
+    i32.sub
     local.set block
-    ;;###### i32 flags = get(((block + 12) as i32*));
-                            local.get block
-                                i32.const 12
-                            i32.add
-            i32.load
+    ;;###### i32 flags = (*);
+    local.get block
+    i32.const 12
+    i32.add
+    i32.load
     local.set flags
     ;;###### if (((flags & 1) != 0)) {
-                    local.get flags
-                        i32.const 1
-                    i32.and
-                i32.const 0
-            i32.ne
+    local.get flags
+    i32.const 1
+    i32.and
+    i32.const 0
+    i32.ne
     if void
         ;;###### set(((block + 12) as i32*), (flags & (~)));
-                            local.get block
-                                i32.const 12
-                            i32.add
-                    local.get flags
-                            i32.const - 1
-                                i32.const 1
-                            i32.xor
-                    i32.and
-            i32.store
-        ;;###### i32 nextBlock = get(((block + 4) as i32*));
-                                local.get block
-                                    i32.const 4
-                                i32.add
-                i32.load
+        local.get block
+        i32.const 12
+        i32.add
+        local.get flags
+        i32.const 1
+        i32.const - 1
+        i32.xor
+        i32.and
+        i32.store
+        ;;###### i32 nextBlock = (*);
+        local.get block
+        i32.const 4
+        i32.add
+        i32.load
         local.set nextBlock
-        ;;###### i32 prevBlock = get(((block + 8) as i32*));
-                                local.get block
-                                    i32.const 8
-                                i32.add
-                i32.load
+        ;;###### i32 prevBlock = (*);
+        local.get block
+        i32.const 8
+        i32.add
+        i32.load
         local.set prevBlock
-        ;;###### i32 size = get((block as i32*));
-                        local.get block
-                i32.load
+        ;;###### i32 size = (*);
+        local.get block
+        i32.load
         local.set size
-        ;;###### if (((nextBlock != 0) && ((get(((nextBlock + 12) as i32*)) & 1) == 0))) {
-                        local.get nextBlock
-                            i32.const 0
-                        i32.ne
-                                                        local.get nextBlock
-                                                            i32.const 12
-                                                        i32.add
-                                        i32.load
-                                    i32.const 1
-                                i32.and
-                            i32.const 0
-                        i32.eq
-                i32.and
+        ;;###### if (((nextBlock != 0) && (((*) & 1) == 0))) {
+        local.get nextBlock
+        i32.const 0
+        i32.ne
+        i32.const 0
+        i32.ne
+        if i32
+        local.get nextBlock
+        i32.const 12
+        i32.add
+        i32.load
+        i32.const 1
+        i32.and
+        i32.const 0
+        i32.eq
+        i32.const 0
+        i32.ne
+        else
+        i32.const 0
+        end
         if void
-            ;;###### set((4 as i32*), (get((4 as i32*)) - 1));
-                            i32.const 4
-                                            i32.const 4
-                                i32.load
-                            i32.const 1
-                        i32.sub
-                i32.store
-            ;;###### size = (size + get((nextBlock as i32*)));
-                    local.get size
-                                    local.get nextBlock
-                            i32.load
-                    i32.add
+            ;;###### set(((4 + __heapstart__) as i32*), ((*) - 1));
+            i32.const 4
+            i32.const 112
+            i32.add
+            i32.const 4
+            i32.const 112
+            i32.add
+            i32.load
+            i32.const 1
+            i32.sub
+            i32.store
+            ;;###### size = (size + (*));
+            local.get size
+            local.get nextBlock
+            i32.load
+            i32.add
             local.set size
-            ;;###### i32 nextNext = get(((nextBlock + 4) as i32*));
-                                    local.get nextBlock
-                                        i32.const 4
-                                    i32.add
-                    i32.load
+            ;;###### i32 nextNext = (*);
+            local.get nextBlock
+            i32.const 4
+            i32.add
+            i32.load
             local.set nextNext
             ;;###### set((block as i32*), size);
-                        local.get block
-                local.get size
-                i32.store
+            local.get block
+            local.get size
+            i32.store
             ;;###### set(((block + 4) as i32*), nextNext);
-                                local.get block
-                                    i32.const 4
-                                i32.add
-                local.get nextNext
-                i32.store
+            local.get block
+            i32.const 4
+            i32.add
+            local.get nextNext
+            i32.store
             ;;###### if ((nextNext != 0)) {
-                    local.get nextNext
-                        i32.const 0
-                    i32.ne
+            local.get nextNext
+            i32.const 0
+            i32.ne
             if void
                 ;;###### set(((nextNext + 8) as i32*), block);
-                                    local.get nextNext
-                                        i32.const 8
-                                    i32.add
-                    local.get block
-                    i32.store
+                local.get nextNext
+                i32.const 8
+                i32.add
+                local.get block
+                i32.store
             ;;###### }
             end
         ;;###### }
         end
-        ;;###### if (((prevBlock != 0) && ((get(((prevBlock + 12) as i32*)) & 1) == 0))) {
-                        local.get prevBlock
-                            i32.const 0
-                        i32.ne
-                                                        local.get prevBlock
-                                                            i32.const 12
-                                                        i32.add
-                                        i32.load
-                                    i32.const 1
-                                i32.and
-                            i32.const 0
-                        i32.eq
-                i32.and
+        ;;###### if (((prevBlock != 0) && (((*) & 1) == 0))) {
+        local.get prevBlock
+        i32.const 0
+        i32.ne
+        i32.const 0
+        i32.ne
+        if i32
+        local.get prevBlock
+        i32.const 12
+        i32.add
+        i32.load
+        i32.const 1
+        i32.and
+        i32.const 0
+        i32.eq
+        i32.const 0
+        i32.ne
+        else
+        i32.const 0
+        end
         if void
-            ;;###### set((4 as i32*), (get((4 as i32*)) - 1));
-                            i32.const 4
-                                            i32.const 4
-                                i32.load
-                            i32.const 1
-                        i32.sub
-                i32.store
-            ;;###### size = (size + get((prevBlock as i32*)));
-                    local.get size
-                                    local.get prevBlock
-                            i32.load
-                    i32.add
+            ;;###### set(((4 + __heapstart__) as i32*), ((*) - 1));
+            i32.const 4
+            i32.const 112
+            i32.add
+            i32.const 4
+            i32.const 112
+            i32.add
+            i32.load
+            i32.const 1
+            i32.sub
+            i32.store
+            ;;###### size = (size + (*));
+            local.get size
+            local.get prevBlock
+            i32.load
+            i32.add
             local.set size
-            ;;###### i32 next_ptr = get(((block + 4) as i32*));
-                                    local.get block
-                                        i32.const 4
-                                    i32.add
-                    i32.load
+            ;;###### i32 next_ptr = (*);
+            local.get block
+            i32.const 4
+            i32.add
+            i32.load
             local.set next_ptr
             ;;###### set((prevBlock as i32*), size);
-                        local.get prevBlock
-                local.get size
-                i32.store
+            local.get prevBlock
+            local.get size
+            i32.store
             ;;###### set(((prevBlock + 4) as i32*), next_ptr);
-                                local.get prevBlock
-                                    i32.const 4
-                                i32.add
-                local.get next_ptr
-                i32.store
+            local.get prevBlock
+            i32.const 4
+            i32.add
+            local.get next_ptr
+            i32.store
             ;;###### if ((next_ptr != 0)) {
-                    local.get next_ptr
-                        i32.const 0
-                    i32.ne
+            local.get next_ptr
+            i32.const 0
+            i32.ne
             if void
                 ;;###### set(((next_ptr + 8) as i32*), prevBlock);
-                                    local.get next_ptr
-                                        i32.const 8
-                                    i32.add
-                    local.get prevBlock
-                    i32.store
+                local.get next_ptr
+                i32.const 8
+                i32.add
+                local.get prevBlock
+                i32.store
             ;;###### }
             end
             ;;###### block = prevBlock;
@@ -610,57 +675,66 @@ local i32 next
     ;;###### }
     end
     ;;###### i32 count = 0;
-        i32.const 0
+    i32.const 0
     local.set count
-    ;;###### i32 curr = 8;
-        i32.const 8
+    ;;###### i32 curr = (8 + __heapstart__);
+    i32.const 8
+    i32.const 112
+    i32.add
     local.set curr
     ;;###### i32 memsize = (memory_size() * 65536);
-                    memory.size
-                i32.const 65536
-            i32.mul
+    memory.size
+    i32.const 65536
+    i32.mul
     local.set memsize
     ;;###### while ((curr != 0)) {
     block void
         loop void
-            	        local.get curr
-            	            i32.const 0
-            	        i32.ne
-                i32.eqz
+            local.get curr
+            i32.const 0
+            i32.ne
+            i32.eqz
             br_if 1
         ;;###### if (((curr < 8) || (curr >= memsize))) {
-                        local.get curr
-                            i32.const 8
-                        i32.lt_s
-                        local.get curr
-                        local.get memsize
-                        i32.ge_s
-                i32.or
+        local.get curr
+        i32.const 8
+        i32.lt_s
+        i32.const 0
+        i32.ne
+        if i32
+        i32.const 1
+        else
+        local.get curr
+        local.get memsize
+        i32.ge_s
+        i32.const 0
+        i32.ne
+        end
         if void
             ;;###### throw(/* unsupported expr: StringLiteral */);
-                i32.const 98
-                call throw@void__i8_ptr
+            i32.const 74
+            call throw@i8*->void
         ;;###### }
         end
         ;;###### count = (count + 1);
-                local.get count
-                    i32.const 1
-                i32.add
+        local.get count
+        i32.const 1
+        i32.add
         local.set count
-        ;;###### i32 next = get(((curr + 4) as i32*));
-                                local.get curr
-                                    i32.const 4
-                                i32.add
-                i32.load
+        ;;###### i32 next = (*);
+        local.get curr
+        i32.const 4
+        i32.add
+        i32.load
         local.set next
         ;;###### if ((next == curr)) {
-                local.get next
-                local.get curr
-                i32.eq
+        local.get next
+        local.get curr
+        i32.eq
         if void
             ;;###### throw(/* unsupported expr: StringLiteral */);
-                i32.const 24
-                call throw@void__i8_ptr
+            i32.const 0
+            call throw@i8*->void
         ;;###### }
         end
         ;;###### curr = next;
@@ -670,24 +744,26 @@ local i32 next
     ;;###### }
         end
     end
-    ;;###### if ((count != (get((4 as i32*)) as i32))) {
-            local.get count
-                                        i32.const 4
-                            i32.load
-            i32.ne
+    ;;###### if ((count != ((*) as i32))) {
+    local.get count
+    i32.const 4
+    i32.const 112
+    i32.add
+    i32.load
+    i32.ne
     if void
         ;;###### throw(/* unsupported expr: StringLiteral */);
-            i32.const 62
-            call throw@void__i8_ptr
+        i32.const 38
+        call throw@i8*->void
     ;;###### }
     end
 ;;###### }
 end
-export func free@void__i32 "free"
+export func free@i32->void "free"
 
 
 ;;###### export i32 realloc(i32 ptr i32 new_size) {
-func realloc@i32__i32_i32 i32 (i32 ptr i32 new_size)
+func realloc@i32,i32->i32 i32 (i32 ptr i32 new_size)
 local i32 __return_value__
 local i32 block
 local i32 curr_size
@@ -704,310 +780,317 @@ local i32 copy_size
 local i32 r
 block void
     ;;###### if ((ptr == 0)) {
-            local.get ptr
-                i32.const 0
-            i32.eq
+    local.get ptr
+    i32.const 0
+    i32.eq
     if void
-            ;;###### return malloc(new_size);
-                    local.get new_size
-                    call malloc@i32__i32
-            local.set __return_value__
-            br 1
+        ;;###### return malloc(new_size);
+        local.get new_size
+        call malloc@i32->i32
+        local.set __return_value__
+        br 1
     ;;###### }
     end
     ;;###### if ((new_size == 0)) {
-            local.get new_size
-                i32.const 0
-            i32.eq
+    local.get new_size
+    i32.const 0
+    i32.eq
     if void
         ;;###### free(ptr);
-            local.get ptr
-            call free@void__i32
-            ;;###### return 0;
-                i32.const 0
-            local.set __return_value__
-            br 1
+        local.get ptr
+        call free@i32->void
+        ;;###### return 0;
+        i32.const 0
+        local.set __return_value__
+        br 1
     ;;###### }
     end
     ;;###### i32 block = (ptr - 16);
-            local.get ptr
-                i32.const 16
-            i32.sub
+    local.get ptr
+    i32.const 16
+    i32.sub
     local.set block
-    ;;###### i32 curr_size = get((block as i32*));
-                    local.get block
-            i32.load
+    ;;###### i32 curr_size = (*);
+    local.get block
+    i32.load
     local.set curr_size
     ;;###### i32 total_new_size = (((new_size + 16) + 15) & (-));
-                            local.get new_size
-                                i32.const 16
-                            i32.add
-                        i32.const 15
-                    i32.add
-                    i32.const 0
-                        i32.const 16
-                    i32.sub
-            i32.and
+    local.get new_size
+    i32.const 16
+    i32.add
+    i32.const 15
+    i32.add
+    i32.const 0
+    i32.const 16
+    i32.sub
+    i32.and
     local.set total_new_size
     ;;###### i32 remaining = 0;
-        i32.const 0
+    i32.const 0
     local.set remaining
     ;;###### if ((total_new_size <= curr_size)) {
-            local.get total_new_size
-            local.get curr_size
-            i32.le_s
+    local.get total_new_size
+    local.get curr_size
+    i32.le_s
     if void
         ;;###### remaining = (curr_size - total_new_size);
-                local.get curr_size
-                local.get total_new_size
-                i32.sub
+        local.get curr_size
+        local.get total_new_size
+        i32.sub
         local.set remaining
         ;;###### if ((remaining >= 32)) {
-                local.get remaining
-                    i32.const 32
-                i32.ge_s
+        local.get remaining
+        i32.const 32
+        i32.ge_s
         if void
             ;;###### set((block as i32*), total_new_size);
-                        local.get block
-                local.get total_new_size
-                i32.store
+            local.get block
+            local.get total_new_size
+            i32.store
             ;;###### i32 split_block = (block + total_new_size);
-                    local.get block
-                    local.get total_new_size
-                    i32.add
+            local.get block
+            local.get total_new_size
+            i32.add
             local.set split_block
             ;;###### set((split_block as i32*), remaining);
-                        local.get split_block
-                local.get remaining
-                i32.store
-            ;;###### set(((split_block + 4) as i32*), get(((block + 4) as i32*)));
-                                local.get split_block
-                                    i32.const 4
-                                i32.add
-                                        local.get block
-                                            i32.const 4
-                                        i32.add
-                        i32.load
-                i32.store
+            local.get split_block
+            local.get remaining
+            i32.store
+            ;;###### set(((split_block + 4) as i32*), (*));
+            local.get split_block
+            i32.const 4
+            i32.add
+            local.get block
+            i32.const 4
+            i32.add
+            i32.load
+            i32.store
             ;;###### set(((split_block + 8) as i32*), block);
-                                local.get split_block
-                                    i32.const 8
-                                i32.add
-                local.get block
-                i32.store
+            local.get split_block
+            i32.const 8
+            i32.add
+            local.get block
+            i32.store
             ;;###### set(((split_block + 12) as i32*), 0);
-                                local.get split_block
-                                    i32.const 12
-                                i32.add
-                    i32.const 0
-                i32.store
-            ;;###### i32 next_block = get(((block + 4) as i32*));
-                                    local.get block
-                                        i32.const 4
-                                    i32.add
-                    i32.load
+            local.get split_block
+            i32.const 12
+            i32.add
+            i32.const 0
+            i32.store
+            ;;###### i32 next_block = (*);
+            local.get block
+            i32.const 4
+            i32.add
+            i32.load
             local.set next_block
             ;;###### if ((next_block != 0)) {
-                    local.get next_block
-                        i32.const 0
-                    i32.ne
+            local.get next_block
+            i32.const 0
+            i32.ne
             if void
                 ;;###### set(((next_block + 8) as i32*), split_block);
-                                    local.get next_block
-                                        i32.const 8
-                                    i32.add
-                    local.get split_block
-                    i32.store
+                local.get next_block
+                i32.const 8
+                i32.add
+                local.get split_block
+                i32.store
             ;;###### }
             end
             ;;###### set(((block + 4) as i32*), split_block);
-                                local.get block
-                                    i32.const 4
-                                i32.add
-                local.get split_block
-                i32.store
+            local.get block
+            i32.const 4
+            i32.add
+            local.get split_block
+            i32.store
         ;;###### }
         end
-            ;;###### return ptr;
-            local.get ptr
-            local.set __return_value__
-            br 1
+        ;;###### return ptr;
+        local.get ptr
+        local.set __return_value__
+        br 1
     ;;###### }
     end
-    ;;###### i32 next_block = get(((block + 4) as i32*));
-                            local.get block
-                                i32.const 4
-                            i32.add
-            i32.load
+    ;;###### i32 next_block = (*);
+    local.get block
+    i32.const 4
+    i32.add
+    i32.load
     local.set next_block
-    ;;###### if (((next_block != 0) && ((get(((next_block + 12) as i32*)) & 1) == 0))) {
-                    local.get next_block
-                        i32.const 0
-                    i32.ne
-                                                    local.get next_block
-                                                        i32.const 12
-                                                    i32.add
-                                    i32.load
-                                i32.const 1
-                            i32.and
-                        i32.const 0
-                    i32.eq
-            i32.and
+    ;;###### if (((next_block != 0) && (((*) & 1) == 0))) {
+    local.get next_block
+    i32.const 0
+    i32.ne
+    i32.const 0
+    i32.ne
+    if i32
+    local.get next_block
+    i32.const 12
+    i32.add
+    i32.load
+    i32.const 1
+    i32.and
+    i32.const 0
+    i32.eq
+    i32.const 0
+    i32.ne
+    else
+    i32.const 0
+    end
     if void
-        ;;###### i32 combined_size = (curr_size + get((next_block as i32*)));
-                local.get curr_size
-                                local.get next_block
-                        i32.load
-                i32.add
+        ;;###### i32 combined_size = (curr_size + (*));
+        local.get curr_size
+        local.get next_block
+        i32.load
+        i32.add
         local.set combined_size
         ;;###### if ((combined_size >= total_new_size)) {
-                local.get combined_size
-                local.get total_new_size
-                i32.ge_s
+        local.get combined_size
+        local.get total_new_size
+        i32.ge_s
         if void
-            ;;###### i32 next_next = get(((next_block + 4) as i32*));
-                                    local.get next_block
-                                        i32.const 4
-                                    i32.add
-                    i32.load
+            ;;###### i32 next_next = (*);
+            local.get next_block
+            i32.const 4
+            i32.add
+            i32.load
             local.set next_next
             ;;###### set((block as i32*), combined_size);
-                        local.get block
-                local.get combined_size
-                i32.store
+            local.get block
+            local.get combined_size
+            i32.store
             ;;###### set(((block + 4) as i32*), next_next);
-                                local.get block
-                                    i32.const 4
-                                i32.add
-                local.get next_next
-                i32.store
+            local.get block
+            i32.const 4
+            i32.add
+            local.get next_next
+            i32.store
             ;;###### if ((next_next != 0)) {
-                    local.get next_next
-                        i32.const 0
-                    i32.ne
+            local.get next_next
+            i32.const 0
+            i32.ne
             if void
                 ;;###### set(((next_next + 8) as i32*), block);
-                                    local.get next_next
-                                        i32.const 8
-                                    i32.add
-                    local.get block
-                    i32.store
+                local.get next_next
+                i32.const 8
+                i32.add
+                local.get block
+                i32.store
             ;;###### }
             end
-            ;;###### set(((block + 12) as i32*), (get(((block + 12) as i32*)) | 1));
-                                local.get block
-                                    i32.const 12
-                                i32.add
-                                                local.get block
-                                                    i32.const 12
-                                                i32.add
-                                i32.load
-                            i32.const 1
-                        i32.or
-                i32.store
+            ;;###### set(((block + 12) as i32*), ((*) | 1));
+            local.get block
+            i32.const 12
+            i32.add
+            local.get block
+            i32.const 12
+            i32.add
+            i32.load
+            i32.const 1
+            i32.or
+            i32.store
             ;;###### i32 leftover = (combined_size - total_new_size);
-                    local.get combined_size
-                    local.get total_new_size
-                    i32.sub
+            local.get combined_size
+            local.get total_new_size
+            i32.sub
             local.set leftover
             ;;###### if ((leftover >= 32)) {
-                    local.get leftover
-                        i32.const 32
-                    i32.ge_s
+            local.get leftover
+            i32.const 32
+            i32.ge_s
             if void
                 ;;###### i32 split_block = (block + total_new_size);
-                        local.get block
-                        local.get total_new_size
-                        i32.add
+                local.get block
+                local.get total_new_size
+                i32.add
                 local.set split_block
                 ;;###### set((split_block as i32*), leftover);
-                            local.get split_block
-                    local.get leftover
-                    i32.store
-                ;;###### set(((split_block + 4) as i32*), get(((block + 4) as i32*)));
-                                    local.get split_block
-                                        i32.const 4
-                                    i32.add
-                                            local.get block
-                                                i32.const 4
-                                            i32.add
-                            i32.load
-                    i32.store
+                local.get split_block
+                local.get leftover
+                i32.store
+                ;;###### set(((split_block + 4) as i32*), (*));
+                local.get split_block
+                i32.const 4
+                i32.add
+                local.get block
+                i32.const 4
+                i32.add
+                i32.load
+                i32.store
                 ;;###### set(((split_block + 8) as i32*), block);
-                                    local.get split_block
-                                        i32.const 8
-                                    i32.add
-                    local.get block
-                    i32.store
+                local.get split_block
+                i32.const 8
+                i32.add
+                local.get block
+                i32.store
                 ;;###### set(((split_block + 12) as i32*), 0);
-                                    local.get split_block
-                                        i32.const 12
-                                    i32.add
-                        i32.const 0
-                    i32.store
-                ;;###### i32 next_ptr = get(((block + 4) as i32*));
-                                        local.get block
-                                            i32.const 4
-                                        i32.add
-                        i32.load
+                local.get split_block
+                i32.const 12
+                i32.add
+                i32.const 0
+                i32.store
+                ;;###### i32 next_ptr = (*);
+                local.get block
+                i32.const 4
+                i32.add
+                i32.load
                 local.set next_ptr
                 ;;###### if ((next_ptr != 0)) {
-                        local.get next_ptr
-                            i32.const 0
-                        i32.ne
+                local.get next_ptr
+                i32.const 0
+                i32.ne
                 if void
                     ;;###### set(((next_ptr + 8) as i32*), split_block);
-                                        local.get next_ptr
-                                            i32.const 8
-                                        i32.add
-                        local.get split_block
-                        i32.store
+                    local.get next_ptr
+                    i32.const 8
+                    i32.add
+                    local.get split_block
+                    i32.store
                 ;;###### }
                 end
                 ;;###### set(((block + 4) as i32*), split_block);
-                                    local.get block
-                                        i32.const 4
-                                    i32.add
-                    local.get split_block
-                    i32.store
+                local.get block
+                i32.const 4
+                i32.add
+                local.get split_block
+                i32.store
                 ;;###### set((block as i32*), total_new_size);
-                            local.get block
-                    local.get total_new_size
-                    i32.store
+                local.get block
+                local.get total_new_size
+                i32.store
             ;;###### }
             end
-                ;;###### return ptr;
-                local.get ptr
-                local.set __return_value__
-                br 2
+            ;;###### return ptr;
+            local.get ptr
+            local.set __return_value__
+            br 2
         ;;###### }
         end
     ;;###### }
     end
     ;;###### i32 new_ptr = malloc(new_size);
-            local.get new_size
-            call malloc@i32__i32
+    local.get new_size
+    call malloc@i32->i32
     local.set new_ptr
     ;;###### if ((new_ptr == 0)) {
-            local.get new_ptr
-                i32.const 0
-            i32.eq
+    local.get new_ptr
+    i32.const 0
+    i32.eq
     if void
-            ;;###### return 0;
-                i32.const 0
-            local.set __return_value__
-            br 1
+        ;;###### return 0;
+        i32.const 0
+        local.set __return_value__
+        br 1
     ;;###### }
     end
     ;;###### i32 copy_size = (curr_size - 16);
-            local.get curr_size
-                i32.const 16
-            i32.sub
+    local.get curr_size
+    i32.const 16
+    i32.sub
     local.set copy_size
     ;;###### if ((copy_size > new_size)) {
-            local.get copy_size
-            local.get new_size
-            i32.gt_s
+    local.get copy_size
+    local.get new_size
+    i32.gt_s
     if void
         ;;###### copy_size = new_size;
         local.get new_size
@@ -1015,149 +1098,280 @@ block void
     ;;###### }
     end
     ;;###### i32 r = 0;
-        i32.const 0
+    i32.const 0
     local.set r
     ;;###### while ((r < copy_size)) {
     block void
         loop void
-            	        local.get r
-            	        local.get copy_size
-            	        i32.lt_s
-                i32.eqz
+            local.get r
+            local.get copy_size
+            i32.lt_s
+            i32.eqz
             br_if 1
-        ;;###### set(((new_ptr + r) as i8*), get(((ptr + r) as i8*)));
-                            local.get new_ptr
-                            local.get r
-                            i32.add
-                                    local.get ptr
-                                    local.get r
-                                    i32.add
-                    b
-                    i32.load8_s
-            i32.store8_s
+        ;;###### set(((new_ptr + r) as i8*), (*));
+        local.get new_ptr
+        local.get r
+        i32.add
+        local.get ptr
+        local.get r
+        i32.add
+        i32.load8_s
+        i32.store8
         ;;###### r = (r + 1);
-                local.get r
-                    i32.const 1
-                i32.add
+        local.get r
+        i32.const 1
+        i32.add
         local.set r
             br 0
     ;;###### }
         end
     end
     ;;###### free(ptr);
-        local.get ptr
-        call free@void__i32
-        ;;###### return new_ptr;
-        local.get new_ptr
-        local.set __return_value__
-        br 0
+    local.get ptr
+    call free@i32->void
+    ;;###### return new_ptr;
+    local.get new_ptr
+    local.set __return_value__
+    br 0
 end
 local.get __return_value__
 ;;###### }
 end
-export func realloc@i32__i32_i32 "realloc"
+export func realloc@i32,i32->i32 "realloc"
 
 
-import "native" "stdin.write" func write_stdin@void__i8 void (i32)
+import "native" "stdin.write" func write_stdin@i8->void void (i32)
 
 
-import "native" "stdout.write" func write_stdout@void__i8 void (i32)
+import "native" "stdout.write" func write_stdout@i8->void void (i32)
 
 
-import "native" "stderr.write" func write_stderr@void__i8 void (i32)
+import "native" "stderr.write" func write_stderr@i8->void void (i32)
 
 
-import "native" "stdin.write" func write_stdin@void__u8 void (i32)
+import "native" "stdin.write" func write_stdin@u8->void void (i32)
 
 
-import "native" "stdout.write" func write_stdout@void__u8 void (i32)
+import "native" "stdout.write" func write_stdout@u8->void void (i32)
 
 
-import "native" "stderr.write" func write_stderr@void__u8 void (i32)
+import "native" "stderr.write" func write_stderr@u8->void void (i32)
 
 
-import "native" "stdin.write" func write_stdin@void__i16 void (i32)
+import "native" "stdin.write" func write_stdin@i16->void void (i32)
 
 
-import "native" "stdout.write" func write_stdout@void__i16 void (i32)
+import "native" "stdout.write" func write_stdout@i16->void void (i32)
 
 
-import "native" "stderr.write" func write_stderr@void__i16 void (i32)
+import "native" "stderr.write" func write_stderr@i16->void void (i32)
 
 
-import "native" "stdin.write" func write_stdin@void__u16 void (i32)
+import "native" "stdin.write" func write_stdin@u16->void void (i32)
 
 
-import "native" "stdout.write" func write_stdout@void__u16 void (i32)
+import "native" "stdout.write" func write_stdout@u16->void void (i32)
 
 
-import "native" "stderr.write" func write_stderr@void__u16 void (i32)
+import "native" "stderr.write" func write_stderr@u16->void void (i32)
 
 
-import "native" "stdin.write" func write_stdin@void__i32 void (i32)
+import "native" "stdin.write" func write_stdin@i32->void void (i32)
 
 
-import "native" "stdout.write" func write_stdout@void__i32 void (i32)
+import "native" "stdout.write" func write_stdout@i32->void void (i32)
 
 
-import "native" "stderr.write" func write_stderr@void__i32 void (i32)
+import "native" "stderr.write" func write_stderr@i32->void void (i32)
 
 
-import "native" "stdin.write" func write_stdin@void__u32 void (i32)
+import "native" "stdin.write" func write_stdin@u32->void void (i32)
 
 
-import "native" "stdout.write" func write_stdout@void__u32 void (i32)
+import "native" "stdout.write" func write_stdout@u32->void void (i32)
 
 
-import "native" "stderr.write" func write_stderr@void__u32 void (i32)
+import "native" "stderr.write" func write_stderr@u32->void void (i32)
 
 
-import "native" "stdin.write" func write_stdin@void__i64 void (i64)
+import "native" "stdin.write" func write_stdin@i64->void void (i64)
 
 
-import "native" "stdout.write" func write_stdout@void__i64 void (i64)
+import "native" "stdout.write" func write_stdout@i64->void void (i64)
 
 
-import "native" "stderr.write" func write_stderr@void__i64 void (i64)
+import "native" "stderr.write" func write_stderr@i64->void void (i64)
 
 
-import "native" "stdin.write" func write_stdin@void__u64 void (i64)
+import "native" "stdin.write" func write_stdin@u64->void void (i64)
 
 
-import "native" "stdout.write" func write_stdout@void__u64 void (i64)
+import "native" "stdout.write" func write_stdout@u64->void void (i64)
 
 
-import "native" "stderr.write" func write_stderr@void__u64 void (i64)
+import "native" "stderr.write" func write_stderr@u64->void void (i64)
 
 
-;;###### export i32 main() {
-func main@i32__ i32 ()
+;;###### export void putch(i32 buffer i32 char) {
+func putch@i32,i32->void void (i32 buffer i32 char)
+
+    ;;###### if ((buffer == 0)) {
+    local.get buffer
+    i32.const 0
+    i32.eq
+    if void
+        ;;###### write_stdin(char);
+        local.get char
+        call write_stdin@i32->void
+    ;;###### } else {
+    else
+        ;;###### if ((buffer == 1)) {
+        local.get buffer
+        i32.const 1
+        i32.eq
+        if void
+            ;;###### write_stdout(char);
+            local.get char
+            call write_stdout@i32->void
+        ;;###### } else {
+        else
+            ;;###### if ((buffer == 2)) {
+            local.get buffer
+            i32.const 2
+            i32.eq
+            if void
+                ;;###### write_stderr(char);
+                local.get char
+                call write_stderr@i32->void
+            ;;###### }
+            end
+        ;;###### }
+        end
+    ;;###### }
+    end
+;;###### }
+end
+export func putch@i32,i32->void "putch"
+
+
+;;######  void putch(i32 buffer i32 char) {
+func putch@i32,i8->void void (i32 buffer i32 char)
+
+    ;;###### if ((buffer == 0)) {
+    local.get buffer
+    i32.const 0
+    i32.eq
+    if void
+        ;;###### write_stdin(char);
+        local.get char
+        call write_stdin@i8->void
+    ;;###### } else {
+    else
+        ;;###### if ((buffer == 1)) {
+        local.get buffer
+        i32.const 1
+        i32.eq
+        if void
+            ;;###### write_stdout(char);
+            local.get char
+            call write_stdout@i8->void
+        ;;###### } else {
+        else
+            ;;###### if ((buffer == 2)) {
+            local.get buffer
+            i32.const 2
+            i32.eq
+            if void
+                ;;###### write_stderr(char);
+                local.get char
+                call write_stderr@i8->void
+            ;;###### }
+            end
+        ;;###### }
+        end
+    ;;###### }
+    end
+;;###### }
+end
+
+
+;;###### export i32 putstr(i32 ptr) {
+func putstr@i8*->i32 i32 (i32 ptr)
 local i32 __return_value__
-local i32 mem
-local i32 elem1
+local i32 index
+local i32 val
 block void
-    ;;###### i32** mem = malloc(4);
-                i32.const 4
-            call malloc@i32__i32
-    local.set mem
-    ;;###### i32* elem1 = malloc(4);
-                i32.const 4
-            call malloc@i32__i32
-    local.set elem1
-    ;;###### set(elem1, 10);
-        local.get elem1
-            i32.const 10
-        i32.store
-    ;;###### set(mem, elem1);
-        local.get mem
-        local.get elem1
-        i32.store
-        ;;###### return 0;
+    ;;###### i32 index = 0;
+    i32.const 0
+    local.set index
+    ;;###### i8 val = (*);
+    local.get ptr
+    i32.load8_s
+    local.set val
+    ;;###### while ((val != 0)) {
+    block void
+        loop void
+            local.get val
+            i32.extend8_s
             i32.const 0
-        local.set __return_value__
-        br 0
+            i32.ne
+            i32.eqz
+            br_if 1
+        ;;###### putch(1, val);
+        i32.const 1
+        local.get val
+        call putch@i32,i8->void
+        ;;###### ptr = (ptr + 1);
+        local.get ptr
+        i32.const 1
+        i32.add
+        local.set ptr
+        ;;###### val = (*);
+        local.get ptr
+        i32.load8_s
+        local.set val
+        ;;###### index = (index + 1);
+        local.get index
+        i32.const 1
+        i32.add
+        local.set index
+            br 0
+    ;;###### }
+        end
+    end
+    ;;###### return index;
+    local.get index
+    local.set __return_value__
+    br 0
 end
 local.get __return_value__
 ;;###### }
 end
-export func main@i32__ "main"
+export func putstr@i8*->i32 "putstr"
+
+
+;;###### beforestartup void stringconstants() {
+func stringconstants@void->void void ()
+local i32 a
+    ;;###### i8 a = (*);
+    i32.const 100
+    i32.load8_s
+    local.set a
+;;###### }
+end
+
+
+global rw f32 __isNaN32__
+
+global rw f64 __isNaN64__
+
+;;###### export void main() {
+func main@void->void void ()
+
+    ;;###### putstr((0 as i8*));
+    i32.const 0
+    call putstr@i8*->i32
+    drop
+;;###### }
+end
+export func main@void->void "main"

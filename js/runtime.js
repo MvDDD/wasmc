@@ -152,10 +152,12 @@ const u8 = "u8",
 class WasmInstance extends TrueInstance {
 	constructor(wasm, imports, data) {
 		super()
+		let self=this
 		this.stdin = new RingBuffer(4096)
 		this.stdout = new RingBuffer(4096)
 		this.stderr = new RingBuffer(4096)
 		this.defaultData = data;
+		this._dirtyMem = true
 		
 		imports = {
 			"env": imports ?? {},
@@ -163,7 +165,7 @@ class WasmInstance extends TrueInstance {
 				"stdin": this.stdin,
 				"stdout": this.stdout,
 				"stderr": this.stderr,
-				"abort": ()=>{throw new Error(this.stderr.flush())}
+				"abort": ()=>{throw new Error(self.stderr.flush())}
 			}
 		}
 		let flat = flatObj(imports)
@@ -207,11 +209,7 @@ class WasmInstance extends TrueInstance {
 					// every call into wasm invalidates the memorybuffers in js
 					this._dirtyMem = true; 
 					let result;
-					try {
-						result = this.i[key](...a)
-					} catch (e) {
-						this.stderr.write(e.message)
-					}
+					result = this.i[key](...a)
 					if (!this.stderr.isEmpty()) {
 						console.error(this.stderr.flush())
 					}
@@ -225,7 +223,7 @@ class WasmInstance extends TrueInstance {
 			if (typeof fn === 'function') fn();
 		}
 		if (this.defaultData) {
-			this._putString(this.defaultData)
+			Array.from(this.defaultData).forEach((c,i)=>this._s("i8",i,c.charCodeAt(0)))
 		}
 		for (const key in this.startup?.after ?? {}) {
 			const fn = this.startup[key];

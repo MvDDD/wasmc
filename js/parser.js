@@ -213,7 +213,7 @@ function tokenize(input) {
 			col++;
 			
 			// Attach file and adjusted line info here
-			tokens.push(new Token("number", value.toString(), line - lineOffset, col, "i32", currentFile));
+			tokens.push(new Token("number", value.toString(), line - lineOffset, col, "i8", currentFile));
 			continue;
 		}
 		
