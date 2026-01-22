@@ -1,6 +1,5 @@
 f32 __isNaN32__;
 f64 __isNaN64__;
-inline native void *cast_void*(i32 a){ a; }
 inline native f32 *(f32 a, f32 b) { a;b;f32.mul; }
 inline native f32 *(f32 a, i16 b) { a;b;f32.convert_i32_s;f32.mul; }
 inline native f32 *(f32 a, i16 b) { a;b;i32.extend16_s;f32.convert_i32_s;f32.mul; }
@@ -130,66 +129,6 @@ inline native f32 cast_f32(u8*** a) { a;f32.convert_i32_u}
 inline native f32 cast_f32(u8**** a) { a;f32.convert_i32_u}
 inline native f32 cast_f32(u8***** a) { a;f32.convert_i32_u}
 inline native f32 cast_f32(u8****** a) { a;f32.convert_i32_u}
-inline native f32 castf32(f32* a) { a;f32.convert_i32_s; }
-inline native f32 castf32(f32** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(f32*** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(f32**** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(f32***** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(f32****** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(f64* a) { a;f32.convert_i32_s; }
-inline native f32 castf32(f64** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(f64*** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(f64**** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(f64***** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(f64****** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i16* a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i16** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i16*** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i16**** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i16***** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i16****** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i32* a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i32** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i32*** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i32**** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i32***** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i32****** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i64* a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i64** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i64*** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i64**** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i64***** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i64****** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i8* a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i8** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i8*** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i8**** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i8***** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(i8****** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u16* a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u16** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u16*** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u16**** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u16***** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u16****** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u32* a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u32** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u32*** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u32**** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u32***** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u32****** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u64* a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u64** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u64*** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u64**** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u64***** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u64****** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u8* a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u8** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u8*** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u8**** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u8***** a) { a;f32.convert_i32_s; }
-inline native f32 castf32(u8****** a) { a;f32.convert_i32_s; }
 inline native f32 copysign(f32 a, f32 b) { a;b;f32.copysign; }
 inline native f32 max(f32 a, f32 b) { a;b;f32.max; }
 inline native f32 min(f32 a, f32 b) { a;b;f32.min; }
@@ -286,66 +225,6 @@ inline native f32* cast_f32*(u8***** a) { a; }
 inline native f32* cast_f32*(u8****** a) { a; }
 inline native f32* cast_f32*(void *a) { a; }
 inline native f32* cast_f32*(void* a) { a; }
-inline native f32* castf32*(f32* a) { a; }
-inline native f32* castf32*(f32** a) { a; }
-inline native f32* castf32*(f32*** a) { a; }
-inline native f32* castf32*(f32**** a) { a; }
-inline native f32* castf32*(f32***** a) { a; }
-inline native f32* castf32*(f32****** a) { a; }
-inline native f32* castf32*(f64* a) { a; }
-inline native f32* castf32*(f64** a) { a; }
-inline native f32* castf32*(f64*** a) { a; }
-inline native f32* castf32*(f64**** a) { a; }
-inline native f32* castf32*(f64***** a) { a; }
-inline native f32* castf32*(f64****** a) { a; }
-inline native f32* castf32*(i16* a) { a; }
-inline native f32* castf32*(i16** a) { a; }
-inline native f32* castf32*(i16*** a) { a; }
-inline native f32* castf32*(i16**** a) { a; }
-inline native f32* castf32*(i16***** a) { a; }
-inline native f32* castf32*(i16****** a) { a; }
-inline native f32* castf32*(i32* a) { a; }
-inline native f32* castf32*(i32** a) { a; }
-inline native f32* castf32*(i32*** a) { a; }
-inline native f32* castf32*(i32**** a) { a; }
-inline native f32* castf32*(i32***** a) { a; }
-inline native f32* castf32*(i32****** a) { a; }
-inline native f32* castf32*(i64* a) { a; }
-inline native f32* castf32*(i64** a) { a; }
-inline native f32* castf32*(i64*** a) { a; }
-inline native f32* castf32*(i64**** a) { a; }
-inline native f32* castf32*(i64***** a) { a; }
-inline native f32* castf32*(i64****** a) { a; }
-inline native f32* castf32*(i8* a) { a; }
-inline native f32* castf32*(i8** a) { a; }
-inline native f32* castf32*(i8*** a) { a; }
-inline native f32* castf32*(i8**** a) { a; }
-inline native f32* castf32*(i8***** a) { a; }
-inline native f32* castf32*(i8****** a) { a; }
-inline native f32* castf32*(u16* a) { a; }
-inline native f32* castf32*(u16** a) { a; }
-inline native f32* castf32*(u16*** a) { a; }
-inline native f32* castf32*(u16**** a) { a; }
-inline native f32* castf32*(u16***** a) { a; }
-inline native f32* castf32*(u16****** a) { a; }
-inline native f32* castf32*(u32* a) { a; }
-inline native f32* castf32*(u32** a) { a; }
-inline native f32* castf32*(u32*** a) { a; }
-inline native f32* castf32*(u32**** a) { a; }
-inline native f32* castf32*(u32***** a) { a; }
-inline native f32* castf32*(u32****** a) { a; }
-inline native f32* castf32*(u64* a) { a; }
-inline native f32* castf32*(u64** a) { a; }
-inline native f32* castf32*(u64*** a) { a; }
-inline native f32* castf32*(u64**** a) { a; }
-inline native f32* castf32*(u64***** a) { a; }
-inline native f32* castf32*(u64****** a) { a; }
-inline native f32* castf32*(u8* a) { a; }
-inline native f32* castf32*(u8** a) { a; }
-inline native f32* castf32*(u8*** a) { a; }
-inline native f32* castf32*(u8**** a) { a; }
-inline native f32* castf32*(u8***** a) { a; }
-inline native f32* castf32*(u8****** a) { a; }
 inline native f32** *(f32*** a) { a;i32.load; }
 inline native f32** +(f32** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native f32** +(f32** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -439,66 +318,6 @@ inline native f32** cast_f32**(u8***** a) { a; }
 inline native f32** cast_f32**(u8****** a) { a; }
 inline native f32** cast_f32**(void *a) { a; }
 inline native f32** cast_f32**(void** a) { a; }
-inline native f32** castf32**(f32* a) { a; }
-inline native f32** castf32**(f32** a) { a; }
-inline native f32** castf32**(f32*** a) { a; }
-inline native f32** castf32**(f32**** a) { a; }
-inline native f32** castf32**(f32***** a) { a; }
-inline native f32** castf32**(f32****** a) { a; }
-inline native f32** castf32**(f64* a) { a; }
-inline native f32** castf32**(f64** a) { a; }
-inline native f32** castf32**(f64*** a) { a; }
-inline native f32** castf32**(f64**** a) { a; }
-inline native f32** castf32**(f64***** a) { a; }
-inline native f32** castf32**(f64****** a) { a; }
-inline native f32** castf32**(i16* a) { a; }
-inline native f32** castf32**(i16** a) { a; }
-inline native f32** castf32**(i16*** a) { a; }
-inline native f32** castf32**(i16**** a) { a; }
-inline native f32** castf32**(i16***** a) { a; }
-inline native f32** castf32**(i16****** a) { a; }
-inline native f32** castf32**(i32* a) { a; }
-inline native f32** castf32**(i32** a) { a; }
-inline native f32** castf32**(i32*** a) { a; }
-inline native f32** castf32**(i32**** a) { a; }
-inline native f32** castf32**(i32***** a) { a; }
-inline native f32** castf32**(i32****** a) { a; }
-inline native f32** castf32**(i64* a) { a; }
-inline native f32** castf32**(i64** a) { a; }
-inline native f32** castf32**(i64*** a) { a; }
-inline native f32** castf32**(i64**** a) { a; }
-inline native f32** castf32**(i64***** a) { a; }
-inline native f32** castf32**(i64****** a) { a; }
-inline native f32** castf32**(i8* a) { a; }
-inline native f32** castf32**(i8** a) { a; }
-inline native f32** castf32**(i8*** a) { a; }
-inline native f32** castf32**(i8**** a) { a; }
-inline native f32** castf32**(i8***** a) { a; }
-inline native f32** castf32**(i8****** a) { a; }
-inline native f32** castf32**(u16* a) { a; }
-inline native f32** castf32**(u16** a) { a; }
-inline native f32** castf32**(u16*** a) { a; }
-inline native f32** castf32**(u16**** a) { a; }
-inline native f32** castf32**(u16***** a) { a; }
-inline native f32** castf32**(u16****** a) { a; }
-inline native f32** castf32**(u32* a) { a; }
-inline native f32** castf32**(u32** a) { a; }
-inline native f32** castf32**(u32*** a) { a; }
-inline native f32** castf32**(u32**** a) { a; }
-inline native f32** castf32**(u32***** a) { a; }
-inline native f32** castf32**(u32****** a) { a; }
-inline native f32** castf32**(u64* a) { a; }
-inline native f32** castf32**(u64** a) { a; }
-inline native f32** castf32**(u64*** a) { a; }
-inline native f32** castf32**(u64**** a) { a; }
-inline native f32** castf32**(u64***** a) { a; }
-inline native f32** castf32**(u64****** a) { a; }
-inline native f32** castf32**(u8* a) { a; }
-inline native f32** castf32**(u8** a) { a; }
-inline native f32** castf32**(u8*** a) { a; }
-inline native f32** castf32**(u8**** a) { a; }
-inline native f32** castf32**(u8***** a) { a; }
-inline native f32** castf32**(u8****** a) { a; }
 inline native f32*** *(f32**** a) { a;i32.load; }
 inline native f32*** +(f32*** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native f32*** +(f32*** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -592,66 +411,6 @@ inline native f32*** cast_f32***(u8***** a) { a; }
 inline native f32*** cast_f32***(u8****** a) { a; }
 inline native f32*** cast_f32***(void *a) { a; }
 inline native f32*** cast_f32***(void*** a) { a; }
-inline native f32*** castf32***(f32* a) { a; }
-inline native f32*** castf32***(f32** a) { a; }
-inline native f32*** castf32***(f32*** a) { a; }
-inline native f32*** castf32***(f32**** a) { a; }
-inline native f32*** castf32***(f32***** a) { a; }
-inline native f32*** castf32***(f32****** a) { a; }
-inline native f32*** castf32***(f64* a) { a; }
-inline native f32*** castf32***(f64** a) { a; }
-inline native f32*** castf32***(f64*** a) { a; }
-inline native f32*** castf32***(f64**** a) { a; }
-inline native f32*** castf32***(f64***** a) { a; }
-inline native f32*** castf32***(f64****** a) { a; }
-inline native f32*** castf32***(i16* a) { a; }
-inline native f32*** castf32***(i16** a) { a; }
-inline native f32*** castf32***(i16*** a) { a; }
-inline native f32*** castf32***(i16**** a) { a; }
-inline native f32*** castf32***(i16***** a) { a; }
-inline native f32*** castf32***(i16****** a) { a; }
-inline native f32*** castf32***(i32* a) { a; }
-inline native f32*** castf32***(i32** a) { a; }
-inline native f32*** castf32***(i32*** a) { a; }
-inline native f32*** castf32***(i32**** a) { a; }
-inline native f32*** castf32***(i32***** a) { a; }
-inline native f32*** castf32***(i32****** a) { a; }
-inline native f32*** castf32***(i64* a) { a; }
-inline native f32*** castf32***(i64** a) { a; }
-inline native f32*** castf32***(i64*** a) { a; }
-inline native f32*** castf32***(i64**** a) { a; }
-inline native f32*** castf32***(i64***** a) { a; }
-inline native f32*** castf32***(i64****** a) { a; }
-inline native f32*** castf32***(i8* a) { a; }
-inline native f32*** castf32***(i8** a) { a; }
-inline native f32*** castf32***(i8*** a) { a; }
-inline native f32*** castf32***(i8**** a) { a; }
-inline native f32*** castf32***(i8***** a) { a; }
-inline native f32*** castf32***(i8****** a) { a; }
-inline native f32*** castf32***(u16* a) { a; }
-inline native f32*** castf32***(u16** a) { a; }
-inline native f32*** castf32***(u16*** a) { a; }
-inline native f32*** castf32***(u16**** a) { a; }
-inline native f32*** castf32***(u16***** a) { a; }
-inline native f32*** castf32***(u16****** a) { a; }
-inline native f32*** castf32***(u32* a) { a; }
-inline native f32*** castf32***(u32** a) { a; }
-inline native f32*** castf32***(u32*** a) { a; }
-inline native f32*** castf32***(u32**** a) { a; }
-inline native f32*** castf32***(u32***** a) { a; }
-inline native f32*** castf32***(u32****** a) { a; }
-inline native f32*** castf32***(u64* a) { a; }
-inline native f32*** castf32***(u64** a) { a; }
-inline native f32*** castf32***(u64*** a) { a; }
-inline native f32*** castf32***(u64**** a) { a; }
-inline native f32*** castf32***(u64***** a) { a; }
-inline native f32*** castf32***(u64****** a) { a; }
-inline native f32*** castf32***(u8* a) { a; }
-inline native f32*** castf32***(u8** a) { a; }
-inline native f32*** castf32***(u8*** a) { a; }
-inline native f32*** castf32***(u8**** a) { a; }
-inline native f32*** castf32***(u8***** a) { a; }
-inline native f32*** castf32***(u8****** a) { a; }
 inline native f32**** *(f32***** a) { a;i32.load; }
 inline native f32**** +(f32**** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native f32**** +(f32**** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -745,66 +504,6 @@ inline native f32**** cast_f32****(u8***** a) { a; }
 inline native f32**** cast_f32****(u8****** a) { a; }
 inline native f32**** cast_f32****(void *a) { a; }
 inline native f32**** cast_f32****(void**** a) { a; }
-inline native f32**** castf32****(f32* a) { a; }
-inline native f32**** castf32****(f32** a) { a; }
-inline native f32**** castf32****(f32*** a) { a; }
-inline native f32**** castf32****(f32**** a) { a; }
-inline native f32**** castf32****(f32***** a) { a; }
-inline native f32**** castf32****(f32****** a) { a; }
-inline native f32**** castf32****(f64* a) { a; }
-inline native f32**** castf32****(f64** a) { a; }
-inline native f32**** castf32****(f64*** a) { a; }
-inline native f32**** castf32****(f64**** a) { a; }
-inline native f32**** castf32****(f64***** a) { a; }
-inline native f32**** castf32****(f64****** a) { a; }
-inline native f32**** castf32****(i16* a) { a; }
-inline native f32**** castf32****(i16** a) { a; }
-inline native f32**** castf32****(i16*** a) { a; }
-inline native f32**** castf32****(i16**** a) { a; }
-inline native f32**** castf32****(i16***** a) { a; }
-inline native f32**** castf32****(i16****** a) { a; }
-inline native f32**** castf32****(i32* a) { a; }
-inline native f32**** castf32****(i32** a) { a; }
-inline native f32**** castf32****(i32*** a) { a; }
-inline native f32**** castf32****(i32**** a) { a; }
-inline native f32**** castf32****(i32***** a) { a; }
-inline native f32**** castf32****(i32****** a) { a; }
-inline native f32**** castf32****(i64* a) { a; }
-inline native f32**** castf32****(i64** a) { a; }
-inline native f32**** castf32****(i64*** a) { a; }
-inline native f32**** castf32****(i64**** a) { a; }
-inline native f32**** castf32****(i64***** a) { a; }
-inline native f32**** castf32****(i64****** a) { a; }
-inline native f32**** castf32****(i8* a) { a; }
-inline native f32**** castf32****(i8** a) { a; }
-inline native f32**** castf32****(i8*** a) { a; }
-inline native f32**** castf32****(i8**** a) { a; }
-inline native f32**** castf32****(i8***** a) { a; }
-inline native f32**** castf32****(i8****** a) { a; }
-inline native f32**** castf32****(u16* a) { a; }
-inline native f32**** castf32****(u16** a) { a; }
-inline native f32**** castf32****(u16*** a) { a; }
-inline native f32**** castf32****(u16**** a) { a; }
-inline native f32**** castf32****(u16***** a) { a; }
-inline native f32**** castf32****(u16****** a) { a; }
-inline native f32**** castf32****(u32* a) { a; }
-inline native f32**** castf32****(u32** a) { a; }
-inline native f32**** castf32****(u32*** a) { a; }
-inline native f32**** castf32****(u32**** a) { a; }
-inline native f32**** castf32****(u32***** a) { a; }
-inline native f32**** castf32****(u32****** a) { a; }
-inline native f32**** castf32****(u64* a) { a; }
-inline native f32**** castf32****(u64** a) { a; }
-inline native f32**** castf32****(u64*** a) { a; }
-inline native f32**** castf32****(u64**** a) { a; }
-inline native f32**** castf32****(u64***** a) { a; }
-inline native f32**** castf32****(u64****** a) { a; }
-inline native f32**** castf32****(u8* a) { a; }
-inline native f32**** castf32****(u8** a) { a; }
-inline native f32**** castf32****(u8*** a) { a; }
-inline native f32**** castf32****(u8**** a) { a; }
-inline native f32**** castf32****(u8***** a) { a; }
-inline native f32**** castf32****(u8****** a) { a; }
 inline native f32***** *(f32****** a) { a;i32.load; }
 inline native f32***** +(f32***** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native f32***** +(f32***** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -898,66 +597,6 @@ inline native f32***** cast_f32*****(u8***** a) { a; }
 inline native f32***** cast_f32*****(u8****** a) { a; }
 inline native f32***** cast_f32*****(void *a) { a; }
 inline native f32***** cast_f32*****(void***** a) { a; }
-inline native f32***** castf32*****(f32* a) { a; }
-inline native f32***** castf32*****(f32** a) { a; }
-inline native f32***** castf32*****(f32*** a) { a; }
-inline native f32***** castf32*****(f32**** a) { a; }
-inline native f32***** castf32*****(f32***** a) { a; }
-inline native f32***** castf32*****(f32****** a) { a; }
-inline native f32***** castf32*****(f64* a) { a; }
-inline native f32***** castf32*****(f64** a) { a; }
-inline native f32***** castf32*****(f64*** a) { a; }
-inline native f32***** castf32*****(f64**** a) { a; }
-inline native f32***** castf32*****(f64***** a) { a; }
-inline native f32***** castf32*****(f64****** a) { a; }
-inline native f32***** castf32*****(i16* a) { a; }
-inline native f32***** castf32*****(i16** a) { a; }
-inline native f32***** castf32*****(i16*** a) { a; }
-inline native f32***** castf32*****(i16**** a) { a; }
-inline native f32***** castf32*****(i16***** a) { a; }
-inline native f32***** castf32*****(i16****** a) { a; }
-inline native f32***** castf32*****(i32* a) { a; }
-inline native f32***** castf32*****(i32** a) { a; }
-inline native f32***** castf32*****(i32*** a) { a; }
-inline native f32***** castf32*****(i32**** a) { a; }
-inline native f32***** castf32*****(i32***** a) { a; }
-inline native f32***** castf32*****(i32****** a) { a; }
-inline native f32***** castf32*****(i64* a) { a; }
-inline native f32***** castf32*****(i64** a) { a; }
-inline native f32***** castf32*****(i64*** a) { a; }
-inline native f32***** castf32*****(i64**** a) { a; }
-inline native f32***** castf32*****(i64***** a) { a; }
-inline native f32***** castf32*****(i64****** a) { a; }
-inline native f32***** castf32*****(i8* a) { a; }
-inline native f32***** castf32*****(i8** a) { a; }
-inline native f32***** castf32*****(i8*** a) { a; }
-inline native f32***** castf32*****(i8**** a) { a; }
-inline native f32***** castf32*****(i8***** a) { a; }
-inline native f32***** castf32*****(i8****** a) { a; }
-inline native f32***** castf32*****(u16* a) { a; }
-inline native f32***** castf32*****(u16** a) { a; }
-inline native f32***** castf32*****(u16*** a) { a; }
-inline native f32***** castf32*****(u16**** a) { a; }
-inline native f32***** castf32*****(u16***** a) { a; }
-inline native f32***** castf32*****(u16****** a) { a; }
-inline native f32***** castf32*****(u32* a) { a; }
-inline native f32***** castf32*****(u32** a) { a; }
-inline native f32***** castf32*****(u32*** a) { a; }
-inline native f32***** castf32*****(u32**** a) { a; }
-inline native f32***** castf32*****(u32***** a) { a; }
-inline native f32***** castf32*****(u32****** a) { a; }
-inline native f32***** castf32*****(u64* a) { a; }
-inline native f32***** castf32*****(u64** a) { a; }
-inline native f32***** castf32*****(u64*** a) { a; }
-inline native f32***** castf32*****(u64**** a) { a; }
-inline native f32***** castf32*****(u64***** a) { a; }
-inline native f32***** castf32*****(u64****** a) { a; }
-inline native f32***** castf32*****(u8* a) { a; }
-inline native f32***** castf32*****(u8** a) { a; }
-inline native f32***** castf32*****(u8*** a) { a; }
-inline native f32***** castf32*****(u8**** a) { a; }
-inline native f32***** castf32*****(u8***** a) { a; }
-inline native f32***** castf32*****(u8****** a) { a; }
 inline native f32****** +(f32****** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native f32****** +(f32****** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
 inline native f32****** +(f32****** a, i16 b) { a;b;i32.extend16_s;i32.const 4;i32.mul;i32.add; }
@@ -1050,66 +689,6 @@ inline native f32****** cast_f32******(u8***** a) { a; }
 inline native f32****** cast_f32******(u8****** a) { a; }
 inline native f32****** cast_f32******(void *a) { a; }
 inline native f32****** cast_f32******(void****** a) { a; }
-inline native f32****** castf32******(f32* a) { a; }
-inline native f32****** castf32******(f32** a) { a; }
-inline native f32****** castf32******(f32*** a) { a; }
-inline native f32****** castf32******(f32**** a) { a; }
-inline native f32****** castf32******(f32***** a) { a; }
-inline native f32****** castf32******(f32****** a) { a; }
-inline native f32****** castf32******(f64* a) { a; }
-inline native f32****** castf32******(f64** a) { a; }
-inline native f32****** castf32******(f64*** a) { a; }
-inline native f32****** castf32******(f64**** a) { a; }
-inline native f32****** castf32******(f64***** a) { a; }
-inline native f32****** castf32******(f64****** a) { a; }
-inline native f32****** castf32******(i16* a) { a; }
-inline native f32****** castf32******(i16** a) { a; }
-inline native f32****** castf32******(i16*** a) { a; }
-inline native f32****** castf32******(i16**** a) { a; }
-inline native f32****** castf32******(i16***** a) { a; }
-inline native f32****** castf32******(i16****** a) { a; }
-inline native f32****** castf32******(i32* a) { a; }
-inline native f32****** castf32******(i32** a) { a; }
-inline native f32****** castf32******(i32*** a) { a; }
-inline native f32****** castf32******(i32**** a) { a; }
-inline native f32****** castf32******(i32***** a) { a; }
-inline native f32****** castf32******(i32****** a) { a; }
-inline native f32****** castf32******(i64* a) { a; }
-inline native f32****** castf32******(i64** a) { a; }
-inline native f32****** castf32******(i64*** a) { a; }
-inline native f32****** castf32******(i64**** a) { a; }
-inline native f32****** castf32******(i64***** a) { a; }
-inline native f32****** castf32******(i64****** a) { a; }
-inline native f32****** castf32******(i8* a) { a; }
-inline native f32****** castf32******(i8** a) { a; }
-inline native f32****** castf32******(i8*** a) { a; }
-inline native f32****** castf32******(i8**** a) { a; }
-inline native f32****** castf32******(i8***** a) { a; }
-inline native f32****** castf32******(i8****** a) { a; }
-inline native f32****** castf32******(u16* a) { a; }
-inline native f32****** castf32******(u16** a) { a; }
-inline native f32****** castf32******(u16*** a) { a; }
-inline native f32****** castf32******(u16**** a) { a; }
-inline native f32****** castf32******(u16***** a) { a; }
-inline native f32****** castf32******(u16****** a) { a; }
-inline native f32****** castf32******(u32* a) { a; }
-inline native f32****** castf32******(u32** a) { a; }
-inline native f32****** castf32******(u32*** a) { a; }
-inline native f32****** castf32******(u32**** a) { a; }
-inline native f32****** castf32******(u32***** a) { a; }
-inline native f32****** castf32******(u32****** a) { a; }
-inline native f32****** castf32******(u64* a) { a; }
-inline native f32****** castf32******(u64** a) { a; }
-inline native f32****** castf32******(u64*** a) { a; }
-inline native f32****** castf32******(u64**** a) { a; }
-inline native f32****** castf32******(u64***** a) { a; }
-inline native f32****** castf32******(u64****** a) { a; }
-inline native f32****** castf32******(u8* a) { a; }
-inline native f32****** castf32******(u8** a) { a; }
-inline native f32****** castf32******(u8*** a) { a; }
-inline native f32****** castf32******(u8**** a) { a; }
-inline native f32****** castf32******(u8***** a) { a; }
-inline native f32****** castf32******(u8****** a) { a; }
 inline native f64 *(f32 a, f64 b) { a;f64.promote_f32;b;f64.mul; }
 inline native f64 *(f64 a, f32 b) { a;b;f64.promote_f32;f64.mul; }
 inline native f64 *(f64 a, f64 b) { a;b;f64.mul; }
@@ -1246,66 +825,6 @@ inline native f64 cast_f64(u8*** a) { a;i64.extend_i32_u }
 inline native f64 cast_f64(u8**** a) { a;i64.extend_i32_u }
 inline native f64 cast_f64(u8***** a) { a;i64.extend_i32_u }
 inline native f64 cast_f64(u8****** a) { a;i64.extend_i32_u }
-inline native f64 castf64(f32* a) { a;f64.convert_i32_s; }
-inline native f64 castf64(f32** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(f32*** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(f32**** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(f32***** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(f32****** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(f64* a) { a;f64.convert_i32_s; }
-inline native f64 castf64(f64** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(f64*** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(f64**** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(f64***** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(f64****** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i16* a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i16** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i16*** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i16**** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i16***** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i16****** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i32* a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i32** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i32*** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i32**** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i32***** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i32****** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i64* a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i64** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i64*** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i64**** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i64***** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i64****** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i8* a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i8** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i8*** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i8**** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i8***** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(i8****** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u16* a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u16** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u16*** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u16**** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u16***** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u16****** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u32* a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u32** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u32*** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u32**** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u32***** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u32****** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u64* a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u64** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u64*** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u64**** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u64***** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u64****** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u8* a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u8** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u8*** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u8**** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u8***** a) { a;f64.convert_i32_s; }
-inline native f64 castf64(u8****** a) { a;f64.convert_i32_s; }
 inline native f64 copysign(f64 a, f64 b) { a;b;f64.copysign; }
 inline native f64 max(f64 a, f64 b) { a;b;f64.max; }
 inline native f64 min(f64 a, f64 b) { a;b;f64.min; }
@@ -1404,66 +923,6 @@ inline native f64* cast_f64*(u8***** a) { a; }
 inline native f64* cast_f64*(u8****** a) { a; }
 inline native f64* cast_f64*(void *a) { a; }
 inline native f64* cast_f64*(void* a) { a; }
-inline native f64* castf64*(f32* a) { a; }
-inline native f64* castf64*(f32** a) { a; }
-inline native f64* castf64*(f32*** a) { a; }
-inline native f64* castf64*(f32**** a) { a; }
-inline native f64* castf64*(f32***** a) { a; }
-inline native f64* castf64*(f32****** a) { a; }
-inline native f64* castf64*(f64* a) { a; }
-inline native f64* castf64*(f64** a) { a; }
-inline native f64* castf64*(f64*** a) { a; }
-inline native f64* castf64*(f64**** a) { a; }
-inline native f64* castf64*(f64***** a) { a; }
-inline native f64* castf64*(f64****** a) { a; }
-inline native f64* castf64*(i16* a) { a; }
-inline native f64* castf64*(i16** a) { a; }
-inline native f64* castf64*(i16*** a) { a; }
-inline native f64* castf64*(i16**** a) { a; }
-inline native f64* castf64*(i16***** a) { a; }
-inline native f64* castf64*(i16****** a) { a; }
-inline native f64* castf64*(i32* a) { a; }
-inline native f64* castf64*(i32** a) { a; }
-inline native f64* castf64*(i32*** a) { a; }
-inline native f64* castf64*(i32**** a) { a; }
-inline native f64* castf64*(i32***** a) { a; }
-inline native f64* castf64*(i32****** a) { a; }
-inline native f64* castf64*(i64* a) { a; }
-inline native f64* castf64*(i64** a) { a; }
-inline native f64* castf64*(i64*** a) { a; }
-inline native f64* castf64*(i64**** a) { a; }
-inline native f64* castf64*(i64***** a) { a; }
-inline native f64* castf64*(i64****** a) { a; }
-inline native f64* castf64*(i8* a) { a; }
-inline native f64* castf64*(i8** a) { a; }
-inline native f64* castf64*(i8*** a) { a; }
-inline native f64* castf64*(i8**** a) { a; }
-inline native f64* castf64*(i8***** a) { a; }
-inline native f64* castf64*(i8****** a) { a; }
-inline native f64* castf64*(u16* a) { a; }
-inline native f64* castf64*(u16** a) { a; }
-inline native f64* castf64*(u16*** a) { a; }
-inline native f64* castf64*(u16**** a) { a; }
-inline native f64* castf64*(u16***** a) { a; }
-inline native f64* castf64*(u16****** a) { a; }
-inline native f64* castf64*(u32* a) { a; }
-inline native f64* castf64*(u32** a) { a; }
-inline native f64* castf64*(u32*** a) { a; }
-inline native f64* castf64*(u32**** a) { a; }
-inline native f64* castf64*(u32***** a) { a; }
-inline native f64* castf64*(u32****** a) { a; }
-inline native f64* castf64*(u64* a) { a; }
-inline native f64* castf64*(u64** a) { a; }
-inline native f64* castf64*(u64*** a) { a; }
-inline native f64* castf64*(u64**** a) { a; }
-inline native f64* castf64*(u64***** a) { a; }
-inline native f64* castf64*(u64****** a) { a; }
-inline native f64* castf64*(u8* a) { a; }
-inline native f64* castf64*(u8** a) { a; }
-inline native f64* castf64*(u8*** a) { a; }
-inline native f64* castf64*(u8**** a) { a; }
-inline native f64* castf64*(u8***** a) { a; }
-inline native f64* castf64*(u8****** a) { a; }
 inline native f64** *(f64*** a) { a;i32.load; }
 inline native f64** +(f64** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
 inline native f64** +(f64** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 8;i32.mul;i32.add; }
@@ -1559,66 +1018,6 @@ inline native f64** cast_f64**(u8***** a) { a; }
 inline native f64** cast_f64**(u8****** a) { a; }
 inline native f64** cast_f64**(void *a) { a; }
 inline native f64** cast_f64**(void** a) { a; }
-inline native f64** castf64**(f32* a) { a; }
-inline native f64** castf64**(f32** a) { a; }
-inline native f64** castf64**(f32*** a) { a; }
-inline native f64** castf64**(f32**** a) { a; }
-inline native f64** castf64**(f32***** a) { a; }
-inline native f64** castf64**(f32****** a) { a; }
-inline native f64** castf64**(f64* a) { a; }
-inline native f64** castf64**(f64** a) { a; }
-inline native f64** castf64**(f64*** a) { a; }
-inline native f64** castf64**(f64**** a) { a; }
-inline native f64** castf64**(f64***** a) { a; }
-inline native f64** castf64**(f64****** a) { a; }
-inline native f64** castf64**(i16* a) { a; }
-inline native f64** castf64**(i16** a) { a; }
-inline native f64** castf64**(i16*** a) { a; }
-inline native f64** castf64**(i16**** a) { a; }
-inline native f64** castf64**(i16***** a) { a; }
-inline native f64** castf64**(i16****** a) { a; }
-inline native f64** castf64**(i32* a) { a; }
-inline native f64** castf64**(i32** a) { a; }
-inline native f64** castf64**(i32*** a) { a; }
-inline native f64** castf64**(i32**** a) { a; }
-inline native f64** castf64**(i32***** a) { a; }
-inline native f64** castf64**(i32****** a) { a; }
-inline native f64** castf64**(i64* a) { a; }
-inline native f64** castf64**(i64** a) { a; }
-inline native f64** castf64**(i64*** a) { a; }
-inline native f64** castf64**(i64**** a) { a; }
-inline native f64** castf64**(i64***** a) { a; }
-inline native f64** castf64**(i64****** a) { a; }
-inline native f64** castf64**(i8* a) { a; }
-inline native f64** castf64**(i8** a) { a; }
-inline native f64** castf64**(i8*** a) { a; }
-inline native f64** castf64**(i8**** a) { a; }
-inline native f64** castf64**(i8***** a) { a; }
-inline native f64** castf64**(i8****** a) { a; }
-inline native f64** castf64**(u16* a) { a; }
-inline native f64** castf64**(u16** a) { a; }
-inline native f64** castf64**(u16*** a) { a; }
-inline native f64** castf64**(u16**** a) { a; }
-inline native f64** castf64**(u16***** a) { a; }
-inline native f64** castf64**(u16****** a) { a; }
-inline native f64** castf64**(u32* a) { a; }
-inline native f64** castf64**(u32** a) { a; }
-inline native f64** castf64**(u32*** a) { a; }
-inline native f64** castf64**(u32**** a) { a; }
-inline native f64** castf64**(u32***** a) { a; }
-inline native f64** castf64**(u32****** a) { a; }
-inline native f64** castf64**(u64* a) { a; }
-inline native f64** castf64**(u64** a) { a; }
-inline native f64** castf64**(u64*** a) { a; }
-inline native f64** castf64**(u64**** a) { a; }
-inline native f64** castf64**(u64***** a) { a; }
-inline native f64** castf64**(u64****** a) { a; }
-inline native f64** castf64**(u8* a) { a; }
-inline native f64** castf64**(u8** a) { a; }
-inline native f64** castf64**(u8*** a) { a; }
-inline native f64** castf64**(u8**** a) { a; }
-inline native f64** castf64**(u8***** a) { a; }
-inline native f64** castf64**(u8****** a) { a; }
 inline native f64*** *(f64**** a) { a;i32.load; }
 inline native f64*** +(f64*** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
 inline native f64*** +(f64*** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 8;i32.mul;i32.add; }
@@ -1714,66 +1113,6 @@ inline native f64*** cast_f64***(u8***** a) { a; }
 inline native f64*** cast_f64***(u8****** a) { a; }
 inline native f64*** cast_f64***(void *a) { a; }
 inline native f64*** cast_f64***(void*** a) { a; }
-inline native f64*** castf64***(f32* a) { a; }
-inline native f64*** castf64***(f32** a) { a; }
-inline native f64*** castf64***(f32*** a) { a; }
-inline native f64*** castf64***(f32**** a) { a; }
-inline native f64*** castf64***(f32***** a) { a; }
-inline native f64*** castf64***(f32****** a) { a; }
-inline native f64*** castf64***(f64* a) { a; }
-inline native f64*** castf64***(f64** a) { a; }
-inline native f64*** castf64***(f64*** a) { a; }
-inline native f64*** castf64***(f64**** a) { a; }
-inline native f64*** castf64***(f64***** a) { a; }
-inline native f64*** castf64***(f64****** a) { a; }
-inline native f64*** castf64***(i16* a) { a; }
-inline native f64*** castf64***(i16** a) { a; }
-inline native f64*** castf64***(i16*** a) { a; }
-inline native f64*** castf64***(i16**** a) { a; }
-inline native f64*** castf64***(i16***** a) { a; }
-inline native f64*** castf64***(i16****** a) { a; }
-inline native f64*** castf64***(i32* a) { a; }
-inline native f64*** castf64***(i32** a) { a; }
-inline native f64*** castf64***(i32*** a) { a; }
-inline native f64*** castf64***(i32**** a) { a; }
-inline native f64*** castf64***(i32***** a) { a; }
-inline native f64*** castf64***(i32****** a) { a; }
-inline native f64*** castf64***(i64* a) { a; }
-inline native f64*** castf64***(i64** a) { a; }
-inline native f64*** castf64***(i64*** a) { a; }
-inline native f64*** castf64***(i64**** a) { a; }
-inline native f64*** castf64***(i64***** a) { a; }
-inline native f64*** castf64***(i64****** a) { a; }
-inline native f64*** castf64***(i8* a) { a; }
-inline native f64*** castf64***(i8** a) { a; }
-inline native f64*** castf64***(i8*** a) { a; }
-inline native f64*** castf64***(i8**** a) { a; }
-inline native f64*** castf64***(i8***** a) { a; }
-inline native f64*** castf64***(i8****** a) { a; }
-inline native f64*** castf64***(u16* a) { a; }
-inline native f64*** castf64***(u16** a) { a; }
-inline native f64*** castf64***(u16*** a) { a; }
-inline native f64*** castf64***(u16**** a) { a; }
-inline native f64*** castf64***(u16***** a) { a; }
-inline native f64*** castf64***(u16****** a) { a; }
-inline native f64*** castf64***(u32* a) { a; }
-inline native f64*** castf64***(u32** a) { a; }
-inline native f64*** castf64***(u32*** a) { a; }
-inline native f64*** castf64***(u32**** a) { a; }
-inline native f64*** castf64***(u32***** a) { a; }
-inline native f64*** castf64***(u32****** a) { a; }
-inline native f64*** castf64***(u64* a) { a; }
-inline native f64*** castf64***(u64** a) { a; }
-inline native f64*** castf64***(u64*** a) { a; }
-inline native f64*** castf64***(u64**** a) { a; }
-inline native f64*** castf64***(u64***** a) { a; }
-inline native f64*** castf64***(u64****** a) { a; }
-inline native f64*** castf64***(u8* a) { a; }
-inline native f64*** castf64***(u8** a) { a; }
-inline native f64*** castf64***(u8*** a) { a; }
-inline native f64*** castf64***(u8**** a) { a; }
-inline native f64*** castf64***(u8***** a) { a; }
-inline native f64*** castf64***(u8****** a) { a; }
 inline native f64**** *(f64***** a) { a;i32.load; }
 inline native f64**** +(f64**** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
 inline native f64**** +(f64**** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 8;i32.mul;i32.add; }
@@ -1869,66 +1208,6 @@ inline native f64**** cast_f64****(u8***** a) { a; }
 inline native f64**** cast_f64****(u8****** a) { a; }
 inline native f64**** cast_f64****(void *a) { a; }
 inline native f64**** cast_f64****(void**** a) { a; }
-inline native f64**** castf64****(f32* a) { a; }
-inline native f64**** castf64****(f32** a) { a; }
-inline native f64**** castf64****(f32*** a) { a; }
-inline native f64**** castf64****(f32**** a) { a; }
-inline native f64**** castf64****(f32***** a) { a; }
-inline native f64**** castf64****(f32****** a) { a; }
-inline native f64**** castf64****(f64* a) { a; }
-inline native f64**** castf64****(f64** a) { a; }
-inline native f64**** castf64****(f64*** a) { a; }
-inline native f64**** castf64****(f64**** a) { a; }
-inline native f64**** castf64****(f64***** a) { a; }
-inline native f64**** castf64****(f64****** a) { a; }
-inline native f64**** castf64****(i16* a) { a; }
-inline native f64**** castf64****(i16** a) { a; }
-inline native f64**** castf64****(i16*** a) { a; }
-inline native f64**** castf64****(i16**** a) { a; }
-inline native f64**** castf64****(i16***** a) { a; }
-inline native f64**** castf64****(i16****** a) { a; }
-inline native f64**** castf64****(i32* a) { a; }
-inline native f64**** castf64****(i32** a) { a; }
-inline native f64**** castf64****(i32*** a) { a; }
-inline native f64**** castf64****(i32**** a) { a; }
-inline native f64**** castf64****(i32***** a) { a; }
-inline native f64**** castf64****(i32****** a) { a; }
-inline native f64**** castf64****(i64* a) { a; }
-inline native f64**** castf64****(i64** a) { a; }
-inline native f64**** castf64****(i64*** a) { a; }
-inline native f64**** castf64****(i64**** a) { a; }
-inline native f64**** castf64****(i64***** a) { a; }
-inline native f64**** castf64****(i64****** a) { a; }
-inline native f64**** castf64****(i8* a) { a; }
-inline native f64**** castf64****(i8** a) { a; }
-inline native f64**** castf64****(i8*** a) { a; }
-inline native f64**** castf64****(i8**** a) { a; }
-inline native f64**** castf64****(i8***** a) { a; }
-inline native f64**** castf64****(i8****** a) { a; }
-inline native f64**** castf64****(u16* a) { a; }
-inline native f64**** castf64****(u16** a) { a; }
-inline native f64**** castf64****(u16*** a) { a; }
-inline native f64**** castf64****(u16**** a) { a; }
-inline native f64**** castf64****(u16***** a) { a; }
-inline native f64**** castf64****(u16****** a) { a; }
-inline native f64**** castf64****(u32* a) { a; }
-inline native f64**** castf64****(u32** a) { a; }
-inline native f64**** castf64****(u32*** a) { a; }
-inline native f64**** castf64****(u32**** a) { a; }
-inline native f64**** castf64****(u32***** a) { a; }
-inline native f64**** castf64****(u32****** a) { a; }
-inline native f64**** castf64****(u64* a) { a; }
-inline native f64**** castf64****(u64** a) { a; }
-inline native f64**** castf64****(u64*** a) { a; }
-inline native f64**** castf64****(u64**** a) { a; }
-inline native f64**** castf64****(u64***** a) { a; }
-inline native f64**** castf64****(u64****** a) { a; }
-inline native f64**** castf64****(u8* a) { a; }
-inline native f64**** castf64****(u8** a) { a; }
-inline native f64**** castf64****(u8*** a) { a; }
-inline native f64**** castf64****(u8**** a) { a; }
-inline native f64**** castf64****(u8***** a) { a; }
-inline native f64**** castf64****(u8****** a) { a; }
 inline native f64***** *(f64****** a) { a;i32.load; }
 inline native f64***** +(f64***** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
 inline native f64***** +(f64***** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 8;i32.mul;i32.add; }
@@ -2024,66 +1303,6 @@ inline native f64***** cast_f64*****(u8***** a) { a; }
 inline native f64***** cast_f64*****(u8****** a) { a; }
 inline native f64***** cast_f64*****(void *a) { a; }
 inline native f64***** cast_f64*****(void***** a) { a; }
-inline native f64***** castf64*****(f32* a) { a; }
-inline native f64***** castf64*****(f32** a) { a; }
-inline native f64***** castf64*****(f32*** a) { a; }
-inline native f64***** castf64*****(f32**** a) { a; }
-inline native f64***** castf64*****(f32***** a) { a; }
-inline native f64***** castf64*****(f32****** a) { a; }
-inline native f64***** castf64*****(f64* a) { a; }
-inline native f64***** castf64*****(f64** a) { a; }
-inline native f64***** castf64*****(f64*** a) { a; }
-inline native f64***** castf64*****(f64**** a) { a; }
-inline native f64***** castf64*****(f64***** a) { a; }
-inline native f64***** castf64*****(f64****** a) { a; }
-inline native f64***** castf64*****(i16* a) { a; }
-inline native f64***** castf64*****(i16** a) { a; }
-inline native f64***** castf64*****(i16*** a) { a; }
-inline native f64***** castf64*****(i16**** a) { a; }
-inline native f64***** castf64*****(i16***** a) { a; }
-inline native f64***** castf64*****(i16****** a) { a; }
-inline native f64***** castf64*****(i32* a) { a; }
-inline native f64***** castf64*****(i32** a) { a; }
-inline native f64***** castf64*****(i32*** a) { a; }
-inline native f64***** castf64*****(i32**** a) { a; }
-inline native f64***** castf64*****(i32***** a) { a; }
-inline native f64***** castf64*****(i32****** a) { a; }
-inline native f64***** castf64*****(i64* a) { a; }
-inline native f64***** castf64*****(i64** a) { a; }
-inline native f64***** castf64*****(i64*** a) { a; }
-inline native f64***** castf64*****(i64**** a) { a; }
-inline native f64***** castf64*****(i64***** a) { a; }
-inline native f64***** castf64*****(i64****** a) { a; }
-inline native f64***** castf64*****(i8* a) { a; }
-inline native f64***** castf64*****(i8** a) { a; }
-inline native f64***** castf64*****(i8*** a) { a; }
-inline native f64***** castf64*****(i8**** a) { a; }
-inline native f64***** castf64*****(i8***** a) { a; }
-inline native f64***** castf64*****(i8****** a) { a; }
-inline native f64***** castf64*****(u16* a) { a; }
-inline native f64***** castf64*****(u16** a) { a; }
-inline native f64***** castf64*****(u16*** a) { a; }
-inline native f64***** castf64*****(u16**** a) { a; }
-inline native f64***** castf64*****(u16***** a) { a; }
-inline native f64***** castf64*****(u16****** a) { a; }
-inline native f64***** castf64*****(u32* a) { a; }
-inline native f64***** castf64*****(u32** a) { a; }
-inline native f64***** castf64*****(u32*** a) { a; }
-inline native f64***** castf64*****(u32**** a) { a; }
-inline native f64***** castf64*****(u32***** a) { a; }
-inline native f64***** castf64*****(u32****** a) { a; }
-inline native f64***** castf64*****(u64* a) { a; }
-inline native f64***** castf64*****(u64** a) { a; }
-inline native f64***** castf64*****(u64*** a) { a; }
-inline native f64***** castf64*****(u64**** a) { a; }
-inline native f64***** castf64*****(u64***** a) { a; }
-inline native f64***** castf64*****(u64****** a) { a; }
-inline native f64***** castf64*****(u8* a) { a; }
-inline native f64***** castf64*****(u8** a) { a; }
-inline native f64***** castf64*****(u8*** a) { a; }
-inline native f64***** castf64*****(u8**** a) { a; }
-inline native f64***** castf64*****(u8***** a) { a; }
-inline native f64***** castf64*****(u8****** a) { a; }
 inline native f64****** +(f64****** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
 inline native f64****** +(f64****** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 8;i32.mul;i32.add; }
 inline native f64****** +(f64****** a, i16 b) { a;b;i32.extend16_s;i32.const 8;i32.mul;i32.add; }
@@ -2178,66 +1397,6 @@ inline native f64****** cast_f64******(u8***** a) { a; }
 inline native f64****** cast_f64******(u8****** a) { a; }
 inline native f64****** cast_f64******(void *a) { a; }
 inline native f64****** cast_f64******(void****** a) { a; }
-inline native f64****** castf64******(f32* a) { a; }
-inline native f64****** castf64******(f32** a) { a; }
-inline native f64****** castf64******(f32*** a) { a; }
-inline native f64****** castf64******(f32**** a) { a; }
-inline native f64****** castf64******(f32***** a) { a; }
-inline native f64****** castf64******(f32****** a) { a; }
-inline native f64****** castf64******(f64* a) { a; }
-inline native f64****** castf64******(f64** a) { a; }
-inline native f64****** castf64******(f64*** a) { a; }
-inline native f64****** castf64******(f64**** a) { a; }
-inline native f64****** castf64******(f64***** a) { a; }
-inline native f64****** castf64******(f64****** a) { a; }
-inline native f64****** castf64******(i16* a) { a; }
-inline native f64****** castf64******(i16** a) { a; }
-inline native f64****** castf64******(i16*** a) { a; }
-inline native f64****** castf64******(i16**** a) { a; }
-inline native f64****** castf64******(i16***** a) { a; }
-inline native f64****** castf64******(i16****** a) { a; }
-inline native f64****** castf64******(i32* a) { a; }
-inline native f64****** castf64******(i32** a) { a; }
-inline native f64****** castf64******(i32*** a) { a; }
-inline native f64****** castf64******(i32**** a) { a; }
-inline native f64****** castf64******(i32***** a) { a; }
-inline native f64****** castf64******(i32****** a) { a; }
-inline native f64****** castf64******(i64* a) { a; }
-inline native f64****** castf64******(i64** a) { a; }
-inline native f64****** castf64******(i64*** a) { a; }
-inline native f64****** castf64******(i64**** a) { a; }
-inline native f64****** castf64******(i64***** a) { a; }
-inline native f64****** castf64******(i64****** a) { a; }
-inline native f64****** castf64******(i8* a) { a; }
-inline native f64****** castf64******(i8** a) { a; }
-inline native f64****** castf64******(i8*** a) { a; }
-inline native f64****** castf64******(i8**** a) { a; }
-inline native f64****** castf64******(i8***** a) { a; }
-inline native f64****** castf64******(i8****** a) { a; }
-inline native f64****** castf64******(u16* a) { a; }
-inline native f64****** castf64******(u16** a) { a; }
-inline native f64****** castf64******(u16*** a) { a; }
-inline native f64****** castf64******(u16**** a) { a; }
-inline native f64****** castf64******(u16***** a) { a; }
-inline native f64****** castf64******(u16****** a) { a; }
-inline native f64****** castf64******(u32* a) { a; }
-inline native f64****** castf64******(u32** a) { a; }
-inline native f64****** castf64******(u32*** a) { a; }
-inline native f64****** castf64******(u32**** a) { a; }
-inline native f64****** castf64******(u32***** a) { a; }
-inline native f64****** castf64******(u32****** a) { a; }
-inline native f64****** castf64******(u64* a) { a; }
-inline native f64****** castf64******(u64** a) { a; }
-inline native f64****** castf64******(u64*** a) { a; }
-inline native f64****** castf64******(u64**** a) { a; }
-inline native f64****** castf64******(u64***** a) { a; }
-inline native f64****** castf64******(u64****** a) { a; }
-inline native f64****** castf64******(u8* a) { a; }
-inline native f64****** castf64******(u8** a) { a; }
-inline native f64****** castf64******(u8*** a) { a; }
-inline native f64****** castf64******(u8**** a) { a; }
-inline native f64****** castf64******(u8***** a) { a; }
-inline native f64****** castf64******(u8****** a) { a; }
 inline native i16 %(i16 a, i16 b) { a;b;i32.rem_s; }
 inline native i16 &(i16 a, i16 b) { a;b;i32.and; }
 inline native i16 *(i16 a, i16 b) { a;b;i32.mul;i32.extend16_s; }
@@ -2342,66 +1501,6 @@ inline native i16 cast_i16(u8*** a) { a;i32.extend16_s}
 inline native i16 cast_i16(u8**** a) { a;i32.extend16_s}
 inline native i16 cast_i16(u8***** a) { a;i32.extend16_s}
 inline native i16 cast_i16(u8****** a) { a;i32.extend16_s}
-inline native i16 casti16(f32* a) { a;i32.extend16_s; }
-inline native i16 casti16(f32** a) { a;i32.extend16_s; }
-inline native i16 casti16(f32*** a) { a;i32.extend16_s; }
-inline native i16 casti16(f32**** a) { a;i32.extend16_s; }
-inline native i16 casti16(f32***** a) { a;i32.extend16_s; }
-inline native i16 casti16(f32****** a) { a;i32.extend16_s; }
-inline native i16 casti16(f64* a) { a;i32.extend16_s; }
-inline native i16 casti16(f64** a) { a;i32.extend16_s; }
-inline native i16 casti16(f64*** a) { a;i32.extend16_s; }
-inline native i16 casti16(f64**** a) { a;i32.extend16_s; }
-inline native i16 casti16(f64***** a) { a;i32.extend16_s; }
-inline native i16 casti16(f64****** a) { a;i32.extend16_s; }
-inline native i16 casti16(i16* a) { a;i32.extend16_s; }
-inline native i16 casti16(i16** a) { a;i32.extend16_s; }
-inline native i16 casti16(i16*** a) { a;i32.extend16_s; }
-inline native i16 casti16(i16**** a) { a;i32.extend16_s; }
-inline native i16 casti16(i16***** a) { a;i32.extend16_s; }
-inline native i16 casti16(i16****** a) { a;i32.extend16_s; }
-inline native i16 casti16(i32* a) { a;i32.extend16_s; }
-inline native i16 casti16(i32** a) { a;i32.extend16_s; }
-inline native i16 casti16(i32*** a) { a;i32.extend16_s; }
-inline native i16 casti16(i32**** a) { a;i32.extend16_s; }
-inline native i16 casti16(i32***** a) { a;i32.extend16_s; }
-inline native i16 casti16(i32****** a) { a;i32.extend16_s; }
-inline native i16 casti16(i64* a) { a;i32.extend16_s; }
-inline native i16 casti16(i64** a) { a;i32.extend16_s; }
-inline native i16 casti16(i64*** a) { a;i32.extend16_s; }
-inline native i16 casti16(i64**** a) { a;i32.extend16_s; }
-inline native i16 casti16(i64***** a) { a;i32.extend16_s; }
-inline native i16 casti16(i64****** a) { a;i32.extend16_s; }
-inline native i16 casti16(i8* a) { a;i32.extend16_s; }
-inline native i16 casti16(i8** a) { a;i32.extend16_s; }
-inline native i16 casti16(i8*** a) { a;i32.extend16_s; }
-inline native i16 casti16(i8**** a) { a;i32.extend16_s; }
-inline native i16 casti16(i8***** a) { a;i32.extend16_s; }
-inline native i16 casti16(i8****** a) { a;i32.extend16_s; }
-inline native i16 casti16(u16* a) { a;i32.extend16_s; }
-inline native i16 casti16(u16** a) { a;i32.extend16_s; }
-inline native i16 casti16(u16*** a) { a;i32.extend16_s; }
-inline native i16 casti16(u16**** a) { a;i32.extend16_s; }
-inline native i16 casti16(u16***** a) { a;i32.extend16_s; }
-inline native i16 casti16(u16****** a) { a;i32.extend16_s; }
-inline native i16 casti16(u32* a) { a;i32.extend16_s; }
-inline native i16 casti16(u32** a) { a;i32.extend16_s; }
-inline native i16 casti16(u32*** a) { a;i32.extend16_s; }
-inline native i16 casti16(u32**** a) { a;i32.extend16_s; }
-inline native i16 casti16(u32***** a) { a;i32.extend16_s; }
-inline native i16 casti16(u32****** a) { a;i32.extend16_s; }
-inline native i16 casti16(u64* a) { a;i32.extend16_s; }
-inline native i16 casti16(u64** a) { a;i32.extend16_s; }
-inline native i16 casti16(u64*** a) { a;i32.extend16_s; }
-inline native i16 casti16(u64**** a) { a;i32.extend16_s; }
-inline native i16 casti16(u64***** a) { a;i32.extend16_s; }
-inline native i16 casti16(u64****** a) { a;i32.extend16_s; }
-inline native i16 casti16(u8* a) { a;i32.extend16_s; }
-inline native i16 casti16(u8** a) { a;i32.extend16_s; }
-inline native i16 casti16(u8*** a) { a;i32.extend16_s; }
-inline native i16 casti16(u8**** a) { a;i32.extend16_s; }
-inline native i16 casti16(u8***** a) { a;i32.extend16_s; }
-inline native i16 casti16(u8****** a) { a;i32.extend16_s; }
 inline native i16 rotl(i16 a, i16 b) { a;b;i32.rotl; }
 inline native i16 rotr(i16 a, i16 b) { a;b;i32.rotr; }
 inline native i16 |(i16 a, i16 b) { a;b;i32.or; }
@@ -2499,66 +1598,6 @@ inline native i16* cast_i16*(u8***** a) { a; }
 inline native i16* cast_i16*(u8****** a) { a; }
 inline native i16* cast_i16*(void *a) { a; }
 inline native i16* cast_i16*(void* a) { a; }
-inline native i16* casti16*(f32* a) { a; }
-inline native i16* casti16*(f32** a) { a; }
-inline native i16* casti16*(f32*** a) { a; }
-inline native i16* casti16*(f32**** a) { a; }
-inline native i16* casti16*(f32***** a) { a; }
-inline native i16* casti16*(f32****** a) { a; }
-inline native i16* casti16*(f64* a) { a; }
-inline native i16* casti16*(f64** a) { a; }
-inline native i16* casti16*(f64*** a) { a; }
-inline native i16* casti16*(f64**** a) { a; }
-inline native i16* casti16*(f64***** a) { a; }
-inline native i16* casti16*(f64****** a) { a; }
-inline native i16* casti16*(i16* a) { a; }
-inline native i16* casti16*(i16** a) { a; }
-inline native i16* casti16*(i16*** a) { a; }
-inline native i16* casti16*(i16**** a) { a; }
-inline native i16* casti16*(i16***** a) { a; }
-inline native i16* casti16*(i16****** a) { a; }
-inline native i16* casti16*(i32* a) { a; }
-inline native i16* casti16*(i32** a) { a; }
-inline native i16* casti16*(i32*** a) { a; }
-inline native i16* casti16*(i32**** a) { a; }
-inline native i16* casti16*(i32***** a) { a; }
-inline native i16* casti16*(i32****** a) { a; }
-inline native i16* casti16*(i64* a) { a; }
-inline native i16* casti16*(i64** a) { a; }
-inline native i16* casti16*(i64*** a) { a; }
-inline native i16* casti16*(i64**** a) { a; }
-inline native i16* casti16*(i64***** a) { a; }
-inline native i16* casti16*(i64****** a) { a; }
-inline native i16* casti16*(i8* a) { a; }
-inline native i16* casti16*(i8** a) { a; }
-inline native i16* casti16*(i8*** a) { a; }
-inline native i16* casti16*(i8**** a) { a; }
-inline native i16* casti16*(i8***** a) { a; }
-inline native i16* casti16*(i8****** a) { a; }
-inline native i16* casti16*(u16* a) { a; }
-inline native i16* casti16*(u16** a) { a; }
-inline native i16* casti16*(u16*** a) { a; }
-inline native i16* casti16*(u16**** a) { a; }
-inline native i16* casti16*(u16***** a) { a; }
-inline native i16* casti16*(u16****** a) { a; }
-inline native i16* casti16*(u32* a) { a; }
-inline native i16* casti16*(u32** a) { a; }
-inline native i16* casti16*(u32*** a) { a; }
-inline native i16* casti16*(u32**** a) { a; }
-inline native i16* casti16*(u32***** a) { a; }
-inline native i16* casti16*(u32****** a) { a; }
-inline native i16* casti16*(u64* a) { a; }
-inline native i16* casti16*(u64** a) { a; }
-inline native i16* casti16*(u64*** a) { a; }
-inline native i16* casti16*(u64**** a) { a; }
-inline native i16* casti16*(u64***** a) { a; }
-inline native i16* casti16*(u64****** a) { a; }
-inline native i16* casti16*(u8* a) { a; }
-inline native i16* casti16*(u8** a) { a; }
-inline native i16* casti16*(u8*** a) { a; }
-inline native i16* casti16*(u8**** a) { a; }
-inline native i16* casti16*(u8***** a) { a; }
-inline native i16* casti16*(u8****** a) { a; }
 inline native i16** *(i16*** a) { a;i32.load; }
 inline native i16** +(i16** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 2;i32.mul;i32.add; }
 inline native i16** +(i16** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 2;i32.mul;i32.add; }
@@ -2654,66 +1693,6 @@ inline native i16** cast_i16**(u8***** a) { a; }
 inline native i16** cast_i16**(u8****** a) { a; }
 inline native i16** cast_i16**(void *a) { a; }
 inline native i16** cast_i16**(void** a) { a; }
-inline native i16** casti16**(f32* a) { a; }
-inline native i16** casti16**(f32** a) { a; }
-inline native i16** casti16**(f32*** a) { a; }
-inline native i16** casti16**(f32**** a) { a; }
-inline native i16** casti16**(f32***** a) { a; }
-inline native i16** casti16**(f32****** a) { a; }
-inline native i16** casti16**(f64* a) { a; }
-inline native i16** casti16**(f64** a) { a; }
-inline native i16** casti16**(f64*** a) { a; }
-inline native i16** casti16**(f64**** a) { a; }
-inline native i16** casti16**(f64***** a) { a; }
-inline native i16** casti16**(f64****** a) { a; }
-inline native i16** casti16**(i16* a) { a; }
-inline native i16** casti16**(i16** a) { a; }
-inline native i16** casti16**(i16*** a) { a; }
-inline native i16** casti16**(i16**** a) { a; }
-inline native i16** casti16**(i16***** a) { a; }
-inline native i16** casti16**(i16****** a) { a; }
-inline native i16** casti16**(i32* a) { a; }
-inline native i16** casti16**(i32** a) { a; }
-inline native i16** casti16**(i32*** a) { a; }
-inline native i16** casti16**(i32**** a) { a; }
-inline native i16** casti16**(i32***** a) { a; }
-inline native i16** casti16**(i32****** a) { a; }
-inline native i16** casti16**(i64* a) { a; }
-inline native i16** casti16**(i64** a) { a; }
-inline native i16** casti16**(i64*** a) { a; }
-inline native i16** casti16**(i64**** a) { a; }
-inline native i16** casti16**(i64***** a) { a; }
-inline native i16** casti16**(i64****** a) { a; }
-inline native i16** casti16**(i8* a) { a; }
-inline native i16** casti16**(i8** a) { a; }
-inline native i16** casti16**(i8*** a) { a; }
-inline native i16** casti16**(i8**** a) { a; }
-inline native i16** casti16**(i8***** a) { a; }
-inline native i16** casti16**(i8****** a) { a; }
-inline native i16** casti16**(u16* a) { a; }
-inline native i16** casti16**(u16** a) { a; }
-inline native i16** casti16**(u16*** a) { a; }
-inline native i16** casti16**(u16**** a) { a; }
-inline native i16** casti16**(u16***** a) { a; }
-inline native i16** casti16**(u16****** a) { a; }
-inline native i16** casti16**(u32* a) { a; }
-inline native i16** casti16**(u32** a) { a; }
-inline native i16** casti16**(u32*** a) { a; }
-inline native i16** casti16**(u32**** a) { a; }
-inline native i16** casti16**(u32***** a) { a; }
-inline native i16** casti16**(u32****** a) { a; }
-inline native i16** casti16**(u64* a) { a; }
-inline native i16** casti16**(u64** a) { a; }
-inline native i16** casti16**(u64*** a) { a; }
-inline native i16** casti16**(u64**** a) { a; }
-inline native i16** casti16**(u64***** a) { a; }
-inline native i16** casti16**(u64****** a) { a; }
-inline native i16** casti16**(u8* a) { a; }
-inline native i16** casti16**(u8** a) { a; }
-inline native i16** casti16**(u8*** a) { a; }
-inline native i16** casti16**(u8**** a) { a; }
-inline native i16** casti16**(u8***** a) { a; }
-inline native i16** casti16**(u8****** a) { a; }
 inline native i16*** *(i16**** a) { a;i32.load; }
 inline native i16*** +(i16*** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 2;i32.mul;i32.add; }
 inline native i16*** +(i16*** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 2;i32.mul;i32.add; }
@@ -2809,66 +1788,6 @@ inline native i16*** cast_i16***(u8***** a) { a; }
 inline native i16*** cast_i16***(u8****** a) { a; }
 inline native i16*** cast_i16***(void *a) { a; }
 inline native i16*** cast_i16***(void*** a) { a; }
-inline native i16*** casti16***(f32* a) { a; }
-inline native i16*** casti16***(f32** a) { a; }
-inline native i16*** casti16***(f32*** a) { a; }
-inline native i16*** casti16***(f32**** a) { a; }
-inline native i16*** casti16***(f32***** a) { a; }
-inline native i16*** casti16***(f32****** a) { a; }
-inline native i16*** casti16***(f64* a) { a; }
-inline native i16*** casti16***(f64** a) { a; }
-inline native i16*** casti16***(f64*** a) { a; }
-inline native i16*** casti16***(f64**** a) { a; }
-inline native i16*** casti16***(f64***** a) { a; }
-inline native i16*** casti16***(f64****** a) { a; }
-inline native i16*** casti16***(i16* a) { a; }
-inline native i16*** casti16***(i16** a) { a; }
-inline native i16*** casti16***(i16*** a) { a; }
-inline native i16*** casti16***(i16**** a) { a; }
-inline native i16*** casti16***(i16***** a) { a; }
-inline native i16*** casti16***(i16****** a) { a; }
-inline native i16*** casti16***(i32* a) { a; }
-inline native i16*** casti16***(i32** a) { a; }
-inline native i16*** casti16***(i32*** a) { a; }
-inline native i16*** casti16***(i32**** a) { a; }
-inline native i16*** casti16***(i32***** a) { a; }
-inline native i16*** casti16***(i32****** a) { a; }
-inline native i16*** casti16***(i64* a) { a; }
-inline native i16*** casti16***(i64** a) { a; }
-inline native i16*** casti16***(i64*** a) { a; }
-inline native i16*** casti16***(i64**** a) { a; }
-inline native i16*** casti16***(i64***** a) { a; }
-inline native i16*** casti16***(i64****** a) { a; }
-inline native i16*** casti16***(i8* a) { a; }
-inline native i16*** casti16***(i8** a) { a; }
-inline native i16*** casti16***(i8*** a) { a; }
-inline native i16*** casti16***(i8**** a) { a; }
-inline native i16*** casti16***(i8***** a) { a; }
-inline native i16*** casti16***(i8****** a) { a; }
-inline native i16*** casti16***(u16* a) { a; }
-inline native i16*** casti16***(u16** a) { a; }
-inline native i16*** casti16***(u16*** a) { a; }
-inline native i16*** casti16***(u16**** a) { a; }
-inline native i16*** casti16***(u16***** a) { a; }
-inline native i16*** casti16***(u16****** a) { a; }
-inline native i16*** casti16***(u32* a) { a; }
-inline native i16*** casti16***(u32** a) { a; }
-inline native i16*** casti16***(u32*** a) { a; }
-inline native i16*** casti16***(u32**** a) { a; }
-inline native i16*** casti16***(u32***** a) { a; }
-inline native i16*** casti16***(u32****** a) { a; }
-inline native i16*** casti16***(u64* a) { a; }
-inline native i16*** casti16***(u64** a) { a; }
-inline native i16*** casti16***(u64*** a) { a; }
-inline native i16*** casti16***(u64**** a) { a; }
-inline native i16*** casti16***(u64***** a) { a; }
-inline native i16*** casti16***(u64****** a) { a; }
-inline native i16*** casti16***(u8* a) { a; }
-inline native i16*** casti16***(u8** a) { a; }
-inline native i16*** casti16***(u8*** a) { a; }
-inline native i16*** casti16***(u8**** a) { a; }
-inline native i16*** casti16***(u8***** a) { a; }
-inline native i16*** casti16***(u8****** a) { a; }
 inline native i16**** *(i16***** a) { a;i32.load; }
 inline native i16**** +(i16**** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 2;i32.mul;i32.add; }
 inline native i16**** +(i16**** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 2;i32.mul;i32.add; }
@@ -2964,66 +1883,6 @@ inline native i16**** cast_i16****(u8***** a) { a; }
 inline native i16**** cast_i16****(u8****** a) { a; }
 inline native i16**** cast_i16****(void *a) { a; }
 inline native i16**** cast_i16****(void**** a) { a; }
-inline native i16**** casti16****(f32* a) { a; }
-inline native i16**** casti16****(f32** a) { a; }
-inline native i16**** casti16****(f32*** a) { a; }
-inline native i16**** casti16****(f32**** a) { a; }
-inline native i16**** casti16****(f32***** a) { a; }
-inline native i16**** casti16****(f32****** a) { a; }
-inline native i16**** casti16****(f64* a) { a; }
-inline native i16**** casti16****(f64** a) { a; }
-inline native i16**** casti16****(f64*** a) { a; }
-inline native i16**** casti16****(f64**** a) { a; }
-inline native i16**** casti16****(f64***** a) { a; }
-inline native i16**** casti16****(f64****** a) { a; }
-inline native i16**** casti16****(i16* a) { a; }
-inline native i16**** casti16****(i16** a) { a; }
-inline native i16**** casti16****(i16*** a) { a; }
-inline native i16**** casti16****(i16**** a) { a; }
-inline native i16**** casti16****(i16***** a) { a; }
-inline native i16**** casti16****(i16****** a) { a; }
-inline native i16**** casti16****(i32* a) { a; }
-inline native i16**** casti16****(i32** a) { a; }
-inline native i16**** casti16****(i32*** a) { a; }
-inline native i16**** casti16****(i32**** a) { a; }
-inline native i16**** casti16****(i32***** a) { a; }
-inline native i16**** casti16****(i32****** a) { a; }
-inline native i16**** casti16****(i64* a) { a; }
-inline native i16**** casti16****(i64** a) { a; }
-inline native i16**** casti16****(i64*** a) { a; }
-inline native i16**** casti16****(i64**** a) { a; }
-inline native i16**** casti16****(i64***** a) { a; }
-inline native i16**** casti16****(i64****** a) { a; }
-inline native i16**** casti16****(i8* a) { a; }
-inline native i16**** casti16****(i8** a) { a; }
-inline native i16**** casti16****(i8*** a) { a; }
-inline native i16**** casti16****(i8**** a) { a; }
-inline native i16**** casti16****(i8***** a) { a; }
-inline native i16**** casti16****(i8****** a) { a; }
-inline native i16**** casti16****(u16* a) { a; }
-inline native i16**** casti16****(u16** a) { a; }
-inline native i16**** casti16****(u16*** a) { a; }
-inline native i16**** casti16****(u16**** a) { a; }
-inline native i16**** casti16****(u16***** a) { a; }
-inline native i16**** casti16****(u16****** a) { a; }
-inline native i16**** casti16****(u32* a) { a; }
-inline native i16**** casti16****(u32** a) { a; }
-inline native i16**** casti16****(u32*** a) { a; }
-inline native i16**** casti16****(u32**** a) { a; }
-inline native i16**** casti16****(u32***** a) { a; }
-inline native i16**** casti16****(u32****** a) { a; }
-inline native i16**** casti16****(u64* a) { a; }
-inline native i16**** casti16****(u64** a) { a; }
-inline native i16**** casti16****(u64*** a) { a; }
-inline native i16**** casti16****(u64**** a) { a; }
-inline native i16**** casti16****(u64***** a) { a; }
-inline native i16**** casti16****(u64****** a) { a; }
-inline native i16**** casti16****(u8* a) { a; }
-inline native i16**** casti16****(u8** a) { a; }
-inline native i16**** casti16****(u8*** a) { a; }
-inline native i16**** casti16****(u8**** a) { a; }
-inline native i16**** casti16****(u8***** a) { a; }
-inline native i16**** casti16****(u8****** a) { a; }
 inline native i16***** *(i16****** a) { a;i32.load; }
 inline native i16***** +(i16***** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 2;i32.mul;i32.add; }
 inline native i16***** +(i16***** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 2;i32.mul;i32.add; }
@@ -3119,66 +1978,6 @@ inline native i16***** cast_i16*****(u8***** a) { a; }
 inline native i16***** cast_i16*****(u8****** a) { a; }
 inline native i16***** cast_i16*****(void *a) { a; }
 inline native i16***** cast_i16*****(void***** a) { a; }
-inline native i16***** casti16*****(f32* a) { a; }
-inline native i16***** casti16*****(f32** a) { a; }
-inline native i16***** casti16*****(f32*** a) { a; }
-inline native i16***** casti16*****(f32**** a) { a; }
-inline native i16***** casti16*****(f32***** a) { a; }
-inline native i16***** casti16*****(f32****** a) { a; }
-inline native i16***** casti16*****(f64* a) { a; }
-inline native i16***** casti16*****(f64** a) { a; }
-inline native i16***** casti16*****(f64*** a) { a; }
-inline native i16***** casti16*****(f64**** a) { a; }
-inline native i16***** casti16*****(f64***** a) { a; }
-inline native i16***** casti16*****(f64****** a) { a; }
-inline native i16***** casti16*****(i16* a) { a; }
-inline native i16***** casti16*****(i16** a) { a; }
-inline native i16***** casti16*****(i16*** a) { a; }
-inline native i16***** casti16*****(i16**** a) { a; }
-inline native i16***** casti16*****(i16***** a) { a; }
-inline native i16***** casti16*****(i16****** a) { a; }
-inline native i16***** casti16*****(i32* a) { a; }
-inline native i16***** casti16*****(i32** a) { a; }
-inline native i16***** casti16*****(i32*** a) { a; }
-inline native i16***** casti16*****(i32**** a) { a; }
-inline native i16***** casti16*****(i32***** a) { a; }
-inline native i16***** casti16*****(i32****** a) { a; }
-inline native i16***** casti16*****(i64* a) { a; }
-inline native i16***** casti16*****(i64** a) { a; }
-inline native i16***** casti16*****(i64*** a) { a; }
-inline native i16***** casti16*****(i64**** a) { a; }
-inline native i16***** casti16*****(i64***** a) { a; }
-inline native i16***** casti16*****(i64****** a) { a; }
-inline native i16***** casti16*****(i8* a) { a; }
-inline native i16***** casti16*****(i8** a) { a; }
-inline native i16***** casti16*****(i8*** a) { a; }
-inline native i16***** casti16*****(i8**** a) { a; }
-inline native i16***** casti16*****(i8***** a) { a; }
-inline native i16***** casti16*****(i8****** a) { a; }
-inline native i16***** casti16*****(u16* a) { a; }
-inline native i16***** casti16*****(u16** a) { a; }
-inline native i16***** casti16*****(u16*** a) { a; }
-inline native i16***** casti16*****(u16**** a) { a; }
-inline native i16***** casti16*****(u16***** a) { a; }
-inline native i16***** casti16*****(u16****** a) { a; }
-inline native i16***** casti16*****(u32* a) { a; }
-inline native i16***** casti16*****(u32** a) { a; }
-inline native i16***** casti16*****(u32*** a) { a; }
-inline native i16***** casti16*****(u32**** a) { a; }
-inline native i16***** casti16*****(u32***** a) { a; }
-inline native i16***** casti16*****(u32****** a) { a; }
-inline native i16***** casti16*****(u64* a) { a; }
-inline native i16***** casti16*****(u64** a) { a; }
-inline native i16***** casti16*****(u64*** a) { a; }
-inline native i16***** casti16*****(u64**** a) { a; }
-inline native i16***** casti16*****(u64***** a) { a; }
-inline native i16***** casti16*****(u64****** a) { a; }
-inline native i16***** casti16*****(u8* a) { a; }
-inline native i16***** casti16*****(u8** a) { a; }
-inline native i16***** casti16*****(u8*** a) { a; }
-inline native i16***** casti16*****(u8**** a) { a; }
-inline native i16***** casti16*****(u8***** a) { a; }
-inline native i16***** casti16*****(u8****** a) { a; }
 inline native i16****** +(i16****** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 2;i32.mul;i32.add; }
 inline native i16****** +(i16****** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 2;i32.mul;i32.add; }
 inline native i16****** +(i16****** a, i16 b) { a;b;i32.extend16_s;i32.const 2;i32.mul;i32.add; }
@@ -3273,66 +2072,6 @@ inline native i16****** cast_i16******(u8***** a) { a; }
 inline native i16****** cast_i16******(u8****** a) { a; }
 inline native i16****** cast_i16******(void *a) { a; }
 inline native i16****** cast_i16******(void****** a) { a; }
-inline native i16****** casti16******(f32* a) { a; }
-inline native i16****** casti16******(f32** a) { a; }
-inline native i16****** casti16******(f32*** a) { a; }
-inline native i16****** casti16******(f32**** a) { a; }
-inline native i16****** casti16******(f32***** a) { a; }
-inline native i16****** casti16******(f32****** a) { a; }
-inline native i16****** casti16******(f64* a) { a; }
-inline native i16****** casti16******(f64** a) { a; }
-inline native i16****** casti16******(f64*** a) { a; }
-inline native i16****** casti16******(f64**** a) { a; }
-inline native i16****** casti16******(f64***** a) { a; }
-inline native i16****** casti16******(f64****** a) { a; }
-inline native i16****** casti16******(i16* a) { a; }
-inline native i16****** casti16******(i16** a) { a; }
-inline native i16****** casti16******(i16*** a) { a; }
-inline native i16****** casti16******(i16**** a) { a; }
-inline native i16****** casti16******(i16***** a) { a; }
-inline native i16****** casti16******(i16****** a) { a; }
-inline native i16****** casti16******(i32* a) { a; }
-inline native i16****** casti16******(i32** a) { a; }
-inline native i16****** casti16******(i32*** a) { a; }
-inline native i16****** casti16******(i32**** a) { a; }
-inline native i16****** casti16******(i32***** a) { a; }
-inline native i16****** casti16******(i32****** a) { a; }
-inline native i16****** casti16******(i64* a) { a; }
-inline native i16****** casti16******(i64** a) { a; }
-inline native i16****** casti16******(i64*** a) { a; }
-inline native i16****** casti16******(i64**** a) { a; }
-inline native i16****** casti16******(i64***** a) { a; }
-inline native i16****** casti16******(i64****** a) { a; }
-inline native i16****** casti16******(i8* a) { a; }
-inline native i16****** casti16******(i8** a) { a; }
-inline native i16****** casti16******(i8*** a) { a; }
-inline native i16****** casti16******(i8**** a) { a; }
-inline native i16****** casti16******(i8***** a) { a; }
-inline native i16****** casti16******(i8****** a) { a; }
-inline native i16****** casti16******(u16* a) { a; }
-inline native i16****** casti16******(u16** a) { a; }
-inline native i16****** casti16******(u16*** a) { a; }
-inline native i16****** casti16******(u16**** a) { a; }
-inline native i16****** casti16******(u16***** a) { a; }
-inline native i16****** casti16******(u16****** a) { a; }
-inline native i16****** casti16******(u32* a) { a; }
-inline native i16****** casti16******(u32** a) { a; }
-inline native i16****** casti16******(u32*** a) { a; }
-inline native i16****** casti16******(u32**** a) { a; }
-inline native i16****** casti16******(u32***** a) { a; }
-inline native i16****** casti16******(u32****** a) { a; }
-inline native i16****** casti16******(u64* a) { a; }
-inline native i16****** casti16******(u64** a) { a; }
-inline native i16****** casti16******(u64*** a) { a; }
-inline native i16****** casti16******(u64**** a) { a; }
-inline native i16****** casti16******(u64***** a) { a; }
-inline native i16****** casti16******(u64****** a) { a; }
-inline native i16****** casti16******(u8* a) { a; }
-inline native i16****** casti16******(u8** a) { a; }
-inline native i16****** casti16******(u8*** a) { a; }
-inline native i16****** casti16******(u8**** a) { a; }
-inline native i16****** casti16******(u8***** a) { a; }
-inline native i16****** casti16******(u8****** a) { a; }
 inline native i32 !(f32 a) { a;f32.const 0;f32.eq; }
 inline native i32 !(f64 a) { a;f64.const 0;f64.eq; }
 inline native i32 !(i32 a) { a;i32.const 0;i32.eq; }
@@ -3508,6 +2247,12 @@ inline native i32 !=(u8*** a, u8*** b) { a;b;i32.neq; }
 inline native i32 !=(u8**** a, u8**** b) { a;b;i32.neq; }
 inline native i32 !=(u8***** a, u8***** b) { a;b;i32.neq; }
 inline native i32 !=(u8****** a, u8****** b) { a;b;i32.neq; }
+inline native i32 !=(void* a, void* b) { a;b;i32.neq; }
+inline native i32 !=(void** a, void** b) { a;b;i32.neq; }
+inline native i32 !=(void*** a, void*** b) { a;b;i32.neq; }
+inline native i32 !=(void**** a, void**** b) { a;b;i32.neq; }
+inline native i32 !=(void***** a, void***** b) { a;b;i32.neq; }
+inline native i32 !=(void****** a, void****** b) { a;b;i32.neq; }
 inline native i32 %(i32 a, i32 b) { a;b;i32.rem_s; }
 inline native i32 &&(f32 a, f32 b) { a;f32.const 0;f32.ne;if i32;b;f32.const 0;f32.ne;else;i32.const 0;end; }
 inline native i32 &&(f64 a, f64 b) { a;f64.const 0;f64.ne;if i32;b;f64.const 0;f64.ne;else;i32.const 0;end; }
@@ -3717,6 +2462,12 @@ inline native i32 <(u8*** a, u8*** b) { a;b;i32.lt_u; }
 inline native i32 <(u8**** a, u8**** b) { a;b;i32.lt_u; }
 inline native i32 <(u8***** a, u8***** b) { a;b;i32.lt_u; }
 inline native i32 <(u8****** a, u8****** b) { a;b;i32.lt_u; }
+inline native i32 <(void* a, void* b) { a;b;i32.lt_u; }
+inline native i32 <(void** a, void** b) { a;b;i32.lt_u; }
+inline native i32 <(void*** a, void*** b) { a;b;i32.lt_u; }
+inline native i32 <(void**** a, void**** b) { a;b;i32.lt_u; }
+inline native i32 <(void***** a, void***** b) { a;b;i32.lt_u; }
+inline native i32 <(void****** a, void****** b) { a;b;i32.lt_u; }
 inline native i32 <<(i32 a, i32 b) { a;b;i32.shl; }
 inline native i32 <<<(i32 a, i32 b) { a;b;i32.rotl; }
 inline native i32 <=(f32 a, f32 b) { a;b;f32.le; }
@@ -3885,6 +2636,12 @@ inline native i32 <=(u8*** a, u8*** b) { a;b;i32.le_u; }
 inline native i32 <=(u8**** a, u8**** b) { a;b;i32.le_u; }
 inline native i32 <=(u8***** a, u8***** b) { a;b;i32.le_u; }
 inline native i32 <=(u8****** a, u8****** b) { a;b;i32.le_u; }
+inline native i32 <=(void* a, void* b) { a;b;i32.le_u; }
+inline native i32 <=(void** a, void** b) { a;b;i32.le_u; }
+inline native i32 <=(void*** a, void*** b) { a;b;i32.le_u; }
+inline native i32 <=(void**** a, void**** b) { a;b;i32.le_u; }
+inline native i32 <=(void***** a, void***** b) { a;b;i32.le_u; }
+inline native i32 <=(void****** a, void****** b) { a;b;i32.le_u; }
 inline native i32 ==(f32 a, f32 b) { a;b;f32.eq; }
 inline native i32 ==(f32 a, f64 b) { a;f64.promote_f32;b;f64.eq; }
 inline native i32 ==(f32 a, i16 b) { a;b;i32.extend16_s;f32.convert_i32_s;f32.eq; }
@@ -4109,6 +2866,12 @@ inline native i32 ==(u8***** a, u8***** b) { a;b;i32.eq }
 inline native i32 ==(u8***** a, u8***** b) { a;b;i32.eq; }
 inline native i32 ==(u8****** a, u8****** b) { a;b;i32.eq }
 inline native i32 ==(u8****** a, u8****** b) { a;b;i32.eq; }
+inline native i32 ==(void* a, void* b) { a;b;i32.eq; }
+inline native i32 ==(void** a, void** b) { a;b;i32.eq; }
+inline native i32 ==(void*** a, void*** b) { a;b;i32.eq; }
+inline native i32 ==(void**** a, void**** b) { a;b;i32.eq; }
+inline native i32 ==(void***** a, void***** b) { a;b;i32.eq; }
+inline native i32 ==(void****** a, void****** b) { a;b;i32.eq; }
 inline native i32 >(f32 a, f32 b) { a;b;f32.gt; }
 inline native i32 >(f32 a, f64 b) { a;f64.promote_f32;b;f64.gt; }
 inline native i32 >(f32 a, i16 b) { a;b;i32.extend16_s;f32.convert_i32_s;f32.gt; }
@@ -4275,6 +3038,12 @@ inline native i32 >(u8*** a, u8*** b) { a;b;i32.gt_u; }
 inline native i32 >(u8**** a, u8**** b) { a;b;i32.gt_u; }
 inline native i32 >(u8***** a, u8***** b) { a;b;i32.gt_u; }
 inline native i32 >(u8****** a, u8****** b) { a;b;i32.gt_u; }
+inline native i32 >(void* a, void* b) { a;b;i32.gt_u; }
+inline native i32 >(void** a, void** b) { a;b;i32.gt_u; }
+inline native i32 >(void*** a, void*** b) { a;b;i32.gt_u; }
+inline native i32 >(void**** a, void**** b) { a;b;i32.gt_u; }
+inline native i32 >(void***** a, void***** b) { a;b;i32.gt_u; }
+inline native i32 >(void****** a, void****** b) { a;b;i32.gt_u; }
 inline native i32 >=(f32 a, f32 b) { a;b;f32.ge; }
 inline native i32 >=(f32 a, f64 b) { a;f64.promote_f32;b;f64.ge; }
 inline native i32 >=(f32 a, i16 b) { a;b;i32.extend16_s;f32.convert_i32_s;f32.ge; }
@@ -4441,6 +3210,12 @@ inline native i32 >=(u8*** a, u8*** b) { a;b;i32.ge_u; }
 inline native i32 >=(u8**** a, u8**** b) { a;b;i32.ge_u; }
 inline native i32 >=(u8***** a, u8***** b) { a;b;i32.ge_u; }
 inline native i32 >=(u8****** a, u8****** b) { a;b;i32.ge_u; }
+inline native i32 >=(void* a, void* b) { a;b;i32.ge_u; }
+inline native i32 >=(void** a, void** b) { a;b;i32.ge_u; }
+inline native i32 >=(void*** a, void*** b) { a;b;i32.ge_u; }
+inline native i32 >=(void**** a, void**** b) { a;b;i32.ge_u; }
+inline native i32 >=(void***** a, void***** b) { a;b;i32.ge_u; }
+inline native i32 >=(void****** a, void****** b) { a;b;i32.ge_u; }
 inline native i32 >>(i32 a, i32 b) { a;b;i32.shr_s; }
 inline native i32 >>>(i32 a, i32 b) { a;b;i32.shr; }
 inline native i32 ^(i32 a, i32 b) { a;b;i32.xor; }
@@ -4517,66 +3292,6 @@ inline native i32 cast_i32(u8*** a) { a; }
 inline native i32 cast_i32(u8**** a) { a; }
 inline native i32 cast_i32(u8***** a) { a; }
 inline native i32 cast_i32(u8****** a) { a; }
-inline native i32 casti32(f32* a) { a; }
-inline native i32 casti32(f32** a) { a; }
-inline native i32 casti32(f32*** a) { a; }
-inline native i32 casti32(f32**** a) { a; }
-inline native i32 casti32(f32***** a) { a; }
-inline native i32 casti32(f32****** a) { a; }
-inline native i32 casti32(f64* a) { a; }
-inline native i32 casti32(f64** a) { a; }
-inline native i32 casti32(f64*** a) { a; }
-inline native i32 casti32(f64**** a) { a; }
-inline native i32 casti32(f64***** a) { a; }
-inline native i32 casti32(f64****** a) { a; }
-inline native i32 casti32(i16* a) { a; }
-inline native i32 casti32(i16** a) { a; }
-inline native i32 casti32(i16*** a) { a; }
-inline native i32 casti32(i16**** a) { a; }
-inline native i32 casti32(i16***** a) { a; }
-inline native i32 casti32(i16****** a) { a; }
-inline native i32 casti32(i32* a) { a; }
-inline native i32 casti32(i32** a) { a; }
-inline native i32 casti32(i32*** a) { a; }
-inline native i32 casti32(i32**** a) { a; }
-inline native i32 casti32(i32***** a) { a; }
-inline native i32 casti32(i32****** a) { a; }
-inline native i32 casti32(i64* a) { a; }
-inline native i32 casti32(i64** a) { a; }
-inline native i32 casti32(i64*** a) { a; }
-inline native i32 casti32(i64**** a) { a; }
-inline native i32 casti32(i64***** a) { a; }
-inline native i32 casti32(i64****** a) { a; }
-inline native i32 casti32(i8* a) { a; }
-inline native i32 casti32(i8** a) { a; }
-inline native i32 casti32(i8*** a) { a; }
-inline native i32 casti32(i8**** a) { a; }
-inline native i32 casti32(i8***** a) { a; }
-inline native i32 casti32(i8****** a) { a; }
-inline native i32 casti32(u16* a) { a; }
-inline native i32 casti32(u16** a) { a; }
-inline native i32 casti32(u16*** a) { a; }
-inline native i32 casti32(u16**** a) { a; }
-inline native i32 casti32(u16***** a) { a; }
-inline native i32 casti32(u16****** a) { a; }
-inline native i32 casti32(u32* a) { a; }
-inline native i32 casti32(u32** a) { a; }
-inline native i32 casti32(u32*** a) { a; }
-inline native i32 casti32(u32**** a) { a; }
-inline native i32 casti32(u32***** a) { a; }
-inline native i32 casti32(u32****** a) { a; }
-inline native i32 casti32(u64* a) { a; }
-inline native i32 casti32(u64** a) { a; }
-inline native i32 casti32(u64*** a) { a; }
-inline native i32 casti32(u64**** a) { a; }
-inline native i32 casti32(u64***** a) { a; }
-inline native i32 casti32(u64****** a) { a; }
-inline native i32 casti32(u8* a) { a; }
-inline native i32 casti32(u8** a) { a; }
-inline native i32 casti32(u8*** a) { a; }
-inline native i32 casti32(u8**** a) { a; }
-inline native i32 casti32(u8***** a) { a; }
-inline native i32 casti32(u8****** a) { a; }
 inline native i32 isNaN(f32 a) { a;global.set __isNaN32__;global.get __isNaN32__;get __isNaN32__;f32.ne; }
 inline native i32 isNaN(f64 a) { a;a;f64.ne; }
 inline native i32 memory_grow(i32 a) { a;memory.grow 0; }
@@ -4682,66 +3397,6 @@ inline native i32* cast_i32*(u8***** a) { a; }
 inline native i32* cast_i32*(u8****** a) { a; }
 inline native i32* cast_i32*(void *a) { a; }
 inline native i32* cast_i32*(void* a) { a; }
-inline native i32* casti32*(f32* a) { a; }
-inline native i32* casti32*(f32** a) { a; }
-inline native i32* casti32*(f32*** a) { a; }
-inline native i32* casti32*(f32**** a) { a; }
-inline native i32* casti32*(f32***** a) { a; }
-inline native i32* casti32*(f32****** a) { a; }
-inline native i32* casti32*(f64* a) { a; }
-inline native i32* casti32*(f64** a) { a; }
-inline native i32* casti32*(f64*** a) { a; }
-inline native i32* casti32*(f64**** a) { a; }
-inline native i32* casti32*(f64***** a) { a; }
-inline native i32* casti32*(f64****** a) { a; }
-inline native i32* casti32*(i16* a) { a; }
-inline native i32* casti32*(i16** a) { a; }
-inline native i32* casti32*(i16*** a) { a; }
-inline native i32* casti32*(i16**** a) { a; }
-inline native i32* casti32*(i16***** a) { a; }
-inline native i32* casti32*(i16****** a) { a; }
-inline native i32* casti32*(i32* a) { a; }
-inline native i32* casti32*(i32** a) { a; }
-inline native i32* casti32*(i32*** a) { a; }
-inline native i32* casti32*(i32**** a) { a; }
-inline native i32* casti32*(i32***** a) { a; }
-inline native i32* casti32*(i32****** a) { a; }
-inline native i32* casti32*(i64* a) { a; }
-inline native i32* casti32*(i64** a) { a; }
-inline native i32* casti32*(i64*** a) { a; }
-inline native i32* casti32*(i64**** a) { a; }
-inline native i32* casti32*(i64***** a) { a; }
-inline native i32* casti32*(i64****** a) { a; }
-inline native i32* casti32*(i8* a) { a; }
-inline native i32* casti32*(i8** a) { a; }
-inline native i32* casti32*(i8*** a) { a; }
-inline native i32* casti32*(i8**** a) { a; }
-inline native i32* casti32*(i8***** a) { a; }
-inline native i32* casti32*(i8****** a) { a; }
-inline native i32* casti32*(u16* a) { a; }
-inline native i32* casti32*(u16** a) { a; }
-inline native i32* casti32*(u16*** a) { a; }
-inline native i32* casti32*(u16**** a) { a; }
-inline native i32* casti32*(u16***** a) { a; }
-inline native i32* casti32*(u16****** a) { a; }
-inline native i32* casti32*(u32* a) { a; }
-inline native i32* casti32*(u32** a) { a; }
-inline native i32* casti32*(u32*** a) { a; }
-inline native i32* casti32*(u32**** a) { a; }
-inline native i32* casti32*(u32***** a) { a; }
-inline native i32* casti32*(u32****** a) { a; }
-inline native i32* casti32*(u64* a) { a; }
-inline native i32* casti32*(u64** a) { a; }
-inline native i32* casti32*(u64*** a) { a; }
-inline native i32* casti32*(u64**** a) { a; }
-inline native i32* casti32*(u64***** a) { a; }
-inline native i32* casti32*(u64****** a) { a; }
-inline native i32* casti32*(u8* a) { a; }
-inline native i32* casti32*(u8** a) { a; }
-inline native i32* casti32*(u8*** a) { a; }
-inline native i32* casti32*(u8**** a) { a; }
-inline native i32* casti32*(u8***** a) { a; }
-inline native i32* casti32*(u8****** a) { a; }
 inline native i32** *(i32*** a) { a;i32.load; }
 inline native i32** +(i32** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native i32** +(i32** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -4835,66 +3490,6 @@ inline native i32** cast_i32**(u8***** a) { a; }
 inline native i32** cast_i32**(u8****** a) { a; }
 inline native i32** cast_i32**(void *a) { a; }
 inline native i32** cast_i32**(void** a) { a; }
-inline native i32** casti32**(f32* a) { a; }
-inline native i32** casti32**(f32** a) { a; }
-inline native i32** casti32**(f32*** a) { a; }
-inline native i32** casti32**(f32**** a) { a; }
-inline native i32** casti32**(f32***** a) { a; }
-inline native i32** casti32**(f32****** a) { a; }
-inline native i32** casti32**(f64* a) { a; }
-inline native i32** casti32**(f64** a) { a; }
-inline native i32** casti32**(f64*** a) { a; }
-inline native i32** casti32**(f64**** a) { a; }
-inline native i32** casti32**(f64***** a) { a; }
-inline native i32** casti32**(f64****** a) { a; }
-inline native i32** casti32**(i16* a) { a; }
-inline native i32** casti32**(i16** a) { a; }
-inline native i32** casti32**(i16*** a) { a; }
-inline native i32** casti32**(i16**** a) { a; }
-inline native i32** casti32**(i16***** a) { a; }
-inline native i32** casti32**(i16****** a) { a; }
-inline native i32** casti32**(i32* a) { a; }
-inline native i32** casti32**(i32** a) { a; }
-inline native i32** casti32**(i32*** a) { a; }
-inline native i32** casti32**(i32**** a) { a; }
-inline native i32** casti32**(i32***** a) { a; }
-inline native i32** casti32**(i32****** a) { a; }
-inline native i32** casti32**(i64* a) { a; }
-inline native i32** casti32**(i64** a) { a; }
-inline native i32** casti32**(i64*** a) { a; }
-inline native i32** casti32**(i64**** a) { a; }
-inline native i32** casti32**(i64***** a) { a; }
-inline native i32** casti32**(i64****** a) { a; }
-inline native i32** casti32**(i8* a) { a; }
-inline native i32** casti32**(i8** a) { a; }
-inline native i32** casti32**(i8*** a) { a; }
-inline native i32** casti32**(i8**** a) { a; }
-inline native i32** casti32**(i8***** a) { a; }
-inline native i32** casti32**(i8****** a) { a; }
-inline native i32** casti32**(u16* a) { a; }
-inline native i32** casti32**(u16** a) { a; }
-inline native i32** casti32**(u16*** a) { a; }
-inline native i32** casti32**(u16**** a) { a; }
-inline native i32** casti32**(u16***** a) { a; }
-inline native i32** casti32**(u16****** a) { a; }
-inline native i32** casti32**(u32* a) { a; }
-inline native i32** casti32**(u32** a) { a; }
-inline native i32** casti32**(u32*** a) { a; }
-inline native i32** casti32**(u32**** a) { a; }
-inline native i32** casti32**(u32***** a) { a; }
-inline native i32** casti32**(u32****** a) { a; }
-inline native i32** casti32**(u64* a) { a; }
-inline native i32** casti32**(u64** a) { a; }
-inline native i32** casti32**(u64*** a) { a; }
-inline native i32** casti32**(u64**** a) { a; }
-inline native i32** casti32**(u64***** a) { a; }
-inline native i32** casti32**(u64****** a) { a; }
-inline native i32** casti32**(u8* a) { a; }
-inline native i32** casti32**(u8** a) { a; }
-inline native i32** casti32**(u8*** a) { a; }
-inline native i32** casti32**(u8**** a) { a; }
-inline native i32** casti32**(u8***** a) { a; }
-inline native i32** casti32**(u8****** a) { a; }
 inline native i32*** *(i32**** a) { a;i32.load; }
 inline native i32*** +(i32*** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native i32*** +(i32*** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -4988,66 +3583,6 @@ inline native i32*** cast_i32***(u8***** a) { a; }
 inline native i32*** cast_i32***(u8****** a) { a; }
 inline native i32*** cast_i32***(void *a) { a; }
 inline native i32*** cast_i32***(void*** a) { a; }
-inline native i32*** casti32***(f32* a) { a; }
-inline native i32*** casti32***(f32** a) { a; }
-inline native i32*** casti32***(f32*** a) { a; }
-inline native i32*** casti32***(f32**** a) { a; }
-inline native i32*** casti32***(f32***** a) { a; }
-inline native i32*** casti32***(f32****** a) { a; }
-inline native i32*** casti32***(f64* a) { a; }
-inline native i32*** casti32***(f64** a) { a; }
-inline native i32*** casti32***(f64*** a) { a; }
-inline native i32*** casti32***(f64**** a) { a; }
-inline native i32*** casti32***(f64***** a) { a; }
-inline native i32*** casti32***(f64****** a) { a; }
-inline native i32*** casti32***(i16* a) { a; }
-inline native i32*** casti32***(i16** a) { a; }
-inline native i32*** casti32***(i16*** a) { a; }
-inline native i32*** casti32***(i16**** a) { a; }
-inline native i32*** casti32***(i16***** a) { a; }
-inline native i32*** casti32***(i16****** a) { a; }
-inline native i32*** casti32***(i32* a) { a; }
-inline native i32*** casti32***(i32** a) { a; }
-inline native i32*** casti32***(i32*** a) { a; }
-inline native i32*** casti32***(i32**** a) { a; }
-inline native i32*** casti32***(i32***** a) { a; }
-inline native i32*** casti32***(i32****** a) { a; }
-inline native i32*** casti32***(i64* a) { a; }
-inline native i32*** casti32***(i64** a) { a; }
-inline native i32*** casti32***(i64*** a) { a; }
-inline native i32*** casti32***(i64**** a) { a; }
-inline native i32*** casti32***(i64***** a) { a; }
-inline native i32*** casti32***(i64****** a) { a; }
-inline native i32*** casti32***(i8* a) { a; }
-inline native i32*** casti32***(i8** a) { a; }
-inline native i32*** casti32***(i8*** a) { a; }
-inline native i32*** casti32***(i8**** a) { a; }
-inline native i32*** casti32***(i8***** a) { a; }
-inline native i32*** casti32***(i8****** a) { a; }
-inline native i32*** casti32***(u16* a) { a; }
-inline native i32*** casti32***(u16** a) { a; }
-inline native i32*** casti32***(u16*** a) { a; }
-inline native i32*** casti32***(u16**** a) { a; }
-inline native i32*** casti32***(u16***** a) { a; }
-inline native i32*** casti32***(u16****** a) { a; }
-inline native i32*** casti32***(u32* a) { a; }
-inline native i32*** casti32***(u32** a) { a; }
-inline native i32*** casti32***(u32*** a) { a; }
-inline native i32*** casti32***(u32**** a) { a; }
-inline native i32*** casti32***(u32***** a) { a; }
-inline native i32*** casti32***(u32****** a) { a; }
-inline native i32*** casti32***(u64* a) { a; }
-inline native i32*** casti32***(u64** a) { a; }
-inline native i32*** casti32***(u64*** a) { a; }
-inline native i32*** casti32***(u64**** a) { a; }
-inline native i32*** casti32***(u64***** a) { a; }
-inline native i32*** casti32***(u64****** a) { a; }
-inline native i32*** casti32***(u8* a) { a; }
-inline native i32*** casti32***(u8** a) { a; }
-inline native i32*** casti32***(u8*** a) { a; }
-inline native i32*** casti32***(u8**** a) { a; }
-inline native i32*** casti32***(u8***** a) { a; }
-inline native i32*** casti32***(u8****** a) { a; }
 inline native i32**** *(i32***** a) { a;i32.load; }
 inline native i32**** +(i32**** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native i32**** +(i32**** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -5141,66 +3676,6 @@ inline native i32**** cast_i32****(u8***** a) { a; }
 inline native i32**** cast_i32****(u8****** a) { a; }
 inline native i32**** cast_i32****(void *a) { a; }
 inline native i32**** cast_i32****(void**** a) { a; }
-inline native i32**** casti32****(f32* a) { a; }
-inline native i32**** casti32****(f32** a) { a; }
-inline native i32**** casti32****(f32*** a) { a; }
-inline native i32**** casti32****(f32**** a) { a; }
-inline native i32**** casti32****(f32***** a) { a; }
-inline native i32**** casti32****(f32****** a) { a; }
-inline native i32**** casti32****(f64* a) { a; }
-inline native i32**** casti32****(f64** a) { a; }
-inline native i32**** casti32****(f64*** a) { a; }
-inline native i32**** casti32****(f64**** a) { a; }
-inline native i32**** casti32****(f64***** a) { a; }
-inline native i32**** casti32****(f64****** a) { a; }
-inline native i32**** casti32****(i16* a) { a; }
-inline native i32**** casti32****(i16** a) { a; }
-inline native i32**** casti32****(i16*** a) { a; }
-inline native i32**** casti32****(i16**** a) { a; }
-inline native i32**** casti32****(i16***** a) { a; }
-inline native i32**** casti32****(i16****** a) { a; }
-inline native i32**** casti32****(i32* a) { a; }
-inline native i32**** casti32****(i32** a) { a; }
-inline native i32**** casti32****(i32*** a) { a; }
-inline native i32**** casti32****(i32**** a) { a; }
-inline native i32**** casti32****(i32***** a) { a; }
-inline native i32**** casti32****(i32****** a) { a; }
-inline native i32**** casti32****(i64* a) { a; }
-inline native i32**** casti32****(i64** a) { a; }
-inline native i32**** casti32****(i64*** a) { a; }
-inline native i32**** casti32****(i64**** a) { a; }
-inline native i32**** casti32****(i64***** a) { a; }
-inline native i32**** casti32****(i64****** a) { a; }
-inline native i32**** casti32****(i8* a) { a; }
-inline native i32**** casti32****(i8** a) { a; }
-inline native i32**** casti32****(i8*** a) { a; }
-inline native i32**** casti32****(i8**** a) { a; }
-inline native i32**** casti32****(i8***** a) { a; }
-inline native i32**** casti32****(i8****** a) { a; }
-inline native i32**** casti32****(u16* a) { a; }
-inline native i32**** casti32****(u16** a) { a; }
-inline native i32**** casti32****(u16*** a) { a; }
-inline native i32**** casti32****(u16**** a) { a; }
-inline native i32**** casti32****(u16***** a) { a; }
-inline native i32**** casti32****(u16****** a) { a; }
-inline native i32**** casti32****(u32* a) { a; }
-inline native i32**** casti32****(u32** a) { a; }
-inline native i32**** casti32****(u32*** a) { a; }
-inline native i32**** casti32****(u32**** a) { a; }
-inline native i32**** casti32****(u32***** a) { a; }
-inline native i32**** casti32****(u32****** a) { a; }
-inline native i32**** casti32****(u64* a) { a; }
-inline native i32**** casti32****(u64** a) { a; }
-inline native i32**** casti32****(u64*** a) { a; }
-inline native i32**** casti32****(u64**** a) { a; }
-inline native i32**** casti32****(u64***** a) { a; }
-inline native i32**** casti32****(u64****** a) { a; }
-inline native i32**** casti32****(u8* a) { a; }
-inline native i32**** casti32****(u8** a) { a; }
-inline native i32**** casti32****(u8*** a) { a; }
-inline native i32**** casti32****(u8**** a) { a; }
-inline native i32**** casti32****(u8***** a) { a; }
-inline native i32**** casti32****(u8****** a) { a; }
 inline native i32***** *(i32****** a) { a;i32.load; }
 inline native i32***** +(i32***** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native i32***** +(i32***** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -5294,66 +3769,6 @@ inline native i32***** cast_i32*****(u8***** a) { a; }
 inline native i32***** cast_i32*****(u8****** a) { a; }
 inline native i32***** cast_i32*****(void *a) { a; }
 inline native i32***** cast_i32*****(void***** a) { a; }
-inline native i32***** casti32*****(f32* a) { a; }
-inline native i32***** casti32*****(f32** a) { a; }
-inline native i32***** casti32*****(f32*** a) { a; }
-inline native i32***** casti32*****(f32**** a) { a; }
-inline native i32***** casti32*****(f32***** a) { a; }
-inline native i32***** casti32*****(f32****** a) { a; }
-inline native i32***** casti32*****(f64* a) { a; }
-inline native i32***** casti32*****(f64** a) { a; }
-inline native i32***** casti32*****(f64*** a) { a; }
-inline native i32***** casti32*****(f64**** a) { a; }
-inline native i32***** casti32*****(f64***** a) { a; }
-inline native i32***** casti32*****(f64****** a) { a; }
-inline native i32***** casti32*****(i16* a) { a; }
-inline native i32***** casti32*****(i16** a) { a; }
-inline native i32***** casti32*****(i16*** a) { a; }
-inline native i32***** casti32*****(i16**** a) { a; }
-inline native i32***** casti32*****(i16***** a) { a; }
-inline native i32***** casti32*****(i16****** a) { a; }
-inline native i32***** casti32*****(i32* a) { a; }
-inline native i32***** casti32*****(i32** a) { a; }
-inline native i32***** casti32*****(i32*** a) { a; }
-inline native i32***** casti32*****(i32**** a) { a; }
-inline native i32***** casti32*****(i32***** a) { a; }
-inline native i32***** casti32*****(i32****** a) { a; }
-inline native i32***** casti32*****(i64* a) { a; }
-inline native i32***** casti32*****(i64** a) { a; }
-inline native i32***** casti32*****(i64*** a) { a; }
-inline native i32***** casti32*****(i64**** a) { a; }
-inline native i32***** casti32*****(i64***** a) { a; }
-inline native i32***** casti32*****(i64****** a) { a; }
-inline native i32***** casti32*****(i8* a) { a; }
-inline native i32***** casti32*****(i8** a) { a; }
-inline native i32***** casti32*****(i8*** a) { a; }
-inline native i32***** casti32*****(i8**** a) { a; }
-inline native i32***** casti32*****(i8***** a) { a; }
-inline native i32***** casti32*****(i8****** a) { a; }
-inline native i32***** casti32*****(u16* a) { a; }
-inline native i32***** casti32*****(u16** a) { a; }
-inline native i32***** casti32*****(u16*** a) { a; }
-inline native i32***** casti32*****(u16**** a) { a; }
-inline native i32***** casti32*****(u16***** a) { a; }
-inline native i32***** casti32*****(u16****** a) { a; }
-inline native i32***** casti32*****(u32* a) { a; }
-inline native i32***** casti32*****(u32** a) { a; }
-inline native i32***** casti32*****(u32*** a) { a; }
-inline native i32***** casti32*****(u32**** a) { a; }
-inline native i32***** casti32*****(u32***** a) { a; }
-inline native i32***** casti32*****(u32****** a) { a; }
-inline native i32***** casti32*****(u64* a) { a; }
-inline native i32***** casti32*****(u64** a) { a; }
-inline native i32***** casti32*****(u64*** a) { a; }
-inline native i32***** casti32*****(u64**** a) { a; }
-inline native i32***** casti32*****(u64***** a) { a; }
-inline native i32***** casti32*****(u64****** a) { a; }
-inline native i32***** casti32*****(u8* a) { a; }
-inline native i32***** casti32*****(u8** a) { a; }
-inline native i32***** casti32*****(u8*** a) { a; }
-inline native i32***** casti32*****(u8**** a) { a; }
-inline native i32***** casti32*****(u8***** a) { a; }
-inline native i32***** casti32*****(u8****** a) { a; }
 inline native i32****** +(i32****** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native i32****** +(i32****** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
 inline native i32****** +(i32****** a, i16 b) { a;b;i32.extend16_s;i32.const 4;i32.mul;i32.add; }
@@ -5446,66 +3861,6 @@ inline native i32****** cast_i32******(u8***** a) { a; }
 inline native i32****** cast_i32******(u8****** a) { a; }
 inline native i32****** cast_i32******(void *a) { a; }
 inline native i32****** cast_i32******(void****** a) { a; }
-inline native i32****** casti32******(f32* a) { a; }
-inline native i32****** casti32******(f32** a) { a; }
-inline native i32****** casti32******(f32*** a) { a; }
-inline native i32****** casti32******(f32**** a) { a; }
-inline native i32****** casti32******(f32***** a) { a; }
-inline native i32****** casti32******(f32****** a) { a; }
-inline native i32****** casti32******(f64* a) { a; }
-inline native i32****** casti32******(f64** a) { a; }
-inline native i32****** casti32******(f64*** a) { a; }
-inline native i32****** casti32******(f64**** a) { a; }
-inline native i32****** casti32******(f64***** a) { a; }
-inline native i32****** casti32******(f64****** a) { a; }
-inline native i32****** casti32******(i16* a) { a; }
-inline native i32****** casti32******(i16** a) { a; }
-inline native i32****** casti32******(i16*** a) { a; }
-inline native i32****** casti32******(i16**** a) { a; }
-inline native i32****** casti32******(i16***** a) { a; }
-inline native i32****** casti32******(i16****** a) { a; }
-inline native i32****** casti32******(i32* a) { a; }
-inline native i32****** casti32******(i32** a) { a; }
-inline native i32****** casti32******(i32*** a) { a; }
-inline native i32****** casti32******(i32**** a) { a; }
-inline native i32****** casti32******(i32***** a) { a; }
-inline native i32****** casti32******(i32****** a) { a; }
-inline native i32****** casti32******(i64* a) { a; }
-inline native i32****** casti32******(i64** a) { a; }
-inline native i32****** casti32******(i64*** a) { a; }
-inline native i32****** casti32******(i64**** a) { a; }
-inline native i32****** casti32******(i64***** a) { a; }
-inline native i32****** casti32******(i64****** a) { a; }
-inline native i32****** casti32******(i8* a) { a; }
-inline native i32****** casti32******(i8** a) { a; }
-inline native i32****** casti32******(i8*** a) { a; }
-inline native i32****** casti32******(i8**** a) { a; }
-inline native i32****** casti32******(i8***** a) { a; }
-inline native i32****** casti32******(i8****** a) { a; }
-inline native i32****** casti32******(u16* a) { a; }
-inline native i32****** casti32******(u16** a) { a; }
-inline native i32****** casti32******(u16*** a) { a; }
-inline native i32****** casti32******(u16**** a) { a; }
-inline native i32****** casti32******(u16***** a) { a; }
-inline native i32****** casti32******(u16****** a) { a; }
-inline native i32****** casti32******(u32* a) { a; }
-inline native i32****** casti32******(u32** a) { a; }
-inline native i32****** casti32******(u32*** a) { a; }
-inline native i32****** casti32******(u32**** a) { a; }
-inline native i32****** casti32******(u32***** a) { a; }
-inline native i32****** casti32******(u32****** a) { a; }
-inline native i32****** casti32******(u64* a) { a; }
-inline native i32****** casti32******(u64** a) { a; }
-inline native i32****** casti32******(u64*** a) { a; }
-inline native i32****** casti32******(u64**** a) { a; }
-inline native i32****** casti32******(u64***** a) { a; }
-inline native i32****** casti32******(u64****** a) { a; }
-inline native i32****** casti32******(u8* a) { a; }
-inline native i32****** casti32******(u8** a) { a; }
-inline native i32****** casti32******(u8*** a) { a; }
-inline native i32****** casti32******(u8**** a) { a; }
-inline native i32****** casti32******(u8***** a) { a; }
-inline native i32****** casti32******(u8****** a) { a; }
 inline native i64 %(i64 a, i64 b) { a;b;i64.rem_s; }
 inline native i64 &(i64 a, i32 b) { a;b;i64.extend_i32_s;i32.and; }
 inline native i64 &(i64 a, i64 b) { a;b;i64.and; }
@@ -5698,66 +4053,6 @@ inline native i64 cast_i64(u8*** a) { a;i64.extend_i32_u }
 inline native i64 cast_i64(u8**** a) { a;i64.extend_i32_u }
 inline native i64 cast_i64(u8***** a) { a;i64.extend_i32_u }
 inline native i64 cast_i64(u8****** a) { a;i64.extend_i32_u }
-inline native i64 casti64(f32* a) { a;i64.extend_i32_s; }
-inline native i64 casti64(f32** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(f32*** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(f32**** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(f32***** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(f32****** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(f64* a) { a;i64.extend_i32_s; }
-inline native i64 casti64(f64** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(f64*** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(f64**** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(f64***** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(f64****** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i16* a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i16** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i16*** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i16**** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i16***** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i16****** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i32* a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i32** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i32*** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i32**** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i32***** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i32****** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i64* a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i64** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i64*** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i64**** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i64***** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i64****** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i8* a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i8** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i8*** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i8**** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i8***** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(i8****** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u16* a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u16** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u16*** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u16**** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u16***** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u16****** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u32* a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u32** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u32*** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u32**** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u32***** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u32****** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u64* a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u64** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u64*** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u64**** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u64***** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u64****** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u8* a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u8** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u8*** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u8**** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u8***** a) { a;i64.extend_i32_s; }
-inline native i64 casti64(u8****** a) { a;i64.extend_i32_s; }
 inline native i64 isNaN(f64 a) { a;global.set __isNaN64__;global.get __isNaN64__;get __isNaN64__;f64.ne; }
 inline native i64 rotl(i64 a, i64 b) { a;b;i64.rotl; }
 inline native i64 rotr(i64 a, i64 b) { a;b;i64.rotr; }
@@ -5859,66 +4154,6 @@ inline native i64* cast_i64*(u8***** a) { a; }
 inline native i64* cast_i64*(u8****** a) { a; }
 inline native i64* cast_i64*(void *a) { a; }
 inline native i64* cast_i64*(void* a) { a; }
-inline native i64* casti64*(f32* a) { a; }
-inline native i64* casti64*(f32** a) { a; }
-inline native i64* casti64*(f32*** a) { a; }
-inline native i64* casti64*(f32**** a) { a; }
-inline native i64* casti64*(f32***** a) { a; }
-inline native i64* casti64*(f32****** a) { a; }
-inline native i64* casti64*(f64* a) { a; }
-inline native i64* casti64*(f64** a) { a; }
-inline native i64* casti64*(f64*** a) { a; }
-inline native i64* casti64*(f64**** a) { a; }
-inline native i64* casti64*(f64***** a) { a; }
-inline native i64* casti64*(f64****** a) { a; }
-inline native i64* casti64*(i16* a) { a; }
-inline native i64* casti64*(i16** a) { a; }
-inline native i64* casti64*(i16*** a) { a; }
-inline native i64* casti64*(i16**** a) { a; }
-inline native i64* casti64*(i16***** a) { a; }
-inline native i64* casti64*(i16****** a) { a; }
-inline native i64* casti64*(i32* a) { a; }
-inline native i64* casti64*(i32** a) { a; }
-inline native i64* casti64*(i32*** a) { a; }
-inline native i64* casti64*(i32**** a) { a; }
-inline native i64* casti64*(i32***** a) { a; }
-inline native i64* casti64*(i32****** a) { a; }
-inline native i64* casti64*(i64* a) { a; }
-inline native i64* casti64*(i64** a) { a; }
-inline native i64* casti64*(i64*** a) { a; }
-inline native i64* casti64*(i64**** a) { a; }
-inline native i64* casti64*(i64***** a) { a; }
-inline native i64* casti64*(i64****** a) { a; }
-inline native i64* casti64*(i8* a) { a; }
-inline native i64* casti64*(i8** a) { a; }
-inline native i64* casti64*(i8*** a) { a; }
-inline native i64* casti64*(i8**** a) { a; }
-inline native i64* casti64*(i8***** a) { a; }
-inline native i64* casti64*(i8****** a) { a; }
-inline native i64* casti64*(u16* a) { a; }
-inline native i64* casti64*(u16** a) { a; }
-inline native i64* casti64*(u16*** a) { a; }
-inline native i64* casti64*(u16**** a) { a; }
-inline native i64* casti64*(u16***** a) { a; }
-inline native i64* casti64*(u16****** a) { a; }
-inline native i64* casti64*(u32* a) { a; }
-inline native i64* casti64*(u32** a) { a; }
-inline native i64* casti64*(u32*** a) { a; }
-inline native i64* casti64*(u32**** a) { a; }
-inline native i64* casti64*(u32***** a) { a; }
-inline native i64* casti64*(u32****** a) { a; }
-inline native i64* casti64*(u64* a) { a; }
-inline native i64* casti64*(u64** a) { a; }
-inline native i64* casti64*(u64*** a) { a; }
-inline native i64* casti64*(u64**** a) { a; }
-inline native i64* casti64*(u64***** a) { a; }
-inline native i64* casti64*(u64****** a) { a; }
-inline native i64* casti64*(u8* a) { a; }
-inline native i64* casti64*(u8** a) { a; }
-inline native i64* casti64*(u8*** a) { a; }
-inline native i64* casti64*(u8**** a) { a; }
-inline native i64* casti64*(u8***** a) { a; }
-inline native i64* casti64*(u8****** a) { a; }
 inline native i64** *(i64*** a) { a;i32.load; }
 inline native i64** *(i64*** a) { a;i32.load;i32_u; }
 inline native i64** +(i64** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
@@ -6015,66 +4250,6 @@ inline native i64** cast_i64**(u8***** a) { a; }
 inline native i64** cast_i64**(u8****** a) { a; }
 inline native i64** cast_i64**(void *a) { a; }
 inline native i64** cast_i64**(void** a) { a; }
-inline native i64** casti64**(f32* a) { a; }
-inline native i64** casti64**(f32** a) { a; }
-inline native i64** casti64**(f32*** a) { a; }
-inline native i64** casti64**(f32**** a) { a; }
-inline native i64** casti64**(f32***** a) { a; }
-inline native i64** casti64**(f32****** a) { a; }
-inline native i64** casti64**(f64* a) { a; }
-inline native i64** casti64**(f64** a) { a; }
-inline native i64** casti64**(f64*** a) { a; }
-inline native i64** casti64**(f64**** a) { a; }
-inline native i64** casti64**(f64***** a) { a; }
-inline native i64** casti64**(f64****** a) { a; }
-inline native i64** casti64**(i16* a) { a; }
-inline native i64** casti64**(i16** a) { a; }
-inline native i64** casti64**(i16*** a) { a; }
-inline native i64** casti64**(i16**** a) { a; }
-inline native i64** casti64**(i16***** a) { a; }
-inline native i64** casti64**(i16****** a) { a; }
-inline native i64** casti64**(i32* a) { a; }
-inline native i64** casti64**(i32** a) { a; }
-inline native i64** casti64**(i32*** a) { a; }
-inline native i64** casti64**(i32**** a) { a; }
-inline native i64** casti64**(i32***** a) { a; }
-inline native i64** casti64**(i32****** a) { a; }
-inline native i64** casti64**(i64* a) { a; }
-inline native i64** casti64**(i64** a) { a; }
-inline native i64** casti64**(i64*** a) { a; }
-inline native i64** casti64**(i64**** a) { a; }
-inline native i64** casti64**(i64***** a) { a; }
-inline native i64** casti64**(i64****** a) { a; }
-inline native i64** casti64**(i8* a) { a; }
-inline native i64** casti64**(i8** a) { a; }
-inline native i64** casti64**(i8*** a) { a; }
-inline native i64** casti64**(i8**** a) { a; }
-inline native i64** casti64**(i8***** a) { a; }
-inline native i64** casti64**(i8****** a) { a; }
-inline native i64** casti64**(u16* a) { a; }
-inline native i64** casti64**(u16** a) { a; }
-inline native i64** casti64**(u16*** a) { a; }
-inline native i64** casti64**(u16**** a) { a; }
-inline native i64** casti64**(u16***** a) { a; }
-inline native i64** casti64**(u16****** a) { a; }
-inline native i64** casti64**(u32* a) { a; }
-inline native i64** casti64**(u32** a) { a; }
-inline native i64** casti64**(u32*** a) { a; }
-inline native i64** casti64**(u32**** a) { a; }
-inline native i64** casti64**(u32***** a) { a; }
-inline native i64** casti64**(u32****** a) { a; }
-inline native i64** casti64**(u64* a) { a; }
-inline native i64** casti64**(u64** a) { a; }
-inline native i64** casti64**(u64*** a) { a; }
-inline native i64** casti64**(u64**** a) { a; }
-inline native i64** casti64**(u64***** a) { a; }
-inline native i64** casti64**(u64****** a) { a; }
-inline native i64** casti64**(u8* a) { a; }
-inline native i64** casti64**(u8** a) { a; }
-inline native i64** casti64**(u8*** a) { a; }
-inline native i64** casti64**(u8**** a) { a; }
-inline native i64** casti64**(u8***** a) { a; }
-inline native i64** casti64**(u8****** a) { a; }
 inline native i64*** *(i64**** a) { a;i32.load; }
 inline native i64*** *(i64**** a) { a;i32.load;i32_u; }
 inline native i64*** +(i64*** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
@@ -6171,66 +4346,6 @@ inline native i64*** cast_i64***(u8***** a) { a; }
 inline native i64*** cast_i64***(u8****** a) { a; }
 inline native i64*** cast_i64***(void *a) { a; }
 inline native i64*** cast_i64***(void*** a) { a; }
-inline native i64*** casti64***(f32* a) { a; }
-inline native i64*** casti64***(f32** a) { a; }
-inline native i64*** casti64***(f32*** a) { a; }
-inline native i64*** casti64***(f32**** a) { a; }
-inline native i64*** casti64***(f32***** a) { a; }
-inline native i64*** casti64***(f32****** a) { a; }
-inline native i64*** casti64***(f64* a) { a; }
-inline native i64*** casti64***(f64** a) { a; }
-inline native i64*** casti64***(f64*** a) { a; }
-inline native i64*** casti64***(f64**** a) { a; }
-inline native i64*** casti64***(f64***** a) { a; }
-inline native i64*** casti64***(f64****** a) { a; }
-inline native i64*** casti64***(i16* a) { a; }
-inline native i64*** casti64***(i16** a) { a; }
-inline native i64*** casti64***(i16*** a) { a; }
-inline native i64*** casti64***(i16**** a) { a; }
-inline native i64*** casti64***(i16***** a) { a; }
-inline native i64*** casti64***(i16****** a) { a; }
-inline native i64*** casti64***(i32* a) { a; }
-inline native i64*** casti64***(i32** a) { a; }
-inline native i64*** casti64***(i32*** a) { a; }
-inline native i64*** casti64***(i32**** a) { a; }
-inline native i64*** casti64***(i32***** a) { a; }
-inline native i64*** casti64***(i32****** a) { a; }
-inline native i64*** casti64***(i64* a) { a; }
-inline native i64*** casti64***(i64** a) { a; }
-inline native i64*** casti64***(i64*** a) { a; }
-inline native i64*** casti64***(i64**** a) { a; }
-inline native i64*** casti64***(i64***** a) { a; }
-inline native i64*** casti64***(i64****** a) { a; }
-inline native i64*** casti64***(i8* a) { a; }
-inline native i64*** casti64***(i8** a) { a; }
-inline native i64*** casti64***(i8*** a) { a; }
-inline native i64*** casti64***(i8**** a) { a; }
-inline native i64*** casti64***(i8***** a) { a; }
-inline native i64*** casti64***(i8****** a) { a; }
-inline native i64*** casti64***(u16* a) { a; }
-inline native i64*** casti64***(u16** a) { a; }
-inline native i64*** casti64***(u16*** a) { a; }
-inline native i64*** casti64***(u16**** a) { a; }
-inline native i64*** casti64***(u16***** a) { a; }
-inline native i64*** casti64***(u16****** a) { a; }
-inline native i64*** casti64***(u32* a) { a; }
-inline native i64*** casti64***(u32** a) { a; }
-inline native i64*** casti64***(u32*** a) { a; }
-inline native i64*** casti64***(u32**** a) { a; }
-inline native i64*** casti64***(u32***** a) { a; }
-inline native i64*** casti64***(u32****** a) { a; }
-inline native i64*** casti64***(u64* a) { a; }
-inline native i64*** casti64***(u64** a) { a; }
-inline native i64*** casti64***(u64*** a) { a; }
-inline native i64*** casti64***(u64**** a) { a; }
-inline native i64*** casti64***(u64***** a) { a; }
-inline native i64*** casti64***(u64****** a) { a; }
-inline native i64*** casti64***(u8* a) { a; }
-inline native i64*** casti64***(u8** a) { a; }
-inline native i64*** casti64***(u8*** a) { a; }
-inline native i64*** casti64***(u8**** a) { a; }
-inline native i64*** casti64***(u8***** a) { a; }
-inline native i64*** casti64***(u8****** a) { a; }
 inline native i64**** *(i64***** a) { a;i32.load; }
 inline native i64**** *(i64***** a) { a;i32.load;i32_u; }
 inline native i64**** +(i64**** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
@@ -6327,66 +4442,6 @@ inline native i64**** cast_i64****(u8***** a) { a; }
 inline native i64**** cast_i64****(u8****** a) { a; }
 inline native i64**** cast_i64****(void *a) { a; }
 inline native i64**** cast_i64****(void**** a) { a; }
-inline native i64**** casti64****(f32* a) { a; }
-inline native i64**** casti64****(f32** a) { a; }
-inline native i64**** casti64****(f32*** a) { a; }
-inline native i64**** casti64****(f32**** a) { a; }
-inline native i64**** casti64****(f32***** a) { a; }
-inline native i64**** casti64****(f32****** a) { a; }
-inline native i64**** casti64****(f64* a) { a; }
-inline native i64**** casti64****(f64** a) { a; }
-inline native i64**** casti64****(f64*** a) { a; }
-inline native i64**** casti64****(f64**** a) { a; }
-inline native i64**** casti64****(f64***** a) { a; }
-inline native i64**** casti64****(f64****** a) { a; }
-inline native i64**** casti64****(i16* a) { a; }
-inline native i64**** casti64****(i16** a) { a; }
-inline native i64**** casti64****(i16*** a) { a; }
-inline native i64**** casti64****(i16**** a) { a; }
-inline native i64**** casti64****(i16***** a) { a; }
-inline native i64**** casti64****(i16****** a) { a; }
-inline native i64**** casti64****(i32* a) { a; }
-inline native i64**** casti64****(i32** a) { a; }
-inline native i64**** casti64****(i32*** a) { a; }
-inline native i64**** casti64****(i32**** a) { a; }
-inline native i64**** casti64****(i32***** a) { a; }
-inline native i64**** casti64****(i32****** a) { a; }
-inline native i64**** casti64****(i64* a) { a; }
-inline native i64**** casti64****(i64** a) { a; }
-inline native i64**** casti64****(i64*** a) { a; }
-inline native i64**** casti64****(i64**** a) { a; }
-inline native i64**** casti64****(i64***** a) { a; }
-inline native i64**** casti64****(i64****** a) { a; }
-inline native i64**** casti64****(i8* a) { a; }
-inline native i64**** casti64****(i8** a) { a; }
-inline native i64**** casti64****(i8*** a) { a; }
-inline native i64**** casti64****(i8**** a) { a; }
-inline native i64**** casti64****(i8***** a) { a; }
-inline native i64**** casti64****(i8****** a) { a; }
-inline native i64**** casti64****(u16* a) { a; }
-inline native i64**** casti64****(u16** a) { a; }
-inline native i64**** casti64****(u16*** a) { a; }
-inline native i64**** casti64****(u16**** a) { a; }
-inline native i64**** casti64****(u16***** a) { a; }
-inline native i64**** casti64****(u16****** a) { a; }
-inline native i64**** casti64****(u32* a) { a; }
-inline native i64**** casti64****(u32** a) { a; }
-inline native i64**** casti64****(u32*** a) { a; }
-inline native i64**** casti64****(u32**** a) { a; }
-inline native i64**** casti64****(u32***** a) { a; }
-inline native i64**** casti64****(u32****** a) { a; }
-inline native i64**** casti64****(u64* a) { a; }
-inline native i64**** casti64****(u64** a) { a; }
-inline native i64**** casti64****(u64*** a) { a; }
-inline native i64**** casti64****(u64**** a) { a; }
-inline native i64**** casti64****(u64***** a) { a; }
-inline native i64**** casti64****(u64****** a) { a; }
-inline native i64**** casti64****(u8* a) { a; }
-inline native i64**** casti64****(u8** a) { a; }
-inline native i64**** casti64****(u8*** a) { a; }
-inline native i64**** casti64****(u8**** a) { a; }
-inline native i64**** casti64****(u8***** a) { a; }
-inline native i64**** casti64****(u8****** a) { a; }
 inline native i64***** *(i64****** a) { a;i32.load; }
 inline native i64***** *(i64****** a) { a;i32.load;i32_u; }
 inline native i64***** +(i64***** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
@@ -6483,66 +4538,6 @@ inline native i64***** cast_i64*****(u8***** a) { a; }
 inline native i64***** cast_i64*****(u8****** a) { a; }
 inline native i64***** cast_i64*****(void *a) { a; }
 inline native i64***** cast_i64*****(void***** a) { a; }
-inline native i64***** casti64*****(f32* a) { a; }
-inline native i64***** casti64*****(f32** a) { a; }
-inline native i64***** casti64*****(f32*** a) { a; }
-inline native i64***** casti64*****(f32**** a) { a; }
-inline native i64***** casti64*****(f32***** a) { a; }
-inline native i64***** casti64*****(f32****** a) { a; }
-inline native i64***** casti64*****(f64* a) { a; }
-inline native i64***** casti64*****(f64** a) { a; }
-inline native i64***** casti64*****(f64*** a) { a; }
-inline native i64***** casti64*****(f64**** a) { a; }
-inline native i64***** casti64*****(f64***** a) { a; }
-inline native i64***** casti64*****(f64****** a) { a; }
-inline native i64***** casti64*****(i16* a) { a; }
-inline native i64***** casti64*****(i16** a) { a; }
-inline native i64***** casti64*****(i16*** a) { a; }
-inline native i64***** casti64*****(i16**** a) { a; }
-inline native i64***** casti64*****(i16***** a) { a; }
-inline native i64***** casti64*****(i16****** a) { a; }
-inline native i64***** casti64*****(i32* a) { a; }
-inline native i64***** casti64*****(i32** a) { a; }
-inline native i64***** casti64*****(i32*** a) { a; }
-inline native i64***** casti64*****(i32**** a) { a; }
-inline native i64***** casti64*****(i32***** a) { a; }
-inline native i64***** casti64*****(i32****** a) { a; }
-inline native i64***** casti64*****(i64* a) { a; }
-inline native i64***** casti64*****(i64** a) { a; }
-inline native i64***** casti64*****(i64*** a) { a; }
-inline native i64***** casti64*****(i64**** a) { a; }
-inline native i64***** casti64*****(i64***** a) { a; }
-inline native i64***** casti64*****(i64****** a) { a; }
-inline native i64***** casti64*****(i8* a) { a; }
-inline native i64***** casti64*****(i8** a) { a; }
-inline native i64***** casti64*****(i8*** a) { a; }
-inline native i64***** casti64*****(i8**** a) { a; }
-inline native i64***** casti64*****(i8***** a) { a; }
-inline native i64***** casti64*****(i8****** a) { a; }
-inline native i64***** casti64*****(u16* a) { a; }
-inline native i64***** casti64*****(u16** a) { a; }
-inline native i64***** casti64*****(u16*** a) { a; }
-inline native i64***** casti64*****(u16**** a) { a; }
-inline native i64***** casti64*****(u16***** a) { a; }
-inline native i64***** casti64*****(u16****** a) { a; }
-inline native i64***** casti64*****(u32* a) { a; }
-inline native i64***** casti64*****(u32** a) { a; }
-inline native i64***** casti64*****(u32*** a) { a; }
-inline native i64***** casti64*****(u32**** a) { a; }
-inline native i64***** casti64*****(u32***** a) { a; }
-inline native i64***** casti64*****(u32****** a) { a; }
-inline native i64***** casti64*****(u64* a) { a; }
-inline native i64***** casti64*****(u64** a) { a; }
-inline native i64***** casti64*****(u64*** a) { a; }
-inline native i64***** casti64*****(u64**** a) { a; }
-inline native i64***** casti64*****(u64***** a) { a; }
-inline native i64***** casti64*****(u64****** a) { a; }
-inline native i64***** casti64*****(u8* a) { a; }
-inline native i64***** casti64*****(u8** a) { a; }
-inline native i64***** casti64*****(u8*** a) { a; }
-inline native i64***** casti64*****(u8**** a) { a; }
-inline native i64***** casti64*****(u8***** a) { a; }
-inline native i64***** casti64*****(u8****** a) { a; }
 inline native i64****** +(i64****** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
 inline native i64****** +(i64****** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 8;i32.mul;i32.add; }
 inline native i64****** +(i64****** a, i16 b) { a;b;i32.extend16_s;i32.const 8;i32.mul;i32.add; }
@@ -6637,66 +4632,6 @@ inline native i64****** cast_i64******(u8***** a) { a; }
 inline native i64****** cast_i64******(u8****** a) { a; }
 inline native i64****** cast_i64******(void *a) { a; }
 inline native i64****** cast_i64******(void****** a) { a; }
-inline native i64****** casti64******(f32* a) { a; }
-inline native i64****** casti64******(f32** a) { a; }
-inline native i64****** casti64******(f32*** a) { a; }
-inline native i64****** casti64******(f32**** a) { a; }
-inline native i64****** casti64******(f32***** a) { a; }
-inline native i64****** casti64******(f32****** a) { a; }
-inline native i64****** casti64******(f64* a) { a; }
-inline native i64****** casti64******(f64** a) { a; }
-inline native i64****** casti64******(f64*** a) { a; }
-inline native i64****** casti64******(f64**** a) { a; }
-inline native i64****** casti64******(f64***** a) { a; }
-inline native i64****** casti64******(f64****** a) { a; }
-inline native i64****** casti64******(i16* a) { a; }
-inline native i64****** casti64******(i16** a) { a; }
-inline native i64****** casti64******(i16*** a) { a; }
-inline native i64****** casti64******(i16**** a) { a; }
-inline native i64****** casti64******(i16***** a) { a; }
-inline native i64****** casti64******(i16****** a) { a; }
-inline native i64****** casti64******(i32* a) { a; }
-inline native i64****** casti64******(i32** a) { a; }
-inline native i64****** casti64******(i32*** a) { a; }
-inline native i64****** casti64******(i32**** a) { a; }
-inline native i64****** casti64******(i32***** a) { a; }
-inline native i64****** casti64******(i32****** a) { a; }
-inline native i64****** casti64******(i64* a) { a; }
-inline native i64****** casti64******(i64** a) { a; }
-inline native i64****** casti64******(i64*** a) { a; }
-inline native i64****** casti64******(i64**** a) { a; }
-inline native i64****** casti64******(i64***** a) { a; }
-inline native i64****** casti64******(i64****** a) { a; }
-inline native i64****** casti64******(i8* a) { a; }
-inline native i64****** casti64******(i8** a) { a; }
-inline native i64****** casti64******(i8*** a) { a; }
-inline native i64****** casti64******(i8**** a) { a; }
-inline native i64****** casti64******(i8***** a) { a; }
-inline native i64****** casti64******(i8****** a) { a; }
-inline native i64****** casti64******(u16* a) { a; }
-inline native i64****** casti64******(u16** a) { a; }
-inline native i64****** casti64******(u16*** a) { a; }
-inline native i64****** casti64******(u16**** a) { a; }
-inline native i64****** casti64******(u16***** a) { a; }
-inline native i64****** casti64******(u16****** a) { a; }
-inline native i64****** casti64******(u32* a) { a; }
-inline native i64****** casti64******(u32** a) { a; }
-inline native i64****** casti64******(u32*** a) { a; }
-inline native i64****** casti64******(u32**** a) { a; }
-inline native i64****** casti64******(u32***** a) { a; }
-inline native i64****** casti64******(u32****** a) { a; }
-inline native i64****** casti64******(u64* a) { a; }
-inline native i64****** casti64******(u64** a) { a; }
-inline native i64****** casti64******(u64*** a) { a; }
-inline native i64****** casti64******(u64**** a) { a; }
-inline native i64****** casti64******(u64***** a) { a; }
-inline native i64****** casti64******(u64****** a) { a; }
-inline native i64****** casti64******(u8* a) { a; }
-inline native i64****** casti64******(u8** a) { a; }
-inline native i64****** casti64******(u8*** a) { a; }
-inline native i64****** casti64******(u8**** a) { a; }
-inline native i64****** casti64******(u8***** a) { a; }
-inline native i64****** casti64******(u8****** a) { a; }
 inline native i8 %(i8 a, i8 b) { a;i32.extend8_s;b;i32.extend8_s;i32.rem_s;i32.extend8_s; }
 inline native i8 &(i8 a, i8 b) { a;b;i32.and; }
 inline native i8 *(i8 a, i8 b) { a;b;i32.mul;i32.extend8_s; }
@@ -6785,66 +4720,6 @@ inline native i8 cast_i8(u8*** a) { a; }
 inline native i8 cast_i8(u8**** a) { a; }
 inline native i8 cast_i8(u8***** a) { a; }
 inline native i8 cast_i8(u8****** a) { a; }
-inline native i8 casti8(f32* a) { a;i32.extend8_s; }
-inline native i8 casti8(f32** a) { a;i32.extend8_s; }
-inline native i8 casti8(f32*** a) { a;i32.extend8_s; }
-inline native i8 casti8(f32**** a) { a;i32.extend8_s; }
-inline native i8 casti8(f32***** a) { a;i32.extend8_s; }
-inline native i8 casti8(f32****** a) { a;i32.extend8_s; }
-inline native i8 casti8(f64* a) { a;i32.extend8_s; }
-inline native i8 casti8(f64** a) { a;i32.extend8_s; }
-inline native i8 casti8(f64*** a) { a;i32.extend8_s; }
-inline native i8 casti8(f64**** a) { a;i32.extend8_s; }
-inline native i8 casti8(f64***** a) { a;i32.extend8_s; }
-inline native i8 casti8(f64****** a) { a;i32.extend8_s; }
-inline native i8 casti8(i16* a) { a;i32.extend8_s; }
-inline native i8 casti8(i16** a) { a;i32.extend8_s; }
-inline native i8 casti8(i16*** a) { a;i32.extend8_s; }
-inline native i8 casti8(i16**** a) { a;i32.extend8_s; }
-inline native i8 casti8(i16***** a) { a;i32.extend8_s; }
-inline native i8 casti8(i16****** a) { a;i32.extend8_s; }
-inline native i8 casti8(i32* a) { a;i32.extend8_s; }
-inline native i8 casti8(i32** a) { a;i32.extend8_s; }
-inline native i8 casti8(i32*** a) { a;i32.extend8_s; }
-inline native i8 casti8(i32**** a) { a;i32.extend8_s; }
-inline native i8 casti8(i32***** a) { a;i32.extend8_s; }
-inline native i8 casti8(i32****** a) { a;i32.extend8_s; }
-inline native i8 casti8(i64* a) { a;i32.extend8_s; }
-inline native i8 casti8(i64** a) { a;i32.extend8_s; }
-inline native i8 casti8(i64*** a) { a;i32.extend8_s; }
-inline native i8 casti8(i64**** a) { a;i32.extend8_s; }
-inline native i8 casti8(i64***** a) { a;i32.extend8_s; }
-inline native i8 casti8(i64****** a) { a;i32.extend8_s; }
-inline native i8 casti8(i8* a) { a;i32.extend8_s; }
-inline native i8 casti8(i8** a) { a;i32.extend8_s; }
-inline native i8 casti8(i8*** a) { a;i32.extend8_s; }
-inline native i8 casti8(i8**** a) { a;i32.extend8_s; }
-inline native i8 casti8(i8***** a) { a;i32.extend8_s; }
-inline native i8 casti8(i8****** a) { a;i32.extend8_s; }
-inline native i8 casti8(u16* a) { a;i32.extend8_s; }
-inline native i8 casti8(u16** a) { a;i32.extend8_s; }
-inline native i8 casti8(u16*** a) { a;i32.extend8_s; }
-inline native i8 casti8(u16**** a) { a;i32.extend8_s; }
-inline native i8 casti8(u16***** a) { a;i32.extend8_s; }
-inline native i8 casti8(u16****** a) { a;i32.extend8_s; }
-inline native i8 casti8(u32* a) { a;i32.extend8_s; }
-inline native i8 casti8(u32** a) { a;i32.extend8_s; }
-inline native i8 casti8(u32*** a) { a;i32.extend8_s; }
-inline native i8 casti8(u32**** a) { a;i32.extend8_s; }
-inline native i8 casti8(u32***** a) { a;i32.extend8_s; }
-inline native i8 casti8(u32****** a) { a;i32.extend8_s; }
-inline native i8 casti8(u64* a) { a;i32.extend8_s; }
-inline native i8 casti8(u64** a) { a;i32.extend8_s; }
-inline native i8 casti8(u64*** a) { a;i32.extend8_s; }
-inline native i8 casti8(u64**** a) { a;i32.extend8_s; }
-inline native i8 casti8(u64***** a) { a;i32.extend8_s; }
-inline native i8 casti8(u64****** a) { a;i32.extend8_s; }
-inline native i8 casti8(u8* a) { a;i32.extend8_s; }
-inline native i8 casti8(u8** a) { a;i32.extend8_s; }
-inline native i8 casti8(u8*** a) { a;i32.extend8_s; }
-inline native i8 casti8(u8**** a) { a;i32.extend8_s; }
-inline native i8 casti8(u8***** a) { a;i32.extend8_s; }
-inline native i8 casti8(u8****** a) { a;i32.extend8_s; }
 inline native i8 rotl(i8 a, i8 b) { local ;i32 temp;a;i32.const 255;i32.and;local.get b;i32.const 7;i32.and;i32.rotl;local.tee temp;local.get temp;i32.const 8;i32.shr_u;i32.or;i32.const 255;i32.and; }
 inline native i8 rotr(i8 a, i8 b) { local ;i32 temp;a;i32.const 255;i32.and;local.get b;i32.const 7;i32.and;i32.rotr;local.tee temp;local.get temp;i32.const 24;i32.shr_u;i32.or;i32.const 255;i32.and; }
 inline native i8 |(i8 a, i8 b) { a;b;i32.or; }
@@ -6942,67 +4817,6 @@ inline native i8* cast_i8*(u8**** a) { a; }
 inline native i8* cast_i8*(u8***** a) { a; }
 inline native i8* cast_i8*(u8****** a) { a; }
 inline native i8* cast_i8*(void *a) { a; }
-inline native i8* cast_i8*(void* a) { a; }
-inline native i8* casti8*(f32* a) { a; }
-inline native i8* casti8*(f32** a) { a; }
-inline native i8* casti8*(f32*** a) { a; }
-inline native i8* casti8*(f32**** a) { a; }
-inline native i8* casti8*(f32***** a) { a; }
-inline native i8* casti8*(f32****** a) { a; }
-inline native i8* casti8*(f64* a) { a; }
-inline native i8* casti8*(f64** a) { a; }
-inline native i8* casti8*(f64*** a) { a; }
-inline native i8* casti8*(f64**** a) { a; }
-inline native i8* casti8*(f64***** a) { a; }
-inline native i8* casti8*(f64****** a) { a; }
-inline native i8* casti8*(i16* a) { a; }
-inline native i8* casti8*(i16** a) { a; }
-inline native i8* casti8*(i16*** a) { a; }
-inline native i8* casti8*(i16**** a) { a; }
-inline native i8* casti8*(i16***** a) { a; }
-inline native i8* casti8*(i16****** a) { a; }
-inline native i8* casti8*(i32* a) { a; }
-inline native i8* casti8*(i32** a) { a; }
-inline native i8* casti8*(i32*** a) { a; }
-inline native i8* casti8*(i32**** a) { a; }
-inline native i8* casti8*(i32***** a) { a; }
-inline native i8* casti8*(i32****** a) { a; }
-inline native i8* casti8*(i64* a) { a; }
-inline native i8* casti8*(i64** a) { a; }
-inline native i8* casti8*(i64*** a) { a; }
-inline native i8* casti8*(i64**** a) { a; }
-inline native i8* casti8*(i64***** a) { a; }
-inline native i8* casti8*(i64****** a) { a; }
-inline native i8* casti8*(i8* a) { a; }
-inline native i8* casti8*(i8** a) { a; }
-inline native i8* casti8*(i8*** a) { a; }
-inline native i8* casti8*(i8**** a) { a; }
-inline native i8* casti8*(i8***** a) { a; }
-inline native i8* casti8*(i8****** a) { a; }
-inline native i8* casti8*(u16* a) { a; }
-inline native i8* casti8*(u16** a) { a; }
-inline native i8* casti8*(u16*** a) { a; }
-inline native i8* casti8*(u16**** a) { a; }
-inline native i8* casti8*(u16***** a) { a; }
-inline native i8* casti8*(u16****** a) { a; }
-inline native i8* casti8*(u32* a) { a; }
-inline native i8* casti8*(u32** a) { a; }
-inline native i8* casti8*(u32*** a) { a; }
-inline native i8* casti8*(u32**** a) { a; }
-inline native i8* casti8*(u32***** a) { a; }
-inline native i8* casti8*(u32****** a) { a; }
-inline native i8* casti8*(u64* a) { a; }
-inline native i8* casti8*(u64** a) { a; }
-inline native i8* casti8*(u64*** a) { a; }
-inline native i8* casti8*(u64**** a) { a; }
-inline native i8* casti8*(u64***** a) { a; }
-inline native i8* casti8*(u64****** a) { a; }
-inline native i8* casti8*(u8* a) { a; }
-inline native i8* casti8*(u8** a) { a; }
-inline native i8* casti8*(u8*** a) { a; }
-inline native i8* casti8*(u8**** a) { a; }
-inline native i8* casti8*(u8***** a) { a; }
-inline native i8* casti8*(u8****** a) { a; }
 inline native i8** *(i8*** a) { a;i32.load; }
 inline native i8** +(i8** a, f32 b) { a;b;i32.trunc_f32_s;i32.add; }
 inline native i8** +(i8** a, f64 b) { a;b;i32.trunc_f64_s;i32.add; }
@@ -7098,66 +4912,6 @@ inline native i8** cast_i8**(u8***** a) { a; }
 inline native i8** cast_i8**(u8****** a) { a; }
 inline native i8** cast_i8**(void *a) { a; }
 inline native i8** cast_i8**(void** a) { a; }
-inline native i8** casti8**(f32* a) { a; }
-inline native i8** casti8**(f32** a) { a; }
-inline native i8** casti8**(f32*** a) { a; }
-inline native i8** casti8**(f32**** a) { a; }
-inline native i8** casti8**(f32***** a) { a; }
-inline native i8** casti8**(f32****** a) { a; }
-inline native i8** casti8**(f64* a) { a; }
-inline native i8** casti8**(f64** a) { a; }
-inline native i8** casti8**(f64*** a) { a; }
-inline native i8** casti8**(f64**** a) { a; }
-inline native i8** casti8**(f64***** a) { a; }
-inline native i8** casti8**(f64****** a) { a; }
-inline native i8** casti8**(i16* a) { a; }
-inline native i8** casti8**(i16** a) { a; }
-inline native i8** casti8**(i16*** a) { a; }
-inline native i8** casti8**(i16**** a) { a; }
-inline native i8** casti8**(i16***** a) { a; }
-inline native i8** casti8**(i16****** a) { a; }
-inline native i8** casti8**(i32* a) { a; }
-inline native i8** casti8**(i32** a) { a; }
-inline native i8** casti8**(i32*** a) { a; }
-inline native i8** casti8**(i32**** a) { a; }
-inline native i8** casti8**(i32***** a) { a; }
-inline native i8** casti8**(i32****** a) { a; }
-inline native i8** casti8**(i64* a) { a; }
-inline native i8** casti8**(i64** a) { a; }
-inline native i8** casti8**(i64*** a) { a; }
-inline native i8** casti8**(i64**** a) { a; }
-inline native i8** casti8**(i64***** a) { a; }
-inline native i8** casti8**(i64****** a) { a; }
-inline native i8** casti8**(i8* a) { a; }
-inline native i8** casti8**(i8** a) { a; }
-inline native i8** casti8**(i8*** a) { a; }
-inline native i8** casti8**(i8**** a) { a; }
-inline native i8** casti8**(i8***** a) { a; }
-inline native i8** casti8**(i8****** a) { a; }
-inline native i8** casti8**(u16* a) { a; }
-inline native i8** casti8**(u16** a) { a; }
-inline native i8** casti8**(u16*** a) { a; }
-inline native i8** casti8**(u16**** a) { a; }
-inline native i8** casti8**(u16***** a) { a; }
-inline native i8** casti8**(u16****** a) { a; }
-inline native i8** casti8**(u32* a) { a; }
-inline native i8** casti8**(u32** a) { a; }
-inline native i8** casti8**(u32*** a) { a; }
-inline native i8** casti8**(u32**** a) { a; }
-inline native i8** casti8**(u32***** a) { a; }
-inline native i8** casti8**(u32****** a) { a; }
-inline native i8** casti8**(u64* a) { a; }
-inline native i8** casti8**(u64** a) { a; }
-inline native i8** casti8**(u64*** a) { a; }
-inline native i8** casti8**(u64**** a) { a; }
-inline native i8** casti8**(u64***** a) { a; }
-inline native i8** casti8**(u64****** a) { a; }
-inline native i8** casti8**(u8* a) { a; }
-inline native i8** casti8**(u8** a) { a; }
-inline native i8** casti8**(u8*** a) { a; }
-inline native i8** casti8**(u8**** a) { a; }
-inline native i8** casti8**(u8***** a) { a; }
-inline native i8** casti8**(u8****** a) { a; }
 inline native i8*** *(i8**** a) { a;i32.load; }
 inline native i8*** +(i8*** a, f32 b) { a;b;i32.trunc_f32_s;i32.add; }
 inline native i8*** +(i8*** a, f64 b) { a;b;i32.trunc_f64_s;i32.add; }
@@ -7253,66 +5007,6 @@ inline native i8*** cast_i8***(u8***** a) { a; }
 inline native i8*** cast_i8***(u8****** a) { a; }
 inline native i8*** cast_i8***(void *a) { a; }
 inline native i8*** cast_i8***(void*** a) { a; }
-inline native i8*** casti8***(f32* a) { a; }
-inline native i8*** casti8***(f32** a) { a; }
-inline native i8*** casti8***(f32*** a) { a; }
-inline native i8*** casti8***(f32**** a) { a; }
-inline native i8*** casti8***(f32***** a) { a; }
-inline native i8*** casti8***(f32****** a) { a; }
-inline native i8*** casti8***(f64* a) { a; }
-inline native i8*** casti8***(f64** a) { a; }
-inline native i8*** casti8***(f64*** a) { a; }
-inline native i8*** casti8***(f64**** a) { a; }
-inline native i8*** casti8***(f64***** a) { a; }
-inline native i8*** casti8***(f64****** a) { a; }
-inline native i8*** casti8***(i16* a) { a; }
-inline native i8*** casti8***(i16** a) { a; }
-inline native i8*** casti8***(i16*** a) { a; }
-inline native i8*** casti8***(i16**** a) { a; }
-inline native i8*** casti8***(i16***** a) { a; }
-inline native i8*** casti8***(i16****** a) { a; }
-inline native i8*** casti8***(i32* a) { a; }
-inline native i8*** casti8***(i32** a) { a; }
-inline native i8*** casti8***(i32*** a) { a; }
-inline native i8*** casti8***(i32**** a) { a; }
-inline native i8*** casti8***(i32***** a) { a; }
-inline native i8*** casti8***(i32****** a) { a; }
-inline native i8*** casti8***(i64* a) { a; }
-inline native i8*** casti8***(i64** a) { a; }
-inline native i8*** casti8***(i64*** a) { a; }
-inline native i8*** casti8***(i64**** a) { a; }
-inline native i8*** casti8***(i64***** a) { a; }
-inline native i8*** casti8***(i64****** a) { a; }
-inline native i8*** casti8***(i8* a) { a; }
-inline native i8*** casti8***(i8** a) { a; }
-inline native i8*** casti8***(i8*** a) { a; }
-inline native i8*** casti8***(i8**** a) { a; }
-inline native i8*** casti8***(i8***** a) { a; }
-inline native i8*** casti8***(i8****** a) { a; }
-inline native i8*** casti8***(u16* a) { a; }
-inline native i8*** casti8***(u16** a) { a; }
-inline native i8*** casti8***(u16*** a) { a; }
-inline native i8*** casti8***(u16**** a) { a; }
-inline native i8*** casti8***(u16***** a) { a; }
-inline native i8*** casti8***(u16****** a) { a; }
-inline native i8*** casti8***(u32* a) { a; }
-inline native i8*** casti8***(u32** a) { a; }
-inline native i8*** casti8***(u32*** a) { a; }
-inline native i8*** casti8***(u32**** a) { a; }
-inline native i8*** casti8***(u32***** a) { a; }
-inline native i8*** casti8***(u32****** a) { a; }
-inline native i8*** casti8***(u64* a) { a; }
-inline native i8*** casti8***(u64** a) { a; }
-inline native i8*** casti8***(u64*** a) { a; }
-inline native i8*** casti8***(u64**** a) { a; }
-inline native i8*** casti8***(u64***** a) { a; }
-inline native i8*** casti8***(u64****** a) { a; }
-inline native i8*** casti8***(u8* a) { a; }
-inline native i8*** casti8***(u8** a) { a; }
-inline native i8*** casti8***(u8*** a) { a; }
-inline native i8*** casti8***(u8**** a) { a; }
-inline native i8*** casti8***(u8***** a) { a; }
-inline native i8*** casti8***(u8****** a) { a; }
 inline native i8**** *(i8***** a) { a;i32.load; }
 inline native i8**** +(i8**** a, f32 b) { a;b;i32.trunc_f32_s;i32.add; }
 inline native i8**** +(i8**** a, f64 b) { a;b;i32.trunc_f64_s;i32.add; }
@@ -7408,66 +5102,6 @@ inline native i8**** cast_i8****(u8***** a) { a; }
 inline native i8**** cast_i8****(u8****** a) { a; }
 inline native i8**** cast_i8****(void *a) { a; }
 inline native i8**** cast_i8****(void**** a) { a; }
-inline native i8**** casti8****(f32* a) { a; }
-inline native i8**** casti8****(f32** a) { a; }
-inline native i8**** casti8****(f32*** a) { a; }
-inline native i8**** casti8****(f32**** a) { a; }
-inline native i8**** casti8****(f32***** a) { a; }
-inline native i8**** casti8****(f32****** a) { a; }
-inline native i8**** casti8****(f64* a) { a; }
-inline native i8**** casti8****(f64** a) { a; }
-inline native i8**** casti8****(f64*** a) { a; }
-inline native i8**** casti8****(f64**** a) { a; }
-inline native i8**** casti8****(f64***** a) { a; }
-inline native i8**** casti8****(f64****** a) { a; }
-inline native i8**** casti8****(i16* a) { a; }
-inline native i8**** casti8****(i16** a) { a; }
-inline native i8**** casti8****(i16*** a) { a; }
-inline native i8**** casti8****(i16**** a) { a; }
-inline native i8**** casti8****(i16***** a) { a; }
-inline native i8**** casti8****(i16****** a) { a; }
-inline native i8**** casti8****(i32* a) { a; }
-inline native i8**** casti8****(i32** a) { a; }
-inline native i8**** casti8****(i32*** a) { a; }
-inline native i8**** casti8****(i32**** a) { a; }
-inline native i8**** casti8****(i32***** a) { a; }
-inline native i8**** casti8****(i32****** a) { a; }
-inline native i8**** casti8****(i64* a) { a; }
-inline native i8**** casti8****(i64** a) { a; }
-inline native i8**** casti8****(i64*** a) { a; }
-inline native i8**** casti8****(i64**** a) { a; }
-inline native i8**** casti8****(i64***** a) { a; }
-inline native i8**** casti8****(i64****** a) { a; }
-inline native i8**** casti8****(i8* a) { a; }
-inline native i8**** casti8****(i8** a) { a; }
-inline native i8**** casti8****(i8*** a) { a; }
-inline native i8**** casti8****(i8**** a) { a; }
-inline native i8**** casti8****(i8***** a) { a; }
-inline native i8**** casti8****(i8****** a) { a; }
-inline native i8**** casti8****(u16* a) { a; }
-inline native i8**** casti8****(u16** a) { a; }
-inline native i8**** casti8****(u16*** a) { a; }
-inline native i8**** casti8****(u16**** a) { a; }
-inline native i8**** casti8****(u16***** a) { a; }
-inline native i8**** casti8****(u16****** a) { a; }
-inline native i8**** casti8****(u32* a) { a; }
-inline native i8**** casti8****(u32** a) { a; }
-inline native i8**** casti8****(u32*** a) { a; }
-inline native i8**** casti8****(u32**** a) { a; }
-inline native i8**** casti8****(u32***** a) { a; }
-inline native i8**** casti8****(u32****** a) { a; }
-inline native i8**** casti8****(u64* a) { a; }
-inline native i8**** casti8****(u64** a) { a; }
-inline native i8**** casti8****(u64*** a) { a; }
-inline native i8**** casti8****(u64**** a) { a; }
-inline native i8**** casti8****(u64***** a) { a; }
-inline native i8**** casti8****(u64****** a) { a; }
-inline native i8**** casti8****(u8* a) { a; }
-inline native i8**** casti8****(u8** a) { a; }
-inline native i8**** casti8****(u8*** a) { a; }
-inline native i8**** casti8****(u8**** a) { a; }
-inline native i8**** casti8****(u8***** a) { a; }
-inline native i8**** casti8****(u8****** a) { a; }
 inline native i8***** *(i8****** a) { a;i32.load; }
 inline native i8***** +(i8***** a, f32 b) { a;b;i32.trunc_f32_s;i32.add; }
 inline native i8***** +(i8***** a, f64 b) { a;b;i32.trunc_f64_s;i32.add; }
@@ -7563,66 +5197,6 @@ inline native i8***** cast_i8*****(u8***** a) { a; }
 inline native i8***** cast_i8*****(u8****** a) { a; }
 inline native i8***** cast_i8*****(void *a) { a; }
 inline native i8***** cast_i8*****(void***** a) { a; }
-inline native i8***** casti8*****(f32* a) { a; }
-inline native i8***** casti8*****(f32** a) { a; }
-inline native i8***** casti8*****(f32*** a) { a; }
-inline native i8***** casti8*****(f32**** a) { a; }
-inline native i8***** casti8*****(f32***** a) { a; }
-inline native i8***** casti8*****(f32****** a) { a; }
-inline native i8***** casti8*****(f64* a) { a; }
-inline native i8***** casti8*****(f64** a) { a; }
-inline native i8***** casti8*****(f64*** a) { a; }
-inline native i8***** casti8*****(f64**** a) { a; }
-inline native i8***** casti8*****(f64***** a) { a; }
-inline native i8***** casti8*****(f64****** a) { a; }
-inline native i8***** casti8*****(i16* a) { a; }
-inline native i8***** casti8*****(i16** a) { a; }
-inline native i8***** casti8*****(i16*** a) { a; }
-inline native i8***** casti8*****(i16**** a) { a; }
-inline native i8***** casti8*****(i16***** a) { a; }
-inline native i8***** casti8*****(i16****** a) { a; }
-inline native i8***** casti8*****(i32* a) { a; }
-inline native i8***** casti8*****(i32** a) { a; }
-inline native i8***** casti8*****(i32*** a) { a; }
-inline native i8***** casti8*****(i32**** a) { a; }
-inline native i8***** casti8*****(i32***** a) { a; }
-inline native i8***** casti8*****(i32****** a) { a; }
-inline native i8***** casti8*****(i64* a) { a; }
-inline native i8***** casti8*****(i64** a) { a; }
-inline native i8***** casti8*****(i64*** a) { a; }
-inline native i8***** casti8*****(i64**** a) { a; }
-inline native i8***** casti8*****(i64***** a) { a; }
-inline native i8***** casti8*****(i64****** a) { a; }
-inline native i8***** casti8*****(i8* a) { a; }
-inline native i8***** casti8*****(i8** a) { a; }
-inline native i8***** casti8*****(i8*** a) { a; }
-inline native i8***** casti8*****(i8**** a) { a; }
-inline native i8***** casti8*****(i8***** a) { a; }
-inline native i8***** casti8*****(i8****** a) { a; }
-inline native i8***** casti8*****(u16* a) { a; }
-inline native i8***** casti8*****(u16** a) { a; }
-inline native i8***** casti8*****(u16*** a) { a; }
-inline native i8***** casti8*****(u16**** a) { a; }
-inline native i8***** casti8*****(u16***** a) { a; }
-inline native i8***** casti8*****(u16****** a) { a; }
-inline native i8***** casti8*****(u32* a) { a; }
-inline native i8***** casti8*****(u32** a) { a; }
-inline native i8***** casti8*****(u32*** a) { a; }
-inline native i8***** casti8*****(u32**** a) { a; }
-inline native i8***** casti8*****(u32***** a) { a; }
-inline native i8***** casti8*****(u32****** a) { a; }
-inline native i8***** casti8*****(u64* a) { a; }
-inline native i8***** casti8*****(u64** a) { a; }
-inline native i8***** casti8*****(u64*** a) { a; }
-inline native i8***** casti8*****(u64**** a) { a; }
-inline native i8***** casti8*****(u64***** a) { a; }
-inline native i8***** casti8*****(u64****** a) { a; }
-inline native i8***** casti8*****(u8* a) { a; }
-inline native i8***** casti8*****(u8** a) { a; }
-inline native i8***** casti8*****(u8*** a) { a; }
-inline native i8***** casti8*****(u8**** a) { a; }
-inline native i8***** casti8*****(u8***** a) { a; }
-inline native i8***** casti8*****(u8****** a) { a; }
 inline native i8****** +(i8****** a, f32 b) { a;b;i32.trunc_f32_s;i32.add; }
 inline native i8****** +(i8****** a, f64 b) { a;b;i32.trunc_f64_s;i32.add; }
 inline native i8****** +(i8****** a, i16 b) { a;b;i32.extend16_s;i32.add; }
@@ -7717,66 +5291,6 @@ inline native i8****** cast_i8******(u8***** a) { a; }
 inline native i8****** cast_i8******(u8****** a) { a; }
 inline native i8****** cast_i8******(void *a) { a; }
 inline native i8****** cast_i8******(void****** a) { a; }
-inline native i8****** casti8******(f32* a) { a; }
-inline native i8****** casti8******(f32** a) { a; }
-inline native i8****** casti8******(f32*** a) { a; }
-inline native i8****** casti8******(f32**** a) { a; }
-inline native i8****** casti8******(f32***** a) { a; }
-inline native i8****** casti8******(f32****** a) { a; }
-inline native i8****** casti8******(f64* a) { a; }
-inline native i8****** casti8******(f64** a) { a; }
-inline native i8****** casti8******(f64*** a) { a; }
-inline native i8****** casti8******(f64**** a) { a; }
-inline native i8****** casti8******(f64***** a) { a; }
-inline native i8****** casti8******(f64****** a) { a; }
-inline native i8****** casti8******(i16* a) { a; }
-inline native i8****** casti8******(i16** a) { a; }
-inline native i8****** casti8******(i16*** a) { a; }
-inline native i8****** casti8******(i16**** a) { a; }
-inline native i8****** casti8******(i16***** a) { a; }
-inline native i8****** casti8******(i16****** a) { a; }
-inline native i8****** casti8******(i32* a) { a; }
-inline native i8****** casti8******(i32** a) { a; }
-inline native i8****** casti8******(i32*** a) { a; }
-inline native i8****** casti8******(i32**** a) { a; }
-inline native i8****** casti8******(i32***** a) { a; }
-inline native i8****** casti8******(i32****** a) { a; }
-inline native i8****** casti8******(i64* a) { a; }
-inline native i8****** casti8******(i64** a) { a; }
-inline native i8****** casti8******(i64*** a) { a; }
-inline native i8****** casti8******(i64**** a) { a; }
-inline native i8****** casti8******(i64***** a) { a; }
-inline native i8****** casti8******(i64****** a) { a; }
-inline native i8****** casti8******(i8* a) { a; }
-inline native i8****** casti8******(i8** a) { a; }
-inline native i8****** casti8******(i8*** a) { a; }
-inline native i8****** casti8******(i8**** a) { a; }
-inline native i8****** casti8******(i8***** a) { a; }
-inline native i8****** casti8******(i8****** a) { a; }
-inline native i8****** casti8******(u16* a) { a; }
-inline native i8****** casti8******(u16** a) { a; }
-inline native i8****** casti8******(u16*** a) { a; }
-inline native i8****** casti8******(u16**** a) { a; }
-inline native i8****** casti8******(u16***** a) { a; }
-inline native i8****** casti8******(u16****** a) { a; }
-inline native i8****** casti8******(u32* a) { a; }
-inline native i8****** casti8******(u32** a) { a; }
-inline native i8****** casti8******(u32*** a) { a; }
-inline native i8****** casti8******(u32**** a) { a; }
-inline native i8****** casti8******(u32***** a) { a; }
-inline native i8****** casti8******(u32****** a) { a; }
-inline native i8****** casti8******(u64* a) { a; }
-inline native i8****** casti8******(u64** a) { a; }
-inline native i8****** casti8******(u64*** a) { a; }
-inline native i8****** casti8******(u64**** a) { a; }
-inline native i8****** casti8******(u64***** a) { a; }
-inline native i8****** casti8******(u64****** a) { a; }
-inline native i8****** casti8******(u8* a) { a; }
-inline native i8****** casti8******(u8** a) { a; }
-inline native i8****** casti8******(u8*** a) { a; }
-inline native i8****** casti8******(u8**** a) { a; }
-inline native i8****** casti8******(u8***** a) { a; }
-inline native i8****** casti8******(u8****** a) { a; }
 inline native u16 %(u16 a, u16 b) { a;b;i32.rem_u; }
 inline native u16 &(u16 a, u16 b) { a;b;i32.and; }
 inline native u16 *(i16 a, u16 b) { a;b;i32.mul;i32.const 0xFFFF;i32.and; }
@@ -7889,66 +5403,6 @@ inline native u16 cast_u16(u8*** a) { a; }
 inline native u16 cast_u16(u8**** a) { a; }
 inline native u16 cast_u16(u8***** a) { a; }
 inline native u16 cast_u16(u8****** a) { a; }
-inline native u16 castu16(f32* a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(f32** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(f32*** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(f32**** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(f32***** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(f32****** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(f64* a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(f64** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(f64*** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(f64**** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(f64***** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(f64****** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i16* a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i16** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i16*** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i16**** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i16***** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i16****** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i32* a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i32** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i32*** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i32**** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i32***** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i32****** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i64* a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i64** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i64*** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i64**** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i64***** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i64****** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i8* a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i8** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i8*** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i8**** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i8***** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(i8****** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u16* a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u16** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u16*** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u16**** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u16***** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u16****** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u32* a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u32** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u32*** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u32**** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u32***** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u32****** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u64* a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u64** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u64*** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u64**** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u64***** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u64****** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u8* a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u8** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u8*** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u8**** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u8***** a) { a;i32.const 0xffff;i32.and; }
-inline native u16 castu16(u8****** a) { a;i32.const 0xffff;i32.and; }
 inline native u16 rotl(u16 a, u16 b) { a;b;i32.rotl; }
 inline native u16 rotr(u16 a, u16 b) { a;b;i32.rotr; }
 inline native u16 |(u16 a, u16 b) { a;b;i32.or; }
@@ -8046,66 +5500,6 @@ inline native u16* cast_u16*(u8***** a) { a; }
 inline native u16* cast_u16*(u8****** a) { a; }
 inline native u16* cast_u16*(void *a) { a; }
 inline native u16* cast_u16*(void* a) { a; }
-inline native u16* castu16*(f32* a) { a; }
-inline native u16* castu16*(f32** a) { a; }
-inline native u16* castu16*(f32*** a) { a; }
-inline native u16* castu16*(f32**** a) { a; }
-inline native u16* castu16*(f32***** a) { a; }
-inline native u16* castu16*(f32****** a) { a; }
-inline native u16* castu16*(f64* a) { a; }
-inline native u16* castu16*(f64** a) { a; }
-inline native u16* castu16*(f64*** a) { a; }
-inline native u16* castu16*(f64**** a) { a; }
-inline native u16* castu16*(f64***** a) { a; }
-inline native u16* castu16*(f64****** a) { a; }
-inline native u16* castu16*(i16* a) { a; }
-inline native u16* castu16*(i16** a) { a; }
-inline native u16* castu16*(i16*** a) { a; }
-inline native u16* castu16*(i16**** a) { a; }
-inline native u16* castu16*(i16***** a) { a; }
-inline native u16* castu16*(i16****** a) { a; }
-inline native u16* castu16*(i32* a) { a; }
-inline native u16* castu16*(i32** a) { a; }
-inline native u16* castu16*(i32*** a) { a; }
-inline native u16* castu16*(i32**** a) { a; }
-inline native u16* castu16*(i32***** a) { a; }
-inline native u16* castu16*(i32****** a) { a; }
-inline native u16* castu16*(i64* a) { a; }
-inline native u16* castu16*(i64** a) { a; }
-inline native u16* castu16*(i64*** a) { a; }
-inline native u16* castu16*(i64**** a) { a; }
-inline native u16* castu16*(i64***** a) { a; }
-inline native u16* castu16*(i64****** a) { a; }
-inline native u16* castu16*(i8* a) { a; }
-inline native u16* castu16*(i8** a) { a; }
-inline native u16* castu16*(i8*** a) { a; }
-inline native u16* castu16*(i8**** a) { a; }
-inline native u16* castu16*(i8***** a) { a; }
-inline native u16* castu16*(i8****** a) { a; }
-inline native u16* castu16*(u16* a) { a; }
-inline native u16* castu16*(u16** a) { a; }
-inline native u16* castu16*(u16*** a) { a; }
-inline native u16* castu16*(u16**** a) { a; }
-inline native u16* castu16*(u16***** a) { a; }
-inline native u16* castu16*(u16****** a) { a; }
-inline native u16* castu16*(u32* a) { a; }
-inline native u16* castu16*(u32** a) { a; }
-inline native u16* castu16*(u32*** a) { a; }
-inline native u16* castu16*(u32**** a) { a; }
-inline native u16* castu16*(u32***** a) { a; }
-inline native u16* castu16*(u32****** a) { a; }
-inline native u16* castu16*(u64* a) { a; }
-inline native u16* castu16*(u64** a) { a; }
-inline native u16* castu16*(u64*** a) { a; }
-inline native u16* castu16*(u64**** a) { a; }
-inline native u16* castu16*(u64***** a) { a; }
-inline native u16* castu16*(u64****** a) { a; }
-inline native u16* castu16*(u8* a) { a; }
-inline native u16* castu16*(u8** a) { a; }
-inline native u16* castu16*(u8*** a) { a; }
-inline native u16* castu16*(u8**** a) { a; }
-inline native u16* castu16*(u8***** a) { a; }
-inline native u16* castu16*(u8****** a) { a; }
 inline native u16** *(u16*** a) { a;i32.load; }
 inline native u16** +(u16** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 2;i32.mul;i32.add; }
 inline native u16** +(u16** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 2;i32.mul;i32.add; }
@@ -8199,66 +5593,6 @@ inline native u16** cast_u16**(u8***** a) { a; }
 inline native u16** cast_u16**(u8****** a) { a; }
 inline native u16** cast_u16**(void *a) { a; }
 inline native u16** cast_u16**(void** a) { a; }
-inline native u16** castu16**(f32* a) { a; }
-inline native u16** castu16**(f32** a) { a; }
-inline native u16** castu16**(f32*** a) { a; }
-inline native u16** castu16**(f32**** a) { a; }
-inline native u16** castu16**(f32***** a) { a; }
-inline native u16** castu16**(f32****** a) { a; }
-inline native u16** castu16**(f64* a) { a; }
-inline native u16** castu16**(f64** a) { a; }
-inline native u16** castu16**(f64*** a) { a; }
-inline native u16** castu16**(f64**** a) { a; }
-inline native u16** castu16**(f64***** a) { a; }
-inline native u16** castu16**(f64****** a) { a; }
-inline native u16** castu16**(i16* a) { a; }
-inline native u16** castu16**(i16** a) { a; }
-inline native u16** castu16**(i16*** a) { a; }
-inline native u16** castu16**(i16**** a) { a; }
-inline native u16** castu16**(i16***** a) { a; }
-inline native u16** castu16**(i16****** a) { a; }
-inline native u16** castu16**(i32* a) { a; }
-inline native u16** castu16**(i32** a) { a; }
-inline native u16** castu16**(i32*** a) { a; }
-inline native u16** castu16**(i32**** a) { a; }
-inline native u16** castu16**(i32***** a) { a; }
-inline native u16** castu16**(i32****** a) { a; }
-inline native u16** castu16**(i64* a) { a; }
-inline native u16** castu16**(i64** a) { a; }
-inline native u16** castu16**(i64*** a) { a; }
-inline native u16** castu16**(i64**** a) { a; }
-inline native u16** castu16**(i64***** a) { a; }
-inline native u16** castu16**(i64****** a) { a; }
-inline native u16** castu16**(i8* a) { a; }
-inline native u16** castu16**(i8** a) { a; }
-inline native u16** castu16**(i8*** a) { a; }
-inline native u16** castu16**(i8**** a) { a; }
-inline native u16** castu16**(i8***** a) { a; }
-inline native u16** castu16**(i8****** a) { a; }
-inline native u16** castu16**(u16* a) { a; }
-inline native u16** castu16**(u16** a) { a; }
-inline native u16** castu16**(u16*** a) { a; }
-inline native u16** castu16**(u16**** a) { a; }
-inline native u16** castu16**(u16***** a) { a; }
-inline native u16** castu16**(u16****** a) { a; }
-inline native u16** castu16**(u32* a) { a; }
-inline native u16** castu16**(u32** a) { a; }
-inline native u16** castu16**(u32*** a) { a; }
-inline native u16** castu16**(u32**** a) { a; }
-inline native u16** castu16**(u32***** a) { a; }
-inline native u16** castu16**(u32****** a) { a; }
-inline native u16** castu16**(u64* a) { a; }
-inline native u16** castu16**(u64** a) { a; }
-inline native u16** castu16**(u64*** a) { a; }
-inline native u16** castu16**(u64**** a) { a; }
-inline native u16** castu16**(u64***** a) { a; }
-inline native u16** castu16**(u64****** a) { a; }
-inline native u16** castu16**(u8* a) { a; }
-inline native u16** castu16**(u8** a) { a; }
-inline native u16** castu16**(u8*** a) { a; }
-inline native u16** castu16**(u8**** a) { a; }
-inline native u16** castu16**(u8***** a) { a; }
-inline native u16** castu16**(u8****** a) { a; }
 inline native u16*** *(u16**** a) { a;i32.load; }
 inline native u16*** +(u16*** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 2;i32.mul;i32.add; }
 inline native u16*** +(u16*** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 2;i32.mul;i32.add; }
@@ -8352,66 +5686,6 @@ inline native u16*** cast_u16***(u8***** a) { a; }
 inline native u16*** cast_u16***(u8****** a) { a; }
 inline native u16*** cast_u16***(void *a) { a; }
 inline native u16*** cast_u16***(void*** a) { a; }
-inline native u16*** castu16***(f32* a) { a; }
-inline native u16*** castu16***(f32** a) { a; }
-inline native u16*** castu16***(f32*** a) { a; }
-inline native u16*** castu16***(f32**** a) { a; }
-inline native u16*** castu16***(f32***** a) { a; }
-inline native u16*** castu16***(f32****** a) { a; }
-inline native u16*** castu16***(f64* a) { a; }
-inline native u16*** castu16***(f64** a) { a; }
-inline native u16*** castu16***(f64*** a) { a; }
-inline native u16*** castu16***(f64**** a) { a; }
-inline native u16*** castu16***(f64***** a) { a; }
-inline native u16*** castu16***(f64****** a) { a; }
-inline native u16*** castu16***(i16* a) { a; }
-inline native u16*** castu16***(i16** a) { a; }
-inline native u16*** castu16***(i16*** a) { a; }
-inline native u16*** castu16***(i16**** a) { a; }
-inline native u16*** castu16***(i16***** a) { a; }
-inline native u16*** castu16***(i16****** a) { a; }
-inline native u16*** castu16***(i32* a) { a; }
-inline native u16*** castu16***(i32** a) { a; }
-inline native u16*** castu16***(i32*** a) { a; }
-inline native u16*** castu16***(i32**** a) { a; }
-inline native u16*** castu16***(i32***** a) { a; }
-inline native u16*** castu16***(i32****** a) { a; }
-inline native u16*** castu16***(i64* a) { a; }
-inline native u16*** castu16***(i64** a) { a; }
-inline native u16*** castu16***(i64*** a) { a; }
-inline native u16*** castu16***(i64**** a) { a; }
-inline native u16*** castu16***(i64***** a) { a; }
-inline native u16*** castu16***(i64****** a) { a; }
-inline native u16*** castu16***(i8* a) { a; }
-inline native u16*** castu16***(i8** a) { a; }
-inline native u16*** castu16***(i8*** a) { a; }
-inline native u16*** castu16***(i8**** a) { a; }
-inline native u16*** castu16***(i8***** a) { a; }
-inline native u16*** castu16***(i8****** a) { a; }
-inline native u16*** castu16***(u16* a) { a; }
-inline native u16*** castu16***(u16** a) { a; }
-inline native u16*** castu16***(u16*** a) { a; }
-inline native u16*** castu16***(u16**** a) { a; }
-inline native u16*** castu16***(u16***** a) { a; }
-inline native u16*** castu16***(u16****** a) { a; }
-inline native u16*** castu16***(u32* a) { a; }
-inline native u16*** castu16***(u32** a) { a; }
-inline native u16*** castu16***(u32*** a) { a; }
-inline native u16*** castu16***(u32**** a) { a; }
-inline native u16*** castu16***(u32***** a) { a; }
-inline native u16*** castu16***(u32****** a) { a; }
-inline native u16*** castu16***(u64* a) { a; }
-inline native u16*** castu16***(u64** a) { a; }
-inline native u16*** castu16***(u64*** a) { a; }
-inline native u16*** castu16***(u64**** a) { a; }
-inline native u16*** castu16***(u64***** a) { a; }
-inline native u16*** castu16***(u64****** a) { a; }
-inline native u16*** castu16***(u8* a) { a; }
-inline native u16*** castu16***(u8** a) { a; }
-inline native u16*** castu16***(u8*** a) { a; }
-inline native u16*** castu16***(u8**** a) { a; }
-inline native u16*** castu16***(u8***** a) { a; }
-inline native u16*** castu16***(u8****** a) { a; }
 inline native u16**** *(u16***** a) { a;i32.load; }
 inline native u16**** +(u16**** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 2;i32.mul;i32.add; }
 inline native u16**** +(u16**** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 2;i32.mul;i32.add; }
@@ -8505,66 +5779,6 @@ inline native u16**** cast_u16****(u8***** a) { a; }
 inline native u16**** cast_u16****(u8****** a) { a; }
 inline native u16**** cast_u16****(void *a) { a; }
 inline native u16**** cast_u16****(void**** a) { a; }
-inline native u16**** castu16****(f32* a) { a; }
-inline native u16**** castu16****(f32** a) { a; }
-inline native u16**** castu16****(f32*** a) { a; }
-inline native u16**** castu16****(f32**** a) { a; }
-inline native u16**** castu16****(f32***** a) { a; }
-inline native u16**** castu16****(f32****** a) { a; }
-inline native u16**** castu16****(f64* a) { a; }
-inline native u16**** castu16****(f64** a) { a; }
-inline native u16**** castu16****(f64*** a) { a; }
-inline native u16**** castu16****(f64**** a) { a; }
-inline native u16**** castu16****(f64***** a) { a; }
-inline native u16**** castu16****(f64****** a) { a; }
-inline native u16**** castu16****(i16* a) { a; }
-inline native u16**** castu16****(i16** a) { a; }
-inline native u16**** castu16****(i16*** a) { a; }
-inline native u16**** castu16****(i16**** a) { a; }
-inline native u16**** castu16****(i16***** a) { a; }
-inline native u16**** castu16****(i16****** a) { a; }
-inline native u16**** castu16****(i32* a) { a; }
-inline native u16**** castu16****(i32** a) { a; }
-inline native u16**** castu16****(i32*** a) { a; }
-inline native u16**** castu16****(i32**** a) { a; }
-inline native u16**** castu16****(i32***** a) { a; }
-inline native u16**** castu16****(i32****** a) { a; }
-inline native u16**** castu16****(i64* a) { a; }
-inline native u16**** castu16****(i64** a) { a; }
-inline native u16**** castu16****(i64*** a) { a; }
-inline native u16**** castu16****(i64**** a) { a; }
-inline native u16**** castu16****(i64***** a) { a; }
-inline native u16**** castu16****(i64****** a) { a; }
-inline native u16**** castu16****(i8* a) { a; }
-inline native u16**** castu16****(i8** a) { a; }
-inline native u16**** castu16****(i8*** a) { a; }
-inline native u16**** castu16****(i8**** a) { a; }
-inline native u16**** castu16****(i8***** a) { a; }
-inline native u16**** castu16****(i8****** a) { a; }
-inline native u16**** castu16****(u16* a) { a; }
-inline native u16**** castu16****(u16** a) { a; }
-inline native u16**** castu16****(u16*** a) { a; }
-inline native u16**** castu16****(u16**** a) { a; }
-inline native u16**** castu16****(u16***** a) { a; }
-inline native u16**** castu16****(u16****** a) { a; }
-inline native u16**** castu16****(u32* a) { a; }
-inline native u16**** castu16****(u32** a) { a; }
-inline native u16**** castu16****(u32*** a) { a; }
-inline native u16**** castu16****(u32**** a) { a; }
-inline native u16**** castu16****(u32***** a) { a; }
-inline native u16**** castu16****(u32****** a) { a; }
-inline native u16**** castu16****(u64* a) { a; }
-inline native u16**** castu16****(u64** a) { a; }
-inline native u16**** castu16****(u64*** a) { a; }
-inline native u16**** castu16****(u64**** a) { a; }
-inline native u16**** castu16****(u64***** a) { a; }
-inline native u16**** castu16****(u64****** a) { a; }
-inline native u16**** castu16****(u8* a) { a; }
-inline native u16**** castu16****(u8** a) { a; }
-inline native u16**** castu16****(u8*** a) { a; }
-inline native u16**** castu16****(u8**** a) { a; }
-inline native u16**** castu16****(u8***** a) { a; }
-inline native u16**** castu16****(u8****** a) { a; }
 inline native u16***** *(u16****** a) { a;i32.load; }
 inline native u16***** +(u16***** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 2;i32.mul;i32.add; }
 inline native u16***** +(u16***** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 2;i32.mul;i32.add; }
@@ -8658,66 +5872,6 @@ inline native u16***** cast_u16*****(u8***** a) { a; }
 inline native u16***** cast_u16*****(u8****** a) { a; }
 inline native u16***** cast_u16*****(void *a) { a; }
 inline native u16***** cast_u16*****(void***** a) { a; }
-inline native u16***** castu16*****(f32* a) { a; }
-inline native u16***** castu16*****(f32** a) { a; }
-inline native u16***** castu16*****(f32*** a) { a; }
-inline native u16***** castu16*****(f32**** a) { a; }
-inline native u16***** castu16*****(f32***** a) { a; }
-inline native u16***** castu16*****(f32****** a) { a; }
-inline native u16***** castu16*****(f64* a) { a; }
-inline native u16***** castu16*****(f64** a) { a; }
-inline native u16***** castu16*****(f64*** a) { a; }
-inline native u16***** castu16*****(f64**** a) { a; }
-inline native u16***** castu16*****(f64***** a) { a; }
-inline native u16***** castu16*****(f64****** a) { a; }
-inline native u16***** castu16*****(i16* a) { a; }
-inline native u16***** castu16*****(i16** a) { a; }
-inline native u16***** castu16*****(i16*** a) { a; }
-inline native u16***** castu16*****(i16**** a) { a; }
-inline native u16***** castu16*****(i16***** a) { a; }
-inline native u16***** castu16*****(i16****** a) { a; }
-inline native u16***** castu16*****(i32* a) { a; }
-inline native u16***** castu16*****(i32** a) { a; }
-inline native u16***** castu16*****(i32*** a) { a; }
-inline native u16***** castu16*****(i32**** a) { a; }
-inline native u16***** castu16*****(i32***** a) { a; }
-inline native u16***** castu16*****(i32****** a) { a; }
-inline native u16***** castu16*****(i64* a) { a; }
-inline native u16***** castu16*****(i64** a) { a; }
-inline native u16***** castu16*****(i64*** a) { a; }
-inline native u16***** castu16*****(i64**** a) { a; }
-inline native u16***** castu16*****(i64***** a) { a; }
-inline native u16***** castu16*****(i64****** a) { a; }
-inline native u16***** castu16*****(i8* a) { a; }
-inline native u16***** castu16*****(i8** a) { a; }
-inline native u16***** castu16*****(i8*** a) { a; }
-inline native u16***** castu16*****(i8**** a) { a; }
-inline native u16***** castu16*****(i8***** a) { a; }
-inline native u16***** castu16*****(i8****** a) { a; }
-inline native u16***** castu16*****(u16* a) { a; }
-inline native u16***** castu16*****(u16** a) { a; }
-inline native u16***** castu16*****(u16*** a) { a; }
-inline native u16***** castu16*****(u16**** a) { a; }
-inline native u16***** castu16*****(u16***** a) { a; }
-inline native u16***** castu16*****(u16****** a) { a; }
-inline native u16***** castu16*****(u32* a) { a; }
-inline native u16***** castu16*****(u32** a) { a; }
-inline native u16***** castu16*****(u32*** a) { a; }
-inline native u16***** castu16*****(u32**** a) { a; }
-inline native u16***** castu16*****(u32***** a) { a; }
-inline native u16***** castu16*****(u32****** a) { a; }
-inline native u16***** castu16*****(u64* a) { a; }
-inline native u16***** castu16*****(u64** a) { a; }
-inline native u16***** castu16*****(u64*** a) { a; }
-inline native u16***** castu16*****(u64**** a) { a; }
-inline native u16***** castu16*****(u64***** a) { a; }
-inline native u16***** castu16*****(u64****** a) { a; }
-inline native u16***** castu16*****(u8* a) { a; }
-inline native u16***** castu16*****(u8** a) { a; }
-inline native u16***** castu16*****(u8*** a) { a; }
-inline native u16***** castu16*****(u8**** a) { a; }
-inline native u16***** castu16*****(u8***** a) { a; }
-inline native u16***** castu16*****(u8****** a) { a; }
 inline native u16****** +(u16****** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 2;i32.mul;i32.add; }
 inline native u16****** +(u16****** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 2;i32.mul;i32.add; }
 inline native u16****** +(u16****** a, i16 b) { a;b;i32.extend16_s;i32.const 2;i32.mul;i32.add; }
@@ -8810,66 +5964,6 @@ inline native u16****** cast_u16******(u8***** a) { a; }
 inline native u16****** cast_u16******(u8****** a) { a; }
 inline native u16****** cast_u16******(void *a) { a; }
 inline native u16****** cast_u16******(void****** a) { a; }
-inline native u16****** castu16******(f32* a) { a; }
-inline native u16****** castu16******(f32** a) { a; }
-inline native u16****** castu16******(f32*** a) { a; }
-inline native u16****** castu16******(f32**** a) { a; }
-inline native u16****** castu16******(f32***** a) { a; }
-inline native u16****** castu16******(f32****** a) { a; }
-inline native u16****** castu16******(f64* a) { a; }
-inline native u16****** castu16******(f64** a) { a; }
-inline native u16****** castu16******(f64*** a) { a; }
-inline native u16****** castu16******(f64**** a) { a; }
-inline native u16****** castu16******(f64***** a) { a; }
-inline native u16****** castu16******(f64****** a) { a; }
-inline native u16****** castu16******(i16* a) { a; }
-inline native u16****** castu16******(i16** a) { a; }
-inline native u16****** castu16******(i16*** a) { a; }
-inline native u16****** castu16******(i16**** a) { a; }
-inline native u16****** castu16******(i16***** a) { a; }
-inline native u16****** castu16******(i16****** a) { a; }
-inline native u16****** castu16******(i32* a) { a; }
-inline native u16****** castu16******(i32** a) { a; }
-inline native u16****** castu16******(i32*** a) { a; }
-inline native u16****** castu16******(i32**** a) { a; }
-inline native u16****** castu16******(i32***** a) { a; }
-inline native u16****** castu16******(i32****** a) { a; }
-inline native u16****** castu16******(i64* a) { a; }
-inline native u16****** castu16******(i64** a) { a; }
-inline native u16****** castu16******(i64*** a) { a; }
-inline native u16****** castu16******(i64**** a) { a; }
-inline native u16****** castu16******(i64***** a) { a; }
-inline native u16****** castu16******(i64****** a) { a; }
-inline native u16****** castu16******(i8* a) { a; }
-inline native u16****** castu16******(i8** a) { a; }
-inline native u16****** castu16******(i8*** a) { a; }
-inline native u16****** castu16******(i8**** a) { a; }
-inline native u16****** castu16******(i8***** a) { a; }
-inline native u16****** castu16******(i8****** a) { a; }
-inline native u16****** castu16******(u16* a) { a; }
-inline native u16****** castu16******(u16** a) { a; }
-inline native u16****** castu16******(u16*** a) { a; }
-inline native u16****** castu16******(u16**** a) { a; }
-inline native u16****** castu16******(u16***** a) { a; }
-inline native u16****** castu16******(u16****** a) { a; }
-inline native u16****** castu16******(u32* a) { a; }
-inline native u16****** castu16******(u32** a) { a; }
-inline native u16****** castu16******(u32*** a) { a; }
-inline native u16****** castu16******(u32**** a) { a; }
-inline native u16****** castu16******(u32***** a) { a; }
-inline native u16****** castu16******(u32****** a) { a; }
-inline native u16****** castu16******(u64* a) { a; }
-inline native u16****** castu16******(u64** a) { a; }
-inline native u16****** castu16******(u64*** a) { a; }
-inline native u16****** castu16******(u64**** a) { a; }
-inline native u16****** castu16******(u64***** a) { a; }
-inline native u16****** castu16******(u64****** a) { a; }
-inline native u16****** castu16******(u8* a) { a; }
-inline native u16****** castu16******(u8** a) { a; }
-inline native u16****** castu16******(u8*** a) { a; }
-inline native u16****** castu16******(u8**** a) { a; }
-inline native u16****** castu16******(u8***** a) { a; }
-inline native u16****** castu16******(u8****** a) { a; }
 inline native u32 %(u32 a, u32 b) { a;b;i32.rem_u; }
 inline native u32 &(u32 a, u32 b) { a;b;i32.and; }
 inline native u32 *(i16 a, u32 b) { a;b;i32.mul; }
@@ -8993,66 +6087,6 @@ inline native u32 cast_u32(u8*** a) { a; }
 inline native u32 cast_u32(u8**** a) { a; }
 inline native u32 cast_u32(u8***** a) { a; }
 inline native u32 cast_u32(u8****** a) { a; }
-inline native u32 castu32(f32* a) { a; }
-inline native u32 castu32(f32** a) { a; }
-inline native u32 castu32(f32*** a) { a; }
-inline native u32 castu32(f32**** a) { a; }
-inline native u32 castu32(f32***** a) { a; }
-inline native u32 castu32(f32****** a) { a; }
-inline native u32 castu32(f64* a) { a; }
-inline native u32 castu32(f64** a) { a; }
-inline native u32 castu32(f64*** a) { a; }
-inline native u32 castu32(f64**** a) { a; }
-inline native u32 castu32(f64***** a) { a; }
-inline native u32 castu32(f64****** a) { a; }
-inline native u32 castu32(i16* a) { a; }
-inline native u32 castu32(i16** a) { a; }
-inline native u32 castu32(i16*** a) { a; }
-inline native u32 castu32(i16**** a) { a; }
-inline native u32 castu32(i16***** a) { a; }
-inline native u32 castu32(i16****** a) { a; }
-inline native u32 castu32(i32* a) { a; }
-inline native u32 castu32(i32** a) { a; }
-inline native u32 castu32(i32*** a) { a; }
-inline native u32 castu32(i32**** a) { a; }
-inline native u32 castu32(i32***** a) { a; }
-inline native u32 castu32(i32****** a) { a; }
-inline native u32 castu32(i64* a) { a; }
-inline native u32 castu32(i64** a) { a; }
-inline native u32 castu32(i64*** a) { a; }
-inline native u32 castu32(i64**** a) { a; }
-inline native u32 castu32(i64***** a) { a; }
-inline native u32 castu32(i64****** a) { a; }
-inline native u32 castu32(i8* a) { a; }
-inline native u32 castu32(i8** a) { a; }
-inline native u32 castu32(i8*** a) { a; }
-inline native u32 castu32(i8**** a) { a; }
-inline native u32 castu32(i8***** a) { a; }
-inline native u32 castu32(i8****** a) { a; }
-inline native u32 castu32(u16* a) { a; }
-inline native u32 castu32(u16** a) { a; }
-inline native u32 castu32(u16*** a) { a; }
-inline native u32 castu32(u16**** a) { a; }
-inline native u32 castu32(u16***** a) { a; }
-inline native u32 castu32(u16****** a) { a; }
-inline native u32 castu32(u32* a) { a; }
-inline native u32 castu32(u32** a) { a; }
-inline native u32 castu32(u32*** a) { a; }
-inline native u32 castu32(u32**** a) { a; }
-inline native u32 castu32(u32***** a) { a; }
-inline native u32 castu32(u32****** a) { a; }
-inline native u32 castu32(u64* a) { a; }
-inline native u32 castu32(u64** a) { a; }
-inline native u32 castu32(u64*** a) { a; }
-inline native u32 castu32(u64**** a) { a; }
-inline native u32 castu32(u64***** a) { a; }
-inline native u32 castu32(u64****** a) { a; }
-inline native u32 castu32(u8* a) { a; }
-inline native u32 castu32(u8** a) { a; }
-inline native u32 castu32(u8*** a) { a; }
-inline native u32 castu32(u8**** a) { a; }
-inline native u32 castu32(u8***** a) { a; }
-inline native u32 castu32(u8****** a) { a; }
 inline native u32 rotl(u32 a, u32 b) { a;b;i32.rotl; }
 inline native u32 rotr(u32 a, u32 b) { a;b;i32.rotr; }
 inline native u32 |(u32 a, u32 b) { a;b;i32.or; }
@@ -9150,66 +6184,6 @@ inline native u32* cast_u32*(u8***** a) { a; }
 inline native u32* cast_u32*(u8****** a) { a; }
 inline native u32* cast_u32*(void *a) { a; }
 inline native u32* cast_u32*(void* a) { a; }
-inline native u32* castu32*(f32* a) { a; }
-inline native u32* castu32*(f32** a) { a; }
-inline native u32* castu32*(f32*** a) { a; }
-inline native u32* castu32*(f32**** a) { a; }
-inline native u32* castu32*(f32***** a) { a; }
-inline native u32* castu32*(f32****** a) { a; }
-inline native u32* castu32*(f64* a) { a; }
-inline native u32* castu32*(f64** a) { a; }
-inline native u32* castu32*(f64*** a) { a; }
-inline native u32* castu32*(f64**** a) { a; }
-inline native u32* castu32*(f64***** a) { a; }
-inline native u32* castu32*(f64****** a) { a; }
-inline native u32* castu32*(i16* a) { a; }
-inline native u32* castu32*(i16** a) { a; }
-inline native u32* castu32*(i16*** a) { a; }
-inline native u32* castu32*(i16**** a) { a; }
-inline native u32* castu32*(i16***** a) { a; }
-inline native u32* castu32*(i16****** a) { a; }
-inline native u32* castu32*(i32* a) { a; }
-inline native u32* castu32*(i32** a) { a; }
-inline native u32* castu32*(i32*** a) { a; }
-inline native u32* castu32*(i32**** a) { a; }
-inline native u32* castu32*(i32***** a) { a; }
-inline native u32* castu32*(i32****** a) { a; }
-inline native u32* castu32*(i64* a) { a; }
-inline native u32* castu32*(i64** a) { a; }
-inline native u32* castu32*(i64*** a) { a; }
-inline native u32* castu32*(i64**** a) { a; }
-inline native u32* castu32*(i64***** a) { a; }
-inline native u32* castu32*(i64****** a) { a; }
-inline native u32* castu32*(i8* a) { a; }
-inline native u32* castu32*(i8** a) { a; }
-inline native u32* castu32*(i8*** a) { a; }
-inline native u32* castu32*(i8**** a) { a; }
-inline native u32* castu32*(i8***** a) { a; }
-inline native u32* castu32*(i8****** a) { a; }
-inline native u32* castu32*(u16* a) { a; }
-inline native u32* castu32*(u16** a) { a; }
-inline native u32* castu32*(u16*** a) { a; }
-inline native u32* castu32*(u16**** a) { a; }
-inline native u32* castu32*(u16***** a) { a; }
-inline native u32* castu32*(u16****** a) { a; }
-inline native u32* castu32*(u32* a) { a; }
-inline native u32* castu32*(u32** a) { a; }
-inline native u32* castu32*(u32*** a) { a; }
-inline native u32* castu32*(u32**** a) { a; }
-inline native u32* castu32*(u32***** a) { a; }
-inline native u32* castu32*(u32****** a) { a; }
-inline native u32* castu32*(u64* a) { a; }
-inline native u32* castu32*(u64** a) { a; }
-inline native u32* castu32*(u64*** a) { a; }
-inline native u32* castu32*(u64**** a) { a; }
-inline native u32* castu32*(u64***** a) { a; }
-inline native u32* castu32*(u64****** a) { a; }
-inline native u32* castu32*(u8* a) { a; }
-inline native u32* castu32*(u8** a) { a; }
-inline native u32* castu32*(u8*** a) { a; }
-inline native u32* castu32*(u8**** a) { a; }
-inline native u32* castu32*(u8***** a) { a; }
-inline native u32* castu32*(u8****** a) { a; }
 inline native u32** *(u32*** a) { a;i32.load; }
 inline native u32** +(u32** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native u32** +(u32** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -9303,66 +6277,6 @@ inline native u32** cast_u32**(u8***** a) { a; }
 inline native u32** cast_u32**(u8****** a) { a; }
 inline native u32** cast_u32**(void *a) { a; }
 inline native u32** cast_u32**(void** a) { a; }
-inline native u32** castu32**(f32* a) { a; }
-inline native u32** castu32**(f32** a) { a; }
-inline native u32** castu32**(f32*** a) { a; }
-inline native u32** castu32**(f32**** a) { a; }
-inline native u32** castu32**(f32***** a) { a; }
-inline native u32** castu32**(f32****** a) { a; }
-inline native u32** castu32**(f64* a) { a; }
-inline native u32** castu32**(f64** a) { a; }
-inline native u32** castu32**(f64*** a) { a; }
-inline native u32** castu32**(f64**** a) { a; }
-inline native u32** castu32**(f64***** a) { a; }
-inline native u32** castu32**(f64****** a) { a; }
-inline native u32** castu32**(i16* a) { a; }
-inline native u32** castu32**(i16** a) { a; }
-inline native u32** castu32**(i16*** a) { a; }
-inline native u32** castu32**(i16**** a) { a; }
-inline native u32** castu32**(i16***** a) { a; }
-inline native u32** castu32**(i16****** a) { a; }
-inline native u32** castu32**(i32* a) { a; }
-inline native u32** castu32**(i32** a) { a; }
-inline native u32** castu32**(i32*** a) { a; }
-inline native u32** castu32**(i32**** a) { a; }
-inline native u32** castu32**(i32***** a) { a; }
-inline native u32** castu32**(i32****** a) { a; }
-inline native u32** castu32**(i64* a) { a; }
-inline native u32** castu32**(i64** a) { a; }
-inline native u32** castu32**(i64*** a) { a; }
-inline native u32** castu32**(i64**** a) { a; }
-inline native u32** castu32**(i64***** a) { a; }
-inline native u32** castu32**(i64****** a) { a; }
-inline native u32** castu32**(i8* a) { a; }
-inline native u32** castu32**(i8** a) { a; }
-inline native u32** castu32**(i8*** a) { a; }
-inline native u32** castu32**(i8**** a) { a; }
-inline native u32** castu32**(i8***** a) { a; }
-inline native u32** castu32**(i8****** a) { a; }
-inline native u32** castu32**(u16* a) { a; }
-inline native u32** castu32**(u16** a) { a; }
-inline native u32** castu32**(u16*** a) { a; }
-inline native u32** castu32**(u16**** a) { a; }
-inline native u32** castu32**(u16***** a) { a; }
-inline native u32** castu32**(u16****** a) { a; }
-inline native u32** castu32**(u32* a) { a; }
-inline native u32** castu32**(u32** a) { a; }
-inline native u32** castu32**(u32*** a) { a; }
-inline native u32** castu32**(u32**** a) { a; }
-inline native u32** castu32**(u32***** a) { a; }
-inline native u32** castu32**(u32****** a) { a; }
-inline native u32** castu32**(u64* a) { a; }
-inline native u32** castu32**(u64** a) { a; }
-inline native u32** castu32**(u64*** a) { a; }
-inline native u32** castu32**(u64**** a) { a; }
-inline native u32** castu32**(u64***** a) { a; }
-inline native u32** castu32**(u64****** a) { a; }
-inline native u32** castu32**(u8* a) { a; }
-inline native u32** castu32**(u8** a) { a; }
-inline native u32** castu32**(u8*** a) { a; }
-inline native u32** castu32**(u8**** a) { a; }
-inline native u32** castu32**(u8***** a) { a; }
-inline native u32** castu32**(u8****** a) { a; }
 inline native u32*** *(u32**** a) { a;i32.load; }
 inline native u32*** +(u32*** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native u32*** +(u32*** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -9456,66 +6370,6 @@ inline native u32*** cast_u32***(u8***** a) { a; }
 inline native u32*** cast_u32***(u8****** a) { a; }
 inline native u32*** cast_u32***(void *a) { a; }
 inline native u32*** cast_u32***(void*** a) { a; }
-inline native u32*** castu32***(f32* a) { a; }
-inline native u32*** castu32***(f32** a) { a; }
-inline native u32*** castu32***(f32*** a) { a; }
-inline native u32*** castu32***(f32**** a) { a; }
-inline native u32*** castu32***(f32***** a) { a; }
-inline native u32*** castu32***(f32****** a) { a; }
-inline native u32*** castu32***(f64* a) { a; }
-inline native u32*** castu32***(f64** a) { a; }
-inline native u32*** castu32***(f64*** a) { a; }
-inline native u32*** castu32***(f64**** a) { a; }
-inline native u32*** castu32***(f64***** a) { a; }
-inline native u32*** castu32***(f64****** a) { a; }
-inline native u32*** castu32***(i16* a) { a; }
-inline native u32*** castu32***(i16** a) { a; }
-inline native u32*** castu32***(i16*** a) { a; }
-inline native u32*** castu32***(i16**** a) { a; }
-inline native u32*** castu32***(i16***** a) { a; }
-inline native u32*** castu32***(i16****** a) { a; }
-inline native u32*** castu32***(i32* a) { a; }
-inline native u32*** castu32***(i32** a) { a; }
-inline native u32*** castu32***(i32*** a) { a; }
-inline native u32*** castu32***(i32**** a) { a; }
-inline native u32*** castu32***(i32***** a) { a; }
-inline native u32*** castu32***(i32****** a) { a; }
-inline native u32*** castu32***(i64* a) { a; }
-inline native u32*** castu32***(i64** a) { a; }
-inline native u32*** castu32***(i64*** a) { a; }
-inline native u32*** castu32***(i64**** a) { a; }
-inline native u32*** castu32***(i64***** a) { a; }
-inline native u32*** castu32***(i64****** a) { a; }
-inline native u32*** castu32***(i8* a) { a; }
-inline native u32*** castu32***(i8** a) { a; }
-inline native u32*** castu32***(i8*** a) { a; }
-inline native u32*** castu32***(i8**** a) { a; }
-inline native u32*** castu32***(i8***** a) { a; }
-inline native u32*** castu32***(i8****** a) { a; }
-inline native u32*** castu32***(u16* a) { a; }
-inline native u32*** castu32***(u16** a) { a; }
-inline native u32*** castu32***(u16*** a) { a; }
-inline native u32*** castu32***(u16**** a) { a; }
-inline native u32*** castu32***(u16***** a) { a; }
-inline native u32*** castu32***(u16****** a) { a; }
-inline native u32*** castu32***(u32* a) { a; }
-inline native u32*** castu32***(u32** a) { a; }
-inline native u32*** castu32***(u32*** a) { a; }
-inline native u32*** castu32***(u32**** a) { a; }
-inline native u32*** castu32***(u32***** a) { a; }
-inline native u32*** castu32***(u32****** a) { a; }
-inline native u32*** castu32***(u64* a) { a; }
-inline native u32*** castu32***(u64** a) { a; }
-inline native u32*** castu32***(u64*** a) { a; }
-inline native u32*** castu32***(u64**** a) { a; }
-inline native u32*** castu32***(u64***** a) { a; }
-inline native u32*** castu32***(u64****** a) { a; }
-inline native u32*** castu32***(u8* a) { a; }
-inline native u32*** castu32***(u8** a) { a; }
-inline native u32*** castu32***(u8*** a) { a; }
-inline native u32*** castu32***(u8**** a) { a; }
-inline native u32*** castu32***(u8***** a) { a; }
-inline native u32*** castu32***(u8****** a) { a; }
 inline native u32**** *(u32***** a) { a;i32.load; }
 inline native u32**** +(u32**** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native u32**** +(u32**** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -9609,66 +6463,6 @@ inline native u32**** cast_u32****(u8***** a) { a; }
 inline native u32**** cast_u32****(u8****** a) { a; }
 inline native u32**** cast_u32****(void *a) { a; }
 inline native u32**** cast_u32****(void**** a) { a; }
-inline native u32**** castu32****(f32* a) { a; }
-inline native u32**** castu32****(f32** a) { a; }
-inline native u32**** castu32****(f32*** a) { a; }
-inline native u32**** castu32****(f32**** a) { a; }
-inline native u32**** castu32****(f32***** a) { a; }
-inline native u32**** castu32****(f32****** a) { a; }
-inline native u32**** castu32****(f64* a) { a; }
-inline native u32**** castu32****(f64** a) { a; }
-inline native u32**** castu32****(f64*** a) { a; }
-inline native u32**** castu32****(f64**** a) { a; }
-inline native u32**** castu32****(f64***** a) { a; }
-inline native u32**** castu32****(f64****** a) { a; }
-inline native u32**** castu32****(i16* a) { a; }
-inline native u32**** castu32****(i16** a) { a; }
-inline native u32**** castu32****(i16*** a) { a; }
-inline native u32**** castu32****(i16**** a) { a; }
-inline native u32**** castu32****(i16***** a) { a; }
-inline native u32**** castu32****(i16****** a) { a; }
-inline native u32**** castu32****(i32* a) { a; }
-inline native u32**** castu32****(i32** a) { a; }
-inline native u32**** castu32****(i32*** a) { a; }
-inline native u32**** castu32****(i32**** a) { a; }
-inline native u32**** castu32****(i32***** a) { a; }
-inline native u32**** castu32****(i32****** a) { a; }
-inline native u32**** castu32****(i64* a) { a; }
-inline native u32**** castu32****(i64** a) { a; }
-inline native u32**** castu32****(i64*** a) { a; }
-inline native u32**** castu32****(i64**** a) { a; }
-inline native u32**** castu32****(i64***** a) { a; }
-inline native u32**** castu32****(i64****** a) { a; }
-inline native u32**** castu32****(i8* a) { a; }
-inline native u32**** castu32****(i8** a) { a; }
-inline native u32**** castu32****(i8*** a) { a; }
-inline native u32**** castu32****(i8**** a) { a; }
-inline native u32**** castu32****(i8***** a) { a; }
-inline native u32**** castu32****(i8****** a) { a; }
-inline native u32**** castu32****(u16* a) { a; }
-inline native u32**** castu32****(u16** a) { a; }
-inline native u32**** castu32****(u16*** a) { a; }
-inline native u32**** castu32****(u16**** a) { a; }
-inline native u32**** castu32****(u16***** a) { a; }
-inline native u32**** castu32****(u16****** a) { a; }
-inline native u32**** castu32****(u32* a) { a; }
-inline native u32**** castu32****(u32** a) { a; }
-inline native u32**** castu32****(u32*** a) { a; }
-inline native u32**** castu32****(u32**** a) { a; }
-inline native u32**** castu32****(u32***** a) { a; }
-inline native u32**** castu32****(u32****** a) { a; }
-inline native u32**** castu32****(u64* a) { a; }
-inline native u32**** castu32****(u64** a) { a; }
-inline native u32**** castu32****(u64*** a) { a; }
-inline native u32**** castu32****(u64**** a) { a; }
-inline native u32**** castu32****(u64***** a) { a; }
-inline native u32**** castu32****(u64****** a) { a; }
-inline native u32**** castu32****(u8* a) { a; }
-inline native u32**** castu32****(u8** a) { a; }
-inline native u32**** castu32****(u8*** a) { a; }
-inline native u32**** castu32****(u8**** a) { a; }
-inline native u32**** castu32****(u8***** a) { a; }
-inline native u32**** castu32****(u8****** a) { a; }
 inline native u32***** *(u32****** a) { a;i32.load; }
 inline native u32***** +(u32***** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native u32***** +(u32***** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
@@ -9762,66 +6556,6 @@ inline native u32***** cast_u32*****(u8***** a) { a; }
 inline native u32***** cast_u32*****(u8****** a) { a; }
 inline native u32***** cast_u32*****(void *a) { a; }
 inline native u32***** cast_u32*****(void***** a) { a; }
-inline native u32***** castu32*****(f32* a) { a; }
-inline native u32***** castu32*****(f32** a) { a; }
-inline native u32***** castu32*****(f32*** a) { a; }
-inline native u32***** castu32*****(f32**** a) { a; }
-inline native u32***** castu32*****(f32***** a) { a; }
-inline native u32***** castu32*****(f32****** a) { a; }
-inline native u32***** castu32*****(f64* a) { a; }
-inline native u32***** castu32*****(f64** a) { a; }
-inline native u32***** castu32*****(f64*** a) { a; }
-inline native u32***** castu32*****(f64**** a) { a; }
-inline native u32***** castu32*****(f64***** a) { a; }
-inline native u32***** castu32*****(f64****** a) { a; }
-inline native u32***** castu32*****(i16* a) { a; }
-inline native u32***** castu32*****(i16** a) { a; }
-inline native u32***** castu32*****(i16*** a) { a; }
-inline native u32***** castu32*****(i16**** a) { a; }
-inline native u32***** castu32*****(i16***** a) { a; }
-inline native u32***** castu32*****(i16****** a) { a; }
-inline native u32***** castu32*****(i32* a) { a; }
-inline native u32***** castu32*****(i32** a) { a; }
-inline native u32***** castu32*****(i32*** a) { a; }
-inline native u32***** castu32*****(i32**** a) { a; }
-inline native u32***** castu32*****(i32***** a) { a; }
-inline native u32***** castu32*****(i32****** a) { a; }
-inline native u32***** castu32*****(i64* a) { a; }
-inline native u32***** castu32*****(i64** a) { a; }
-inline native u32***** castu32*****(i64*** a) { a; }
-inline native u32***** castu32*****(i64**** a) { a; }
-inline native u32***** castu32*****(i64***** a) { a; }
-inline native u32***** castu32*****(i64****** a) { a; }
-inline native u32***** castu32*****(i8* a) { a; }
-inline native u32***** castu32*****(i8** a) { a; }
-inline native u32***** castu32*****(i8*** a) { a; }
-inline native u32***** castu32*****(i8**** a) { a; }
-inline native u32***** castu32*****(i8***** a) { a; }
-inline native u32***** castu32*****(i8****** a) { a; }
-inline native u32***** castu32*****(u16* a) { a; }
-inline native u32***** castu32*****(u16** a) { a; }
-inline native u32***** castu32*****(u16*** a) { a; }
-inline native u32***** castu32*****(u16**** a) { a; }
-inline native u32***** castu32*****(u16***** a) { a; }
-inline native u32***** castu32*****(u16****** a) { a; }
-inline native u32***** castu32*****(u32* a) { a; }
-inline native u32***** castu32*****(u32** a) { a; }
-inline native u32***** castu32*****(u32*** a) { a; }
-inline native u32***** castu32*****(u32**** a) { a; }
-inline native u32***** castu32*****(u32***** a) { a; }
-inline native u32***** castu32*****(u32****** a) { a; }
-inline native u32***** castu32*****(u64* a) { a; }
-inline native u32***** castu32*****(u64** a) { a; }
-inline native u32***** castu32*****(u64*** a) { a; }
-inline native u32***** castu32*****(u64**** a) { a; }
-inline native u32***** castu32*****(u64***** a) { a; }
-inline native u32***** castu32*****(u64****** a) { a; }
-inline native u32***** castu32*****(u8* a) { a; }
-inline native u32***** castu32*****(u8** a) { a; }
-inline native u32***** castu32*****(u8*** a) { a; }
-inline native u32***** castu32*****(u8**** a) { a; }
-inline native u32***** castu32*****(u8***** a) { a; }
-inline native u32***** castu32*****(u8****** a) { a; }
 inline native u32****** +(u32****** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 4;i32.mul;i32.add; }
 inline native u32****** +(u32****** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 4;i32.mul;i32.add; }
 inline native u32****** +(u32****** a, i16 b) { a;b;i32.extend16_s;i32.const 4;i32.mul;i32.add; }
@@ -9914,66 +6648,6 @@ inline native u32****** cast_u32******(u8***** a) { a; }
 inline native u32****** cast_u32******(u8****** a) { a; }
 inline native u32****** cast_u32******(void *a) { a; }
 inline native u32****** cast_u32******(void****** a) { a; }
-inline native u32****** castu32******(f32* a) { a; }
-inline native u32****** castu32******(f32** a) { a; }
-inline native u32****** castu32******(f32*** a) { a; }
-inline native u32****** castu32******(f32**** a) { a; }
-inline native u32****** castu32******(f32***** a) { a; }
-inline native u32****** castu32******(f32****** a) { a; }
-inline native u32****** castu32******(f64* a) { a; }
-inline native u32****** castu32******(f64** a) { a; }
-inline native u32****** castu32******(f64*** a) { a; }
-inline native u32****** castu32******(f64**** a) { a; }
-inline native u32****** castu32******(f64***** a) { a; }
-inline native u32****** castu32******(f64****** a) { a; }
-inline native u32****** castu32******(i16* a) { a; }
-inline native u32****** castu32******(i16** a) { a; }
-inline native u32****** castu32******(i16*** a) { a; }
-inline native u32****** castu32******(i16**** a) { a; }
-inline native u32****** castu32******(i16***** a) { a; }
-inline native u32****** castu32******(i16****** a) { a; }
-inline native u32****** castu32******(i32* a) { a; }
-inline native u32****** castu32******(i32** a) { a; }
-inline native u32****** castu32******(i32*** a) { a; }
-inline native u32****** castu32******(i32**** a) { a; }
-inline native u32****** castu32******(i32***** a) { a; }
-inline native u32****** castu32******(i32****** a) { a; }
-inline native u32****** castu32******(i64* a) { a; }
-inline native u32****** castu32******(i64** a) { a; }
-inline native u32****** castu32******(i64*** a) { a; }
-inline native u32****** castu32******(i64**** a) { a; }
-inline native u32****** castu32******(i64***** a) { a; }
-inline native u32****** castu32******(i64****** a) { a; }
-inline native u32****** castu32******(i8* a) { a; }
-inline native u32****** castu32******(i8** a) { a; }
-inline native u32****** castu32******(i8*** a) { a; }
-inline native u32****** castu32******(i8**** a) { a; }
-inline native u32****** castu32******(i8***** a) { a; }
-inline native u32****** castu32******(i8****** a) { a; }
-inline native u32****** castu32******(u16* a) { a; }
-inline native u32****** castu32******(u16** a) { a; }
-inline native u32****** castu32******(u16*** a) { a; }
-inline native u32****** castu32******(u16**** a) { a; }
-inline native u32****** castu32******(u16***** a) { a; }
-inline native u32****** castu32******(u16****** a) { a; }
-inline native u32****** castu32******(u32* a) { a; }
-inline native u32****** castu32******(u32** a) { a; }
-inline native u32****** castu32******(u32*** a) { a; }
-inline native u32****** castu32******(u32**** a) { a; }
-inline native u32****** castu32******(u32***** a) { a; }
-inline native u32****** castu32******(u32****** a) { a; }
-inline native u32****** castu32******(u64* a) { a; }
-inline native u32****** castu32******(u64** a) { a; }
-inline native u32****** castu32******(u64*** a) { a; }
-inline native u32****** castu32******(u64**** a) { a; }
-inline native u32****** castu32******(u64***** a) { a; }
-inline native u32****** castu32******(u64****** a) { a; }
-inline native u32****** castu32******(u8* a) { a; }
-inline native u32****** castu32******(u8** a) { a; }
-inline native u32****** castu32******(u8*** a) { a; }
-inline native u32****** castu32******(u8**** a) { a; }
-inline native u32****** castu32******(u8***** a) { a; }
-inline native u32****** castu32******(u8****** a) { a; }
 inline native u64 %(u64 a, u64 b) { a;b;i64.rem_u; }
 inline native u64 &(u64 a, u64 b) { a;b;i64.and; }
 inline native u64 *(i16 a, u64 b) { a;b;i64.mul; }
@@ -10111,66 +6785,6 @@ inline native u64 cast_u64(u8*** a) { a;i64.extend_i32_u }
 inline native u64 cast_u64(u8**** a) { a;i64.extend_i32_u }
 inline native u64 cast_u64(u8***** a) { a;i64.extend_i32_u }
 inline native u64 cast_u64(u8****** a) { a;i64.extend_i32_u }
-inline native u64 castu64(f32* a) { a;i64.extend_i32_u; }
-inline native u64 castu64(f32** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(f32*** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(f32**** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(f32***** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(f32****** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(f64* a) { a;i64.extend_i32_u; }
-inline native u64 castu64(f64** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(f64*** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(f64**** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(f64***** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(f64****** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i16* a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i16** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i16*** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i16**** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i16***** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i16****** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i32* a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i32** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i32*** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i32**** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i32***** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i32****** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i64* a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i64** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i64*** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i64**** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i64***** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i64****** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i8* a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i8** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i8*** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i8**** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i8***** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(i8****** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u16* a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u16** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u16*** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u16**** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u16***** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u16****** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u32* a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u32** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u32*** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u32**** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u32***** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u32****** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u64* a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u64** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u64*** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u64**** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u64***** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u64****** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u8* a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u8** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u8*** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u8**** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u8***** a) { a;i64.extend_i32_u; }
-inline native u64 castu64(u8****** a) { a;i64.extend_i32_u; }
 inline native u64 rotl(u64 a, u64 b) { a;b;i64.rotl; }
 inline native u64 rotr(u64 a, u64 b) { a;b;i64.rotr; }
 inline native u64 |(u64 a, u64 b) { a;b;i64.or; }
@@ -10268,66 +6882,6 @@ inline native u64* cast_u64*(u8***** a) { a; }
 inline native u64* cast_u64*(u8****** a) { a; }
 inline native u64* cast_u64*(void *a) { a; }
 inline native u64* cast_u64*(void* a) { a; }
-inline native u64* castu64*(f32* a) { a; }
-inline native u64* castu64*(f32** a) { a; }
-inline native u64* castu64*(f32*** a) { a; }
-inline native u64* castu64*(f32**** a) { a; }
-inline native u64* castu64*(f32***** a) { a; }
-inline native u64* castu64*(f32****** a) { a; }
-inline native u64* castu64*(f64* a) { a; }
-inline native u64* castu64*(f64** a) { a; }
-inline native u64* castu64*(f64*** a) { a; }
-inline native u64* castu64*(f64**** a) { a; }
-inline native u64* castu64*(f64***** a) { a; }
-inline native u64* castu64*(f64****** a) { a; }
-inline native u64* castu64*(i16* a) { a; }
-inline native u64* castu64*(i16** a) { a; }
-inline native u64* castu64*(i16*** a) { a; }
-inline native u64* castu64*(i16**** a) { a; }
-inline native u64* castu64*(i16***** a) { a; }
-inline native u64* castu64*(i16****** a) { a; }
-inline native u64* castu64*(i32* a) { a; }
-inline native u64* castu64*(i32** a) { a; }
-inline native u64* castu64*(i32*** a) { a; }
-inline native u64* castu64*(i32**** a) { a; }
-inline native u64* castu64*(i32***** a) { a; }
-inline native u64* castu64*(i32****** a) { a; }
-inline native u64* castu64*(i64* a) { a; }
-inline native u64* castu64*(i64** a) { a; }
-inline native u64* castu64*(i64*** a) { a; }
-inline native u64* castu64*(i64**** a) { a; }
-inline native u64* castu64*(i64***** a) { a; }
-inline native u64* castu64*(i64****** a) { a; }
-inline native u64* castu64*(i8* a) { a; }
-inline native u64* castu64*(i8** a) { a; }
-inline native u64* castu64*(i8*** a) { a; }
-inline native u64* castu64*(i8**** a) { a; }
-inline native u64* castu64*(i8***** a) { a; }
-inline native u64* castu64*(i8****** a) { a; }
-inline native u64* castu64*(u16* a) { a; }
-inline native u64* castu64*(u16** a) { a; }
-inline native u64* castu64*(u16*** a) { a; }
-inline native u64* castu64*(u16**** a) { a; }
-inline native u64* castu64*(u16***** a) { a; }
-inline native u64* castu64*(u16****** a) { a; }
-inline native u64* castu64*(u32* a) { a; }
-inline native u64* castu64*(u32** a) { a; }
-inline native u64* castu64*(u32*** a) { a; }
-inline native u64* castu64*(u32**** a) { a; }
-inline native u64* castu64*(u32***** a) { a; }
-inline native u64* castu64*(u32****** a) { a; }
-inline native u64* castu64*(u64* a) { a; }
-inline native u64* castu64*(u64** a) { a; }
-inline native u64* castu64*(u64*** a) { a; }
-inline native u64* castu64*(u64**** a) { a; }
-inline native u64* castu64*(u64***** a) { a; }
-inline native u64* castu64*(u64****** a) { a; }
-inline native u64* castu64*(u8* a) { a; }
-inline native u64* castu64*(u8** a) { a; }
-inline native u64* castu64*(u8*** a) { a; }
-inline native u64* castu64*(u8**** a) { a; }
-inline native u64* castu64*(u8***** a) { a; }
-inline native u64* castu64*(u8****** a) { a; }
 inline native u64** *(u64*** a) { a;i32.load; }
 inline native u64** +(u64** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
 inline native u64** +(u64** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 8;i32.mul;i32.add; }
@@ -10421,66 +6975,6 @@ inline native u64** cast_u64**(u8***** a) { a; }
 inline native u64** cast_u64**(u8****** a) { a; }
 inline native u64** cast_u64**(void *a) { a; }
 inline native u64** cast_u64**(void** a) { a; }
-inline native u64** castu64**(f32* a) { a; }
-inline native u64** castu64**(f32** a) { a; }
-inline native u64** castu64**(f32*** a) { a; }
-inline native u64** castu64**(f32**** a) { a; }
-inline native u64** castu64**(f32***** a) { a; }
-inline native u64** castu64**(f32****** a) { a; }
-inline native u64** castu64**(f64* a) { a; }
-inline native u64** castu64**(f64** a) { a; }
-inline native u64** castu64**(f64*** a) { a; }
-inline native u64** castu64**(f64**** a) { a; }
-inline native u64** castu64**(f64***** a) { a; }
-inline native u64** castu64**(f64****** a) { a; }
-inline native u64** castu64**(i16* a) { a; }
-inline native u64** castu64**(i16** a) { a; }
-inline native u64** castu64**(i16*** a) { a; }
-inline native u64** castu64**(i16**** a) { a; }
-inline native u64** castu64**(i16***** a) { a; }
-inline native u64** castu64**(i16****** a) { a; }
-inline native u64** castu64**(i32* a) { a; }
-inline native u64** castu64**(i32** a) { a; }
-inline native u64** castu64**(i32*** a) { a; }
-inline native u64** castu64**(i32**** a) { a; }
-inline native u64** castu64**(i32***** a) { a; }
-inline native u64** castu64**(i32****** a) { a; }
-inline native u64** castu64**(i64* a) { a; }
-inline native u64** castu64**(i64** a) { a; }
-inline native u64** castu64**(i64*** a) { a; }
-inline native u64** castu64**(i64**** a) { a; }
-inline native u64** castu64**(i64***** a) { a; }
-inline native u64** castu64**(i64****** a) { a; }
-inline native u64** castu64**(i8* a) { a; }
-inline native u64** castu64**(i8** a) { a; }
-inline native u64** castu64**(i8*** a) { a; }
-inline native u64** castu64**(i8**** a) { a; }
-inline native u64** castu64**(i8***** a) { a; }
-inline native u64** castu64**(i8****** a) { a; }
-inline native u64** castu64**(u16* a) { a; }
-inline native u64** castu64**(u16** a) { a; }
-inline native u64** castu64**(u16*** a) { a; }
-inline native u64** castu64**(u16**** a) { a; }
-inline native u64** castu64**(u16***** a) { a; }
-inline native u64** castu64**(u16****** a) { a; }
-inline native u64** castu64**(u32* a) { a; }
-inline native u64** castu64**(u32** a) { a; }
-inline native u64** castu64**(u32*** a) { a; }
-inline native u64** castu64**(u32**** a) { a; }
-inline native u64** castu64**(u32***** a) { a; }
-inline native u64** castu64**(u32****** a) { a; }
-inline native u64** castu64**(u64* a) { a; }
-inline native u64** castu64**(u64** a) { a; }
-inline native u64** castu64**(u64*** a) { a; }
-inline native u64** castu64**(u64**** a) { a; }
-inline native u64** castu64**(u64***** a) { a; }
-inline native u64** castu64**(u64****** a) { a; }
-inline native u64** castu64**(u8* a) { a; }
-inline native u64** castu64**(u8** a) { a; }
-inline native u64** castu64**(u8*** a) { a; }
-inline native u64** castu64**(u8**** a) { a; }
-inline native u64** castu64**(u8***** a) { a; }
-inline native u64** castu64**(u8****** a) { a; }
 inline native u64*** *(u64**** a) { a;i32.load; }
 inline native u64*** +(u64*** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
 inline native u64*** +(u64*** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 8;i32.mul;i32.add; }
@@ -10574,66 +7068,6 @@ inline native u64*** cast_u64***(u8***** a) { a; }
 inline native u64*** cast_u64***(u8****** a) { a; }
 inline native u64*** cast_u64***(void *a) { a; }
 inline native u64*** cast_u64***(void*** a) { a; }
-inline native u64*** castu64***(f32* a) { a; }
-inline native u64*** castu64***(f32** a) { a; }
-inline native u64*** castu64***(f32*** a) { a; }
-inline native u64*** castu64***(f32**** a) { a; }
-inline native u64*** castu64***(f32***** a) { a; }
-inline native u64*** castu64***(f32****** a) { a; }
-inline native u64*** castu64***(f64* a) { a; }
-inline native u64*** castu64***(f64** a) { a; }
-inline native u64*** castu64***(f64*** a) { a; }
-inline native u64*** castu64***(f64**** a) { a; }
-inline native u64*** castu64***(f64***** a) { a; }
-inline native u64*** castu64***(f64****** a) { a; }
-inline native u64*** castu64***(i16* a) { a; }
-inline native u64*** castu64***(i16** a) { a; }
-inline native u64*** castu64***(i16*** a) { a; }
-inline native u64*** castu64***(i16**** a) { a; }
-inline native u64*** castu64***(i16***** a) { a; }
-inline native u64*** castu64***(i16****** a) { a; }
-inline native u64*** castu64***(i32* a) { a; }
-inline native u64*** castu64***(i32** a) { a; }
-inline native u64*** castu64***(i32*** a) { a; }
-inline native u64*** castu64***(i32**** a) { a; }
-inline native u64*** castu64***(i32***** a) { a; }
-inline native u64*** castu64***(i32****** a) { a; }
-inline native u64*** castu64***(i64* a) { a; }
-inline native u64*** castu64***(i64** a) { a; }
-inline native u64*** castu64***(i64*** a) { a; }
-inline native u64*** castu64***(i64**** a) { a; }
-inline native u64*** castu64***(i64***** a) { a; }
-inline native u64*** castu64***(i64****** a) { a; }
-inline native u64*** castu64***(i8* a) { a; }
-inline native u64*** castu64***(i8** a) { a; }
-inline native u64*** castu64***(i8*** a) { a; }
-inline native u64*** castu64***(i8**** a) { a; }
-inline native u64*** castu64***(i8***** a) { a; }
-inline native u64*** castu64***(i8****** a) { a; }
-inline native u64*** castu64***(u16* a) { a; }
-inline native u64*** castu64***(u16** a) { a; }
-inline native u64*** castu64***(u16*** a) { a; }
-inline native u64*** castu64***(u16**** a) { a; }
-inline native u64*** castu64***(u16***** a) { a; }
-inline native u64*** castu64***(u16****** a) { a; }
-inline native u64*** castu64***(u32* a) { a; }
-inline native u64*** castu64***(u32** a) { a; }
-inline native u64*** castu64***(u32*** a) { a; }
-inline native u64*** castu64***(u32**** a) { a; }
-inline native u64*** castu64***(u32***** a) { a; }
-inline native u64*** castu64***(u32****** a) { a; }
-inline native u64*** castu64***(u64* a) { a; }
-inline native u64*** castu64***(u64** a) { a; }
-inline native u64*** castu64***(u64*** a) { a; }
-inline native u64*** castu64***(u64**** a) { a; }
-inline native u64*** castu64***(u64***** a) { a; }
-inline native u64*** castu64***(u64****** a) { a; }
-inline native u64*** castu64***(u8* a) { a; }
-inline native u64*** castu64***(u8** a) { a; }
-inline native u64*** castu64***(u8*** a) { a; }
-inline native u64*** castu64***(u8**** a) { a; }
-inline native u64*** castu64***(u8***** a) { a; }
-inline native u64*** castu64***(u8****** a) { a; }
 inline native u64**** *(u64***** a) { a;i32.load; }
 inline native u64**** +(u64**** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
 inline native u64**** +(u64**** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 8;i32.mul;i32.add; }
@@ -10727,66 +7161,6 @@ inline native u64**** cast_u64****(u8***** a) { a; }
 inline native u64**** cast_u64****(u8****** a) { a; }
 inline native u64**** cast_u64****(void *a) { a; }
 inline native u64**** cast_u64****(void**** a) { a; }
-inline native u64**** castu64****(f32* a) { a; }
-inline native u64**** castu64****(f32** a) { a; }
-inline native u64**** castu64****(f32*** a) { a; }
-inline native u64**** castu64****(f32**** a) { a; }
-inline native u64**** castu64****(f32***** a) { a; }
-inline native u64**** castu64****(f32****** a) { a; }
-inline native u64**** castu64****(f64* a) { a; }
-inline native u64**** castu64****(f64** a) { a; }
-inline native u64**** castu64****(f64*** a) { a; }
-inline native u64**** castu64****(f64**** a) { a; }
-inline native u64**** castu64****(f64***** a) { a; }
-inline native u64**** castu64****(f64****** a) { a; }
-inline native u64**** castu64****(i16* a) { a; }
-inline native u64**** castu64****(i16** a) { a; }
-inline native u64**** castu64****(i16*** a) { a; }
-inline native u64**** castu64****(i16**** a) { a; }
-inline native u64**** castu64****(i16***** a) { a; }
-inline native u64**** castu64****(i16****** a) { a; }
-inline native u64**** castu64****(i32* a) { a; }
-inline native u64**** castu64****(i32** a) { a; }
-inline native u64**** castu64****(i32*** a) { a; }
-inline native u64**** castu64****(i32**** a) { a; }
-inline native u64**** castu64****(i32***** a) { a; }
-inline native u64**** castu64****(i32****** a) { a; }
-inline native u64**** castu64****(i64* a) { a; }
-inline native u64**** castu64****(i64** a) { a; }
-inline native u64**** castu64****(i64*** a) { a; }
-inline native u64**** castu64****(i64**** a) { a; }
-inline native u64**** castu64****(i64***** a) { a; }
-inline native u64**** castu64****(i64****** a) { a; }
-inline native u64**** castu64****(i8* a) { a; }
-inline native u64**** castu64****(i8** a) { a; }
-inline native u64**** castu64****(i8*** a) { a; }
-inline native u64**** castu64****(i8**** a) { a; }
-inline native u64**** castu64****(i8***** a) { a; }
-inline native u64**** castu64****(i8****** a) { a; }
-inline native u64**** castu64****(u16* a) { a; }
-inline native u64**** castu64****(u16** a) { a; }
-inline native u64**** castu64****(u16*** a) { a; }
-inline native u64**** castu64****(u16**** a) { a; }
-inline native u64**** castu64****(u16***** a) { a; }
-inline native u64**** castu64****(u16****** a) { a; }
-inline native u64**** castu64****(u32* a) { a; }
-inline native u64**** castu64****(u32** a) { a; }
-inline native u64**** castu64****(u32*** a) { a; }
-inline native u64**** castu64****(u32**** a) { a; }
-inline native u64**** castu64****(u32***** a) { a; }
-inline native u64**** castu64****(u32****** a) { a; }
-inline native u64**** castu64****(u64* a) { a; }
-inline native u64**** castu64****(u64** a) { a; }
-inline native u64**** castu64****(u64*** a) { a; }
-inline native u64**** castu64****(u64**** a) { a; }
-inline native u64**** castu64****(u64***** a) { a; }
-inline native u64**** castu64****(u64****** a) { a; }
-inline native u64**** castu64****(u8* a) { a; }
-inline native u64**** castu64****(u8** a) { a; }
-inline native u64**** castu64****(u8*** a) { a; }
-inline native u64**** castu64****(u8**** a) { a; }
-inline native u64**** castu64****(u8***** a) { a; }
-inline native u64**** castu64****(u8****** a) { a; }
 inline native u64***** *(u64****** a) { a;i32.load; }
 inline native u64***** +(u64***** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
 inline native u64***** +(u64***** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 8;i32.mul;i32.add; }
@@ -10880,66 +7254,6 @@ inline native u64***** cast_u64*****(u8***** a) { a; }
 inline native u64***** cast_u64*****(u8****** a) { a; }
 inline native u64***** cast_u64*****(void *a) { a; }
 inline native u64***** cast_u64*****(void***** a) { a; }
-inline native u64***** castu64*****(f32* a) { a; }
-inline native u64***** castu64*****(f32** a) { a; }
-inline native u64***** castu64*****(f32*** a) { a; }
-inline native u64***** castu64*****(f32**** a) { a; }
-inline native u64***** castu64*****(f32***** a) { a; }
-inline native u64***** castu64*****(f32****** a) { a; }
-inline native u64***** castu64*****(f64* a) { a; }
-inline native u64***** castu64*****(f64** a) { a; }
-inline native u64***** castu64*****(f64*** a) { a; }
-inline native u64***** castu64*****(f64**** a) { a; }
-inline native u64***** castu64*****(f64***** a) { a; }
-inline native u64***** castu64*****(f64****** a) { a; }
-inline native u64***** castu64*****(i16* a) { a; }
-inline native u64***** castu64*****(i16** a) { a; }
-inline native u64***** castu64*****(i16*** a) { a; }
-inline native u64***** castu64*****(i16**** a) { a; }
-inline native u64***** castu64*****(i16***** a) { a; }
-inline native u64***** castu64*****(i16****** a) { a; }
-inline native u64***** castu64*****(i32* a) { a; }
-inline native u64***** castu64*****(i32** a) { a; }
-inline native u64***** castu64*****(i32*** a) { a; }
-inline native u64***** castu64*****(i32**** a) { a; }
-inline native u64***** castu64*****(i32***** a) { a; }
-inline native u64***** castu64*****(i32****** a) { a; }
-inline native u64***** castu64*****(i64* a) { a; }
-inline native u64***** castu64*****(i64** a) { a; }
-inline native u64***** castu64*****(i64*** a) { a; }
-inline native u64***** castu64*****(i64**** a) { a; }
-inline native u64***** castu64*****(i64***** a) { a; }
-inline native u64***** castu64*****(i64****** a) { a; }
-inline native u64***** castu64*****(i8* a) { a; }
-inline native u64***** castu64*****(i8** a) { a; }
-inline native u64***** castu64*****(i8*** a) { a; }
-inline native u64***** castu64*****(i8**** a) { a; }
-inline native u64***** castu64*****(i8***** a) { a; }
-inline native u64***** castu64*****(i8****** a) { a; }
-inline native u64***** castu64*****(u16* a) { a; }
-inline native u64***** castu64*****(u16** a) { a; }
-inline native u64***** castu64*****(u16*** a) { a; }
-inline native u64***** castu64*****(u16**** a) { a; }
-inline native u64***** castu64*****(u16***** a) { a; }
-inline native u64***** castu64*****(u16****** a) { a; }
-inline native u64***** castu64*****(u32* a) { a; }
-inline native u64***** castu64*****(u32** a) { a; }
-inline native u64***** castu64*****(u32*** a) { a; }
-inline native u64***** castu64*****(u32**** a) { a; }
-inline native u64***** castu64*****(u32***** a) { a; }
-inline native u64***** castu64*****(u32****** a) { a; }
-inline native u64***** castu64*****(u64* a) { a; }
-inline native u64***** castu64*****(u64** a) { a; }
-inline native u64***** castu64*****(u64*** a) { a; }
-inline native u64***** castu64*****(u64**** a) { a; }
-inline native u64***** castu64*****(u64***** a) { a; }
-inline native u64***** castu64*****(u64****** a) { a; }
-inline native u64***** castu64*****(u8* a) { a; }
-inline native u64***** castu64*****(u8** a) { a; }
-inline native u64***** castu64*****(u8*** a) { a; }
-inline native u64***** castu64*****(u8**** a) { a; }
-inline native u64***** castu64*****(u8***** a) { a; }
-inline native u64***** castu64*****(u8****** a) { a; }
 inline native u64****** +(u64****** a, f32 b) { a;b;i32.trunc_f32_s;i32.const 8;i32.mul;i32.add; }
 inline native u64****** +(u64****** a, f64 b) { a;b;i32.trunc_f64_s;i32.const 8;i32.mul;i32.add; }
 inline native u64****** +(u64****** a, i16 b) { a;b;i32.extend16_s;i32.const 8;i32.mul;i32.add; }
@@ -11032,66 +7346,6 @@ inline native u64****** cast_u64******(u8***** a) { a; }
 inline native u64****** cast_u64******(u8****** a) { a; }
 inline native u64****** cast_u64******(void *a) { a; }
 inline native u64****** cast_u64******(void****** a) { a; }
-inline native u64****** castu64******(f32* a) { a; }
-inline native u64****** castu64******(f32** a) { a; }
-inline native u64****** castu64******(f32*** a) { a; }
-inline native u64****** castu64******(f32**** a) { a; }
-inline native u64****** castu64******(f32***** a) { a; }
-inline native u64****** castu64******(f32****** a) { a; }
-inline native u64****** castu64******(f64* a) { a; }
-inline native u64****** castu64******(f64** a) { a; }
-inline native u64****** castu64******(f64*** a) { a; }
-inline native u64****** castu64******(f64**** a) { a; }
-inline native u64****** castu64******(f64***** a) { a; }
-inline native u64****** castu64******(f64****** a) { a; }
-inline native u64****** castu64******(i16* a) { a; }
-inline native u64****** castu64******(i16** a) { a; }
-inline native u64****** castu64******(i16*** a) { a; }
-inline native u64****** castu64******(i16**** a) { a; }
-inline native u64****** castu64******(i16***** a) { a; }
-inline native u64****** castu64******(i16****** a) { a; }
-inline native u64****** castu64******(i32* a) { a; }
-inline native u64****** castu64******(i32** a) { a; }
-inline native u64****** castu64******(i32*** a) { a; }
-inline native u64****** castu64******(i32**** a) { a; }
-inline native u64****** castu64******(i32***** a) { a; }
-inline native u64****** castu64******(i32****** a) { a; }
-inline native u64****** castu64******(i64* a) { a; }
-inline native u64****** castu64******(i64** a) { a; }
-inline native u64****** castu64******(i64*** a) { a; }
-inline native u64****** castu64******(i64**** a) { a; }
-inline native u64****** castu64******(i64***** a) { a; }
-inline native u64****** castu64******(i64****** a) { a; }
-inline native u64****** castu64******(i8* a) { a; }
-inline native u64****** castu64******(i8** a) { a; }
-inline native u64****** castu64******(i8*** a) { a; }
-inline native u64****** castu64******(i8**** a) { a; }
-inline native u64****** castu64******(i8***** a) { a; }
-inline native u64****** castu64******(i8****** a) { a; }
-inline native u64****** castu64******(u16* a) { a; }
-inline native u64****** castu64******(u16** a) { a; }
-inline native u64****** castu64******(u16*** a) { a; }
-inline native u64****** castu64******(u16**** a) { a; }
-inline native u64****** castu64******(u16***** a) { a; }
-inline native u64****** castu64******(u16****** a) { a; }
-inline native u64****** castu64******(u32* a) { a; }
-inline native u64****** castu64******(u32** a) { a; }
-inline native u64****** castu64******(u32*** a) { a; }
-inline native u64****** castu64******(u32**** a) { a; }
-inline native u64****** castu64******(u32***** a) { a; }
-inline native u64****** castu64******(u32****** a) { a; }
-inline native u64****** castu64******(u64* a) { a; }
-inline native u64****** castu64******(u64** a) { a; }
-inline native u64****** castu64******(u64*** a) { a; }
-inline native u64****** castu64******(u64**** a) { a; }
-inline native u64****** castu64******(u64***** a) { a; }
-inline native u64****** castu64******(u64****** a) { a; }
-inline native u64****** castu64******(u8* a) { a; }
-inline native u64****** castu64******(u8** a) { a; }
-inline native u64****** castu64******(u8*** a) { a; }
-inline native u64****** castu64******(u8**** a) { a; }
-inline native u64****** castu64******(u8***** a) { a; }
-inline native u64****** castu64******(u8****** a) { a; }
 inline native u8 %(u8 a, u8 b) { a;b;i32.rem_u; }
 inline native u8 &(u8 a, u8 b) { a;b;i32.and; }
 inline native u8 *(i8 a, u8 b) { a;b;i32.mul;i32.const 0xFF;i32.and; }
@@ -11188,66 +7442,6 @@ inline native u8 cast_u8(u8*** a) { a; }
 inline native u8 cast_u8(u8**** a) { a; }
 inline native u8 cast_u8(u8***** a) { a; }
 inline native u8 cast_u8(u8****** a) { a; }
-inline native u8 castu8(f32* a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(f32** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(f32*** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(f32**** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(f32***** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(f32****** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(f64* a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(f64** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(f64*** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(f64**** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(f64***** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(f64****** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i16* a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i16** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i16*** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i16**** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i16***** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i16****** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i32* a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i32** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i32*** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i32**** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i32***** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i32****** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i64* a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i64** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i64*** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i64**** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i64***** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i64****** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i8* a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i8** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i8*** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i8**** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i8***** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(i8****** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u16* a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u16** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u16*** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u16**** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u16***** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u16****** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u32* a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u32** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u32*** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u32**** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u32***** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u32****** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u64* a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u64** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u64*** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u64**** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u64***** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u64****** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u8* a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u8** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u8*** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u8**** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u8***** a) { a;i32.const 0xff;i32.and; }
-inline native u8 castu8(u8****** a) { a;i32.const 0xff;i32.and; }
 inline native u8 rotl(u8 a, u8 b) { a;b;i32.rotl; }
 inline native u8 rotr(u8 a, u8 b) { a;b;i32.rotr; }
 inline native u8 |(u8 a, u8 b) { a;b;i32.or; }
@@ -11345,66 +7539,6 @@ inline native u8* cast_u8*(u8***** a) { a; }
 inline native u8* cast_u8*(u8****** a) { a; }
 inline native u8* cast_u8*(void *a) { a; }
 inline native u8* cast_u8*(void* a) { a; }
-inline native u8* castu8*(f32* a) { a; }
-inline native u8* castu8*(f32** a) { a; }
-inline native u8* castu8*(f32*** a) { a; }
-inline native u8* castu8*(f32**** a) { a; }
-inline native u8* castu8*(f32***** a) { a; }
-inline native u8* castu8*(f32****** a) { a; }
-inline native u8* castu8*(f64* a) { a; }
-inline native u8* castu8*(f64** a) { a; }
-inline native u8* castu8*(f64*** a) { a; }
-inline native u8* castu8*(f64**** a) { a; }
-inline native u8* castu8*(f64***** a) { a; }
-inline native u8* castu8*(f64****** a) { a; }
-inline native u8* castu8*(i16* a) { a; }
-inline native u8* castu8*(i16** a) { a; }
-inline native u8* castu8*(i16*** a) { a; }
-inline native u8* castu8*(i16**** a) { a; }
-inline native u8* castu8*(i16***** a) { a; }
-inline native u8* castu8*(i16****** a) { a; }
-inline native u8* castu8*(i32* a) { a; }
-inline native u8* castu8*(i32** a) { a; }
-inline native u8* castu8*(i32*** a) { a; }
-inline native u8* castu8*(i32**** a) { a; }
-inline native u8* castu8*(i32***** a) { a; }
-inline native u8* castu8*(i32****** a) { a; }
-inline native u8* castu8*(i64* a) { a; }
-inline native u8* castu8*(i64** a) { a; }
-inline native u8* castu8*(i64*** a) { a; }
-inline native u8* castu8*(i64**** a) { a; }
-inline native u8* castu8*(i64***** a) { a; }
-inline native u8* castu8*(i64****** a) { a; }
-inline native u8* castu8*(i8* a) { a; }
-inline native u8* castu8*(i8** a) { a; }
-inline native u8* castu8*(i8*** a) { a; }
-inline native u8* castu8*(i8**** a) { a; }
-inline native u8* castu8*(i8***** a) { a; }
-inline native u8* castu8*(i8****** a) { a; }
-inline native u8* castu8*(u16* a) { a; }
-inline native u8* castu8*(u16** a) { a; }
-inline native u8* castu8*(u16*** a) { a; }
-inline native u8* castu8*(u16**** a) { a; }
-inline native u8* castu8*(u16***** a) { a; }
-inline native u8* castu8*(u16****** a) { a; }
-inline native u8* castu8*(u32* a) { a; }
-inline native u8* castu8*(u32** a) { a; }
-inline native u8* castu8*(u32*** a) { a; }
-inline native u8* castu8*(u32**** a) { a; }
-inline native u8* castu8*(u32***** a) { a; }
-inline native u8* castu8*(u32****** a) { a; }
-inline native u8* castu8*(u64* a) { a; }
-inline native u8* castu8*(u64** a) { a; }
-inline native u8* castu8*(u64*** a) { a; }
-inline native u8* castu8*(u64**** a) { a; }
-inline native u8* castu8*(u64***** a) { a; }
-inline native u8* castu8*(u64****** a) { a; }
-inline native u8* castu8*(u8* a) { a; }
-inline native u8* castu8*(u8** a) { a; }
-inline native u8* castu8*(u8*** a) { a; }
-inline native u8* castu8*(u8**** a) { a; }
-inline native u8* castu8*(u8***** a) { a; }
-inline native u8* castu8*(u8****** a) { a; }
 inline native u8** *(u8*** a) { a;i32.load; }
 inline native u8** +(u8** a, f32 b) { a;b;i32.trunc_f32_s;i32.add; }
 inline native u8** +(u8** a, f64 b) { a;b;i32.trunc_f64_s;i32.add; }
@@ -11498,66 +7632,6 @@ inline native u8** cast_u8**(u8***** a) { a; }
 inline native u8** cast_u8**(u8****** a) { a; }
 inline native u8** cast_u8**(void *a) { a; }
 inline native u8** cast_u8**(void** a) { a; }
-inline native u8** castu8**(f32* a) { a; }
-inline native u8** castu8**(f32** a) { a; }
-inline native u8** castu8**(f32*** a) { a; }
-inline native u8** castu8**(f32**** a) { a; }
-inline native u8** castu8**(f32***** a) { a; }
-inline native u8** castu8**(f32****** a) { a; }
-inline native u8** castu8**(f64* a) { a; }
-inline native u8** castu8**(f64** a) { a; }
-inline native u8** castu8**(f64*** a) { a; }
-inline native u8** castu8**(f64**** a) { a; }
-inline native u8** castu8**(f64***** a) { a; }
-inline native u8** castu8**(f64****** a) { a; }
-inline native u8** castu8**(i16* a) { a; }
-inline native u8** castu8**(i16** a) { a; }
-inline native u8** castu8**(i16*** a) { a; }
-inline native u8** castu8**(i16**** a) { a; }
-inline native u8** castu8**(i16***** a) { a; }
-inline native u8** castu8**(i16****** a) { a; }
-inline native u8** castu8**(i32* a) { a; }
-inline native u8** castu8**(i32** a) { a; }
-inline native u8** castu8**(i32*** a) { a; }
-inline native u8** castu8**(i32**** a) { a; }
-inline native u8** castu8**(i32***** a) { a; }
-inline native u8** castu8**(i32****** a) { a; }
-inline native u8** castu8**(i64* a) { a; }
-inline native u8** castu8**(i64** a) { a; }
-inline native u8** castu8**(i64*** a) { a; }
-inline native u8** castu8**(i64**** a) { a; }
-inline native u8** castu8**(i64***** a) { a; }
-inline native u8** castu8**(i64****** a) { a; }
-inline native u8** castu8**(i8* a) { a; }
-inline native u8** castu8**(i8** a) { a; }
-inline native u8** castu8**(i8*** a) { a; }
-inline native u8** castu8**(i8**** a) { a; }
-inline native u8** castu8**(i8***** a) { a; }
-inline native u8** castu8**(i8****** a) { a; }
-inline native u8** castu8**(u16* a) { a; }
-inline native u8** castu8**(u16** a) { a; }
-inline native u8** castu8**(u16*** a) { a; }
-inline native u8** castu8**(u16**** a) { a; }
-inline native u8** castu8**(u16***** a) { a; }
-inline native u8** castu8**(u16****** a) { a; }
-inline native u8** castu8**(u32* a) { a; }
-inline native u8** castu8**(u32** a) { a; }
-inline native u8** castu8**(u32*** a) { a; }
-inline native u8** castu8**(u32**** a) { a; }
-inline native u8** castu8**(u32***** a) { a; }
-inline native u8** castu8**(u32****** a) { a; }
-inline native u8** castu8**(u64* a) { a; }
-inline native u8** castu8**(u64** a) { a; }
-inline native u8** castu8**(u64*** a) { a; }
-inline native u8** castu8**(u64**** a) { a; }
-inline native u8** castu8**(u64***** a) { a; }
-inline native u8** castu8**(u64****** a) { a; }
-inline native u8** castu8**(u8* a) { a; }
-inline native u8** castu8**(u8** a) { a; }
-inline native u8** castu8**(u8*** a) { a; }
-inline native u8** castu8**(u8**** a) { a; }
-inline native u8** castu8**(u8***** a) { a; }
-inline native u8** castu8**(u8****** a) { a; }
 inline native u8*** *(u8**** a) { a;i32.load; }
 inline native u8*** +(u8*** a, f32 b) { a;b;i32.trunc_f32_s;i32.add; }
 inline native u8*** +(u8*** a, f64 b) { a;b;i32.trunc_f64_s;i32.add; }
@@ -11651,66 +7725,6 @@ inline native u8*** cast_u8***(u8***** a) { a; }
 inline native u8*** cast_u8***(u8****** a) { a; }
 inline native u8*** cast_u8***(void *a) { a; }
 inline native u8*** cast_u8***(void*** a) { a; }
-inline native u8*** castu8***(f32* a) { a; }
-inline native u8*** castu8***(f32** a) { a; }
-inline native u8*** castu8***(f32*** a) { a; }
-inline native u8*** castu8***(f32**** a) { a; }
-inline native u8*** castu8***(f32***** a) { a; }
-inline native u8*** castu8***(f32****** a) { a; }
-inline native u8*** castu8***(f64* a) { a; }
-inline native u8*** castu8***(f64** a) { a; }
-inline native u8*** castu8***(f64*** a) { a; }
-inline native u8*** castu8***(f64**** a) { a; }
-inline native u8*** castu8***(f64***** a) { a; }
-inline native u8*** castu8***(f64****** a) { a; }
-inline native u8*** castu8***(i16* a) { a; }
-inline native u8*** castu8***(i16** a) { a; }
-inline native u8*** castu8***(i16*** a) { a; }
-inline native u8*** castu8***(i16**** a) { a; }
-inline native u8*** castu8***(i16***** a) { a; }
-inline native u8*** castu8***(i16****** a) { a; }
-inline native u8*** castu8***(i32* a) { a; }
-inline native u8*** castu8***(i32** a) { a; }
-inline native u8*** castu8***(i32*** a) { a; }
-inline native u8*** castu8***(i32**** a) { a; }
-inline native u8*** castu8***(i32***** a) { a; }
-inline native u8*** castu8***(i32****** a) { a; }
-inline native u8*** castu8***(i64* a) { a; }
-inline native u8*** castu8***(i64** a) { a; }
-inline native u8*** castu8***(i64*** a) { a; }
-inline native u8*** castu8***(i64**** a) { a; }
-inline native u8*** castu8***(i64***** a) { a; }
-inline native u8*** castu8***(i64****** a) { a; }
-inline native u8*** castu8***(i8* a) { a; }
-inline native u8*** castu8***(i8** a) { a; }
-inline native u8*** castu8***(i8*** a) { a; }
-inline native u8*** castu8***(i8**** a) { a; }
-inline native u8*** castu8***(i8***** a) { a; }
-inline native u8*** castu8***(i8****** a) { a; }
-inline native u8*** castu8***(u16* a) { a; }
-inline native u8*** castu8***(u16** a) { a; }
-inline native u8*** castu8***(u16*** a) { a; }
-inline native u8*** castu8***(u16**** a) { a; }
-inline native u8*** castu8***(u16***** a) { a; }
-inline native u8*** castu8***(u16****** a) { a; }
-inline native u8*** castu8***(u32* a) { a; }
-inline native u8*** castu8***(u32** a) { a; }
-inline native u8*** castu8***(u32*** a) { a; }
-inline native u8*** castu8***(u32**** a) { a; }
-inline native u8*** castu8***(u32***** a) { a; }
-inline native u8*** castu8***(u32****** a) { a; }
-inline native u8*** castu8***(u64* a) { a; }
-inline native u8*** castu8***(u64** a) { a; }
-inline native u8*** castu8***(u64*** a) { a; }
-inline native u8*** castu8***(u64**** a) { a; }
-inline native u8*** castu8***(u64***** a) { a; }
-inline native u8*** castu8***(u64****** a) { a; }
-inline native u8*** castu8***(u8* a) { a; }
-inline native u8*** castu8***(u8** a) { a; }
-inline native u8*** castu8***(u8*** a) { a; }
-inline native u8*** castu8***(u8**** a) { a; }
-inline native u8*** castu8***(u8***** a) { a; }
-inline native u8*** castu8***(u8****** a) { a; }
 inline native u8**** *(u8***** a) { a;i32.load; }
 inline native u8**** +(u8**** a, f32 b) { a;b;i32.trunc_f32_s;i32.add; }
 inline native u8**** +(u8**** a, f64 b) { a;b;i32.trunc_f64_s;i32.add; }
@@ -11804,66 +7818,6 @@ inline native u8**** cast_u8****(u8***** a) { a; }
 inline native u8**** cast_u8****(u8****** a) { a; }
 inline native u8**** cast_u8****(void *a) { a; }
 inline native u8**** cast_u8****(void**** a) { a; }
-inline native u8**** castu8****(f32* a) { a; }
-inline native u8**** castu8****(f32** a) { a; }
-inline native u8**** castu8****(f32*** a) { a; }
-inline native u8**** castu8****(f32**** a) { a; }
-inline native u8**** castu8****(f32***** a) { a; }
-inline native u8**** castu8****(f32****** a) { a; }
-inline native u8**** castu8****(f64* a) { a; }
-inline native u8**** castu8****(f64** a) { a; }
-inline native u8**** castu8****(f64*** a) { a; }
-inline native u8**** castu8****(f64**** a) { a; }
-inline native u8**** castu8****(f64***** a) { a; }
-inline native u8**** castu8****(f64****** a) { a; }
-inline native u8**** castu8****(i16* a) { a; }
-inline native u8**** castu8****(i16** a) { a; }
-inline native u8**** castu8****(i16*** a) { a; }
-inline native u8**** castu8****(i16**** a) { a; }
-inline native u8**** castu8****(i16***** a) { a; }
-inline native u8**** castu8****(i16****** a) { a; }
-inline native u8**** castu8****(i32* a) { a; }
-inline native u8**** castu8****(i32** a) { a; }
-inline native u8**** castu8****(i32*** a) { a; }
-inline native u8**** castu8****(i32**** a) { a; }
-inline native u8**** castu8****(i32***** a) { a; }
-inline native u8**** castu8****(i32****** a) { a; }
-inline native u8**** castu8****(i64* a) { a; }
-inline native u8**** castu8****(i64** a) { a; }
-inline native u8**** castu8****(i64*** a) { a; }
-inline native u8**** castu8****(i64**** a) { a; }
-inline native u8**** castu8****(i64***** a) { a; }
-inline native u8**** castu8****(i64****** a) { a; }
-inline native u8**** castu8****(i8* a) { a; }
-inline native u8**** castu8****(i8** a) { a; }
-inline native u8**** castu8****(i8*** a) { a; }
-inline native u8**** castu8****(i8**** a) { a; }
-inline native u8**** castu8****(i8***** a) { a; }
-inline native u8**** castu8****(i8****** a) { a; }
-inline native u8**** castu8****(u16* a) { a; }
-inline native u8**** castu8****(u16** a) { a; }
-inline native u8**** castu8****(u16*** a) { a; }
-inline native u8**** castu8****(u16**** a) { a; }
-inline native u8**** castu8****(u16***** a) { a; }
-inline native u8**** castu8****(u16****** a) { a; }
-inline native u8**** castu8****(u32* a) { a; }
-inline native u8**** castu8****(u32** a) { a; }
-inline native u8**** castu8****(u32*** a) { a; }
-inline native u8**** castu8****(u32**** a) { a; }
-inline native u8**** castu8****(u32***** a) { a; }
-inline native u8**** castu8****(u32****** a) { a; }
-inline native u8**** castu8****(u64* a) { a; }
-inline native u8**** castu8****(u64** a) { a; }
-inline native u8**** castu8****(u64*** a) { a; }
-inline native u8**** castu8****(u64**** a) { a; }
-inline native u8**** castu8****(u64***** a) { a; }
-inline native u8**** castu8****(u64****** a) { a; }
-inline native u8**** castu8****(u8* a) { a; }
-inline native u8**** castu8****(u8** a) { a; }
-inline native u8**** castu8****(u8*** a) { a; }
-inline native u8**** castu8****(u8**** a) { a; }
-inline native u8**** castu8****(u8***** a) { a; }
-inline native u8**** castu8****(u8****** a) { a; }
 inline native u8***** *(u8****** a) { a;i32.load; }
 inline native u8***** +(u8***** a, f32 b) { a;b;i32.trunc_f32_s;i32.add; }
 inline native u8***** +(u8***** a, f64 b) { a;b;i32.trunc_f64_s;i32.add; }
@@ -11957,66 +7911,6 @@ inline native u8***** cast_u8*****(u8***** a) { a; }
 inline native u8***** cast_u8*****(u8****** a) { a; }
 inline native u8***** cast_u8*****(void *a) { a; }
 inline native u8***** cast_u8*****(void***** a) { a; }
-inline native u8***** castu8*****(f32* a) { a; }
-inline native u8***** castu8*****(f32** a) { a; }
-inline native u8***** castu8*****(f32*** a) { a; }
-inline native u8***** castu8*****(f32**** a) { a; }
-inline native u8***** castu8*****(f32***** a) { a; }
-inline native u8***** castu8*****(f32****** a) { a; }
-inline native u8***** castu8*****(f64* a) { a; }
-inline native u8***** castu8*****(f64** a) { a; }
-inline native u8***** castu8*****(f64*** a) { a; }
-inline native u8***** castu8*****(f64**** a) { a; }
-inline native u8***** castu8*****(f64***** a) { a; }
-inline native u8***** castu8*****(f64****** a) { a; }
-inline native u8***** castu8*****(i16* a) { a; }
-inline native u8***** castu8*****(i16** a) { a; }
-inline native u8***** castu8*****(i16*** a) { a; }
-inline native u8***** castu8*****(i16**** a) { a; }
-inline native u8***** castu8*****(i16***** a) { a; }
-inline native u8***** castu8*****(i16****** a) { a; }
-inline native u8***** castu8*****(i32* a) { a; }
-inline native u8***** castu8*****(i32** a) { a; }
-inline native u8***** castu8*****(i32*** a) { a; }
-inline native u8***** castu8*****(i32**** a) { a; }
-inline native u8***** castu8*****(i32***** a) { a; }
-inline native u8***** castu8*****(i32****** a) { a; }
-inline native u8***** castu8*****(i64* a) { a; }
-inline native u8***** castu8*****(i64** a) { a; }
-inline native u8***** castu8*****(i64*** a) { a; }
-inline native u8***** castu8*****(i64**** a) { a; }
-inline native u8***** castu8*****(i64***** a) { a; }
-inline native u8***** castu8*****(i64****** a) { a; }
-inline native u8***** castu8*****(i8* a) { a; }
-inline native u8***** castu8*****(i8** a) { a; }
-inline native u8***** castu8*****(i8*** a) { a; }
-inline native u8***** castu8*****(i8**** a) { a; }
-inline native u8***** castu8*****(i8***** a) { a; }
-inline native u8***** castu8*****(i8****** a) { a; }
-inline native u8***** castu8*****(u16* a) { a; }
-inline native u8***** castu8*****(u16** a) { a; }
-inline native u8***** castu8*****(u16*** a) { a; }
-inline native u8***** castu8*****(u16**** a) { a; }
-inline native u8***** castu8*****(u16***** a) { a; }
-inline native u8***** castu8*****(u16****** a) { a; }
-inline native u8***** castu8*****(u32* a) { a; }
-inline native u8***** castu8*****(u32** a) { a; }
-inline native u8***** castu8*****(u32*** a) { a; }
-inline native u8***** castu8*****(u32**** a) { a; }
-inline native u8***** castu8*****(u32***** a) { a; }
-inline native u8***** castu8*****(u32****** a) { a; }
-inline native u8***** castu8*****(u64* a) { a; }
-inline native u8***** castu8*****(u64** a) { a; }
-inline native u8***** castu8*****(u64*** a) { a; }
-inline native u8***** castu8*****(u64**** a) { a; }
-inline native u8***** castu8*****(u64***** a) { a; }
-inline native u8***** castu8*****(u64****** a) { a; }
-inline native u8***** castu8*****(u8* a) { a; }
-inline native u8***** castu8*****(u8** a) { a; }
-inline native u8***** castu8*****(u8*** a) { a; }
-inline native u8***** castu8*****(u8**** a) { a; }
-inline native u8***** castu8*****(u8***** a) { a; }
-inline native u8***** castu8*****(u8****** a) { a; }
 inline native u8****** +(u8****** a, f32 b) { a;b;i32.trunc_f32_s;i32.add; }
 inline native u8****** +(u8****** a, f64 b) { a;b;i32.trunc_f64_s;i32.add; }
 inline native u8****** +(u8****** a, i16 b) { a;b;i32.extend16_s;i32.add; }
@@ -12109,66 +8003,7 @@ inline native u8****** cast_u8******(u8***** a) { a; }
 inline native u8****** cast_u8******(u8****** a) { a; }
 inline native u8****** cast_u8******(void *a) { a; }
 inline native u8****** cast_u8******(void****** a) { a; }
-inline native u8****** castu8******(f32* a) { a; }
-inline native u8****** castu8******(f32** a) { a; }
-inline native u8****** castu8******(f32*** a) { a; }
-inline native u8****** castu8******(f32**** a) { a; }
-inline native u8****** castu8******(f32***** a) { a; }
-inline native u8****** castu8******(f32****** a) { a; }
-inline native u8****** castu8******(f64* a) { a; }
-inline native u8****** castu8******(f64** a) { a; }
-inline native u8****** castu8******(f64*** a) { a; }
-inline native u8****** castu8******(f64**** a) { a; }
-inline native u8****** castu8******(f64***** a) { a; }
-inline native u8****** castu8******(f64****** a) { a; }
-inline native u8****** castu8******(i16* a) { a; }
-inline native u8****** castu8******(i16** a) { a; }
-inline native u8****** castu8******(i16*** a) { a; }
-inline native u8****** castu8******(i16**** a) { a; }
-inline native u8****** castu8******(i16***** a) { a; }
-inline native u8****** castu8******(i16****** a) { a; }
-inline native u8****** castu8******(i32* a) { a; }
-inline native u8****** castu8******(i32** a) { a; }
-inline native u8****** castu8******(i32*** a) { a; }
-inline native u8****** castu8******(i32**** a) { a; }
-inline native u8****** castu8******(i32***** a) { a; }
-inline native u8****** castu8******(i32****** a) { a; }
-inline native u8****** castu8******(i64* a) { a; }
-inline native u8****** castu8******(i64** a) { a; }
-inline native u8****** castu8******(i64*** a) { a; }
-inline native u8****** castu8******(i64**** a) { a; }
-inline native u8****** castu8******(i64***** a) { a; }
-inline native u8****** castu8******(i64****** a) { a; }
-inline native u8****** castu8******(i8* a) { a; }
-inline native u8****** castu8******(i8** a) { a; }
-inline native u8****** castu8******(i8*** a) { a; }
-inline native u8****** castu8******(i8**** a) { a; }
-inline native u8****** castu8******(i8***** a) { a; }
-inline native u8****** castu8******(i8****** a) { a; }
-inline native u8****** castu8******(u16* a) { a; }
-inline native u8****** castu8******(u16** a) { a; }
-inline native u8****** castu8******(u16*** a) { a; }
-inline native u8****** castu8******(u16**** a) { a; }
-inline native u8****** castu8******(u16***** a) { a; }
-inline native u8****** castu8******(u16****** a) { a; }
-inline native u8****** castu8******(u32* a) { a; }
-inline native u8****** castu8******(u32** a) { a; }
-inline native u8****** castu8******(u32*** a) { a; }
-inline native u8****** castu8******(u32**** a) { a; }
-inline native u8****** castu8******(u32***** a) { a; }
-inline native u8****** castu8******(u32****** a) { a; }
-inline native u8****** castu8******(u64* a) { a; }
-inline native u8****** castu8******(u64** a) { a; }
-inline native u8****** castu8******(u64*** a) { a; }
-inline native u8****** castu8******(u64**** a) { a; }
-inline native u8****** castu8******(u64***** a) { a; }
-inline native u8****** castu8******(u64****** a) { a; }
-inline native u8****** castu8******(u8* a) { a; }
-inline native u8****** castu8******(u8** a) { a; }
-inline native u8****** castu8******(u8*** a) { a; }
-inline native u8****** castu8******(u8**** a) { a; }
-inline native u8****** castu8******(u8***** a) { a; }
-inline native u8****** castu8******(u8****** a) { a; }
+inline native void *cast_void*(i32 a){ a; }
 inline native void set(f32* a, f32 b) { a;b;f32.store; }
 inline native void set(f32** a, f32* b) { a;b;i32.store; }
 inline native void set(f32*** a, f32** b) { a;b;i32.store; }
@@ -12230,6 +8065,64 @@ inline native void set(u8*** a, u8** b) { a;b;i32.store; }
 inline native void set(u8**** a, u8*** b) { a;b;i32.store; }
 inline native void set(u8***** a, u8**** b) { a;b;i32.store; }
 inline native void set(u8****** a, u8***** b) { a;b;i32.store; }
+inline native void set(void** a, void* b){ a;b;i32.store; }
+inline native void set(void** a, void** b){ a;b;i32.store; }
+inline native void set(void** a, void*** b){ a;b;i32.store; }
+inline native void set(void** a, void**** b){ a;b;i32.store; }
+inline native void set(void** a, void***** b){ a;b;i32.store; }
+inline native void set(void*** a, void* b){ a;b;i32.store; }
+inline native void set(void*** a, void** b){ a;b;i32.store; }
+inline native void set(void*** a, void*** b){ a;b;i32.store; }
+inline native void set(void*** a, void**** b){ a;b;i32.store; }
+inline native void set(void*** a, void***** b){ a;b;i32.store; }
+inline native void set(void**** a, void* b){ a;b;i32.store; }
+inline native void set(void**** a, void** b){ a;b;i32.store; }
+inline native void set(void**** a, void*** b){ a;b;i32.store; }
+inline native void set(void**** a, void**** b){ a;b;i32.store; }
+inline native void set(void**** a, void***** b){ a;b;i32.store; }
+inline native void set(void***** a, void* b){ a;b;i32.store; }
+inline native void set(void***** a, void** b){ a;b;i32.store; }
+inline native void set(void***** a, void*** b){ a;b;i32.store; }
+inline native void set(void***** a, void**** b){ a;b;i32.store; }
+inline native void set(void***** a, void***** b){ a;b;i32.store; }
+inline native void set(void****** a, void* b){ a;b;i32.store; }
+inline native void set(void****** a, void** b){ a;b;i32.store; }
+inline native void set(void****** a, void*** b){ a;b;i32.store; }
+inline native void set(void****** a, void**** b){ a;b;i32.store; }
+inline native void set(void****** a, void***** b){ a;b;i32.store; }
+inline native void* !=(void *a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native void* !=(void *a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native void* !=(void *a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native void* !=(void *a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native void* !=(void *a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native void* !=(void *a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native void* !=(void *a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native void* !=(void *a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native void* *(void** a){ a;i32.load; }
+inline native void* *(void*** a){ a;i32.load; }
+inline native void* *(void**** a){ a;i32.load; }
+inline native void* *(void***** a){ a;i32.load; }
+inline native void* *(void****** a){ a;i32.load; }
+inline native void* +(void *a, f32 b){ a;b;f32.convert_i32_s;i32.add; }
+inline native void* +(void *a, f64 b){ a;b;f64.convert_i32_s;i32.add; }
+inline native void* +(void *a, i16 b){ a;b;i32.extend16_s;i32.add; }
+inline native void* +(void *a, i32 b){ a;b;i32.add; }
+inline native void* +(void *a, i32 b){ a;b;i32.eq; }
+inline native void* +(void *a, i32 b){ a;b;i32.neq; }
+inline native void* +(void *a, i64 b){ a;b;i64.extend_i32_s;i32.add; }
+inline native void* +(void *a, i8 b){ a;b;i32.extend8_s;i32.add; }
+inline native void* +(void *a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void* +(void *a, u32 b){ a;b;i32.add; }
+inline native void* +(void *a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
+inline native void* +(void *a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void* ==(void *a, i16 b){ a;b;i32.extend16_s;i32.eq; }
+inline native void* ==(void *a, i32 b){ a;b;i32.eq; }
+inline native void* ==(void *a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
+inline native void* ==(void *a, i8 b){ a;b;i32.extend8_s;i32.eq; }
+inline native void* ==(void *a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq; }
+inline native void* ==(void *a, u32 b){ a;b;i32.eq; }
+inline native void* ==(void *a, u64 b){ a;b;i64.extend_i32_u;i32.eq; }
+inline native void* ==(void *a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq; }
 inline native void* cast_void*(f32* a) { a; }
 inline native void* cast_void*(f32** a) { a; }
 inline native void* cast_void*(f32*** a) { a; }
@@ -12290,6 +8183,45 @@ inline native void* cast_void*(u8*** a) { a; }
 inline native void* cast_void*(u8**** a) { a; }
 inline native void* cast_void*(u8***** a) { a; }
 inline native void* cast_void*(u8****** a) { a; }
+inline native void* cast_void*(void* a){ a; }
+inline native void* cast_void*(void** a){ a; }
+inline native void* cast_void*(void*** a){ a; }
+inline native void* cast_void*(void**** a){ a; }
+inline native void* cast_void*(void***** a){ a; }
+inline native void* cast_void*(void****** a){ a; }
+inline native void** !=(void **a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native void** !=(void **a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native void** !=(void **a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native void** !=(void **a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native void** !=(void **a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native void** !=(void **a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native void** !=(void **a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native void** !=(void **a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native void** *(void** a){ a;i32.load; }
+inline native void** *(void*** a){ a;i32.load; }
+inline native void** *(void**** a){ a;i32.load; }
+inline native void** *(void***** a){ a;i32.load; }
+inline native void** *(void****** a){ a;i32.load; }
+inline native void** +(void **a, f32 b){ a;b;f32.convert_i32_s;i32.add; }
+inline native void** +(void **a, f64 b){ a;b;f64.convert_i32_s;i32.add; }
+inline native void** +(void **a, i16 b){ a;b;i32.extend16_s;i32.add; }
+inline native void** +(void **a, i32 b){ a;b;i32.add; }
+inline native void** +(void **a, i32 b){ a;b;i32.eq; }
+inline native void** +(void **a, i32 b){ a;b;i32.neq; }
+inline native void** +(void **a, i64 b){ a;b;i64.extend_i32_s;i32.add; }
+inline native void** +(void **a, i8 b){ a;b;i32.extend8_s;i32.add; }
+inline native void** +(void **a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void** +(void **a, u32 b){ a;b;i32.add; }
+inline native void** +(void **a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
+inline native void** +(void **a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void** ==(void **a, i16 b){ a;b;i32.extend16_s;i32.eq; }
+inline native void** ==(void **a, i32 b){ a;b;i32.eq; }
+inline native void** ==(void **a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
+inline native void** ==(void **a, i8 b){ a;b;i32.extend8_s;i32.eq; }
+inline native void** ==(void **a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq; }
+inline native void** ==(void **a, u32 b){ a;b;i32.eq; }
+inline native void** ==(void **a, u64 b){ a;b;i64.extend_i32_u;i32.eq; }
+inline native void** ==(void **a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq; }
 inline native void** cast_void**(f32** a) { a; }
 inline native void** cast_void**(f64** a) { a; }
 inline native void** cast_void**(i16** a) { a; }
@@ -12300,6 +8232,45 @@ inline native void** cast_void**(u16** a) { a; }
 inline native void** cast_void**(u32** a) { a; }
 inline native void** cast_void**(u64** a) { a; }
 inline native void** cast_void**(u8** a) { a; }
+inline native void** cast_void**(void* a){ a; }
+inline native void** cast_void**(void** a){ a; }
+inline native void** cast_void**(void*** a){ a; }
+inline native void** cast_void**(void**** a){ a; }
+inline native void** cast_void**(void***** a){ a; }
+inline native void** cast_void**(void****** a){ a; }
+inline native void*** !=(void ***a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native void*** !=(void ***a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native void*** !=(void ***a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native void*** !=(void ***a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native void*** !=(void ***a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native void*** !=(void ***a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native void*** !=(void ***a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native void*** !=(void ***a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native void*** *(void** a){ a;i32.load; }
+inline native void*** *(void*** a){ a;i32.load; }
+inline native void*** *(void**** a){ a;i32.load; }
+inline native void*** *(void***** a){ a;i32.load; }
+inline native void*** *(void****** a){ a;i32.load; }
+inline native void*** +(void ***a, f32 b){ a;b;f32.convert_i32_s;i32.add; }
+inline native void*** +(void ***a, f64 b){ a;b;f64.convert_i32_s;i32.add; }
+inline native void*** +(void ***a, i16 b){ a;b;i32.extend16_s;i32.add; }
+inline native void*** +(void ***a, i32 b){ a;b;i32.add; }
+inline native void*** +(void ***a, i32 b){ a;b;i32.eq; }
+inline native void*** +(void ***a, i32 b){ a;b;i32.neq; }
+inline native void*** +(void ***a, i64 b){ a;b;i64.extend_i32_s;i32.add; }
+inline native void*** +(void ***a, i8 b){ a;b;i32.extend8_s;i32.add; }
+inline native void*** +(void ***a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void*** +(void ***a, u32 b){ a;b;i32.add; }
+inline native void*** +(void ***a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
+inline native void*** +(void ***a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void*** ==(void ***a, i16 b){ a;b;i32.extend16_s;i32.eq; }
+inline native void*** ==(void ***a, i32 b){ a;b;i32.eq; }
+inline native void*** ==(void ***a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
+inline native void*** ==(void ***a, i8 b){ a;b;i32.extend8_s;i32.eq; }
+inline native void*** ==(void ***a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq; }
+inline native void*** ==(void ***a, u32 b){ a;b;i32.eq; }
+inline native void*** ==(void ***a, u64 b){ a;b;i64.extend_i32_u;i32.eq; }
+inline native void*** ==(void ***a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq; }
 inline native void*** cast_void***(f32*** a) { a; }
 inline native void*** cast_void***(f64*** a) { a; }
 inline native void*** cast_void***(i16*** a) { a; }
@@ -12310,6 +8281,45 @@ inline native void*** cast_void***(u16*** a) { a; }
 inline native void*** cast_void***(u32*** a) { a; }
 inline native void*** cast_void***(u64*** a) { a; }
 inline native void*** cast_void***(u8*** a) { a; }
+inline native void*** cast_void***(void* a){ a; }
+inline native void*** cast_void***(void** a){ a; }
+inline native void*** cast_void***(void*** a){ a; }
+inline native void*** cast_void***(void**** a){ a; }
+inline native void*** cast_void***(void***** a){ a; }
+inline native void*** cast_void***(void****** a){ a; }
+inline native void**** !=(void ****a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native void**** !=(void ****a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native void**** !=(void ****a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native void**** !=(void ****a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native void**** !=(void ****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native void**** !=(void ****a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native void**** !=(void ****a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native void**** !=(void ****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native void**** *(void** a){ a;i32.load; }
+inline native void**** *(void*** a){ a;i32.load; }
+inline native void**** *(void**** a){ a;i32.load; }
+inline native void**** *(void***** a){ a;i32.load; }
+inline native void**** *(void****** a){ a;i32.load; }
+inline native void**** +(void ****a, f32 b){ a;b;f32.convert_i32_s;i32.add; }
+inline native void**** +(void ****a, f64 b){ a;b;f64.convert_i32_s;i32.add; }
+inline native void**** +(void ****a, i16 b){ a;b;i32.extend16_s;i32.add; }
+inline native void**** +(void ****a, i32 b){ a;b;i32.add; }
+inline native void**** +(void ****a, i32 b){ a;b;i32.eq; }
+inline native void**** +(void ****a, i32 b){ a;b;i32.neq; }
+inline native void**** +(void ****a, i64 b){ a;b;i64.extend_i32_s;i32.add; }
+inline native void**** +(void ****a, i8 b){ a;b;i32.extend8_s;i32.add; }
+inline native void**** +(void ****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void**** +(void ****a, u32 b){ a;b;i32.add; }
+inline native void**** +(void ****a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
+inline native void**** +(void ****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void**** ==(void ****a, i16 b){ a;b;i32.extend16_s;i32.eq; }
+inline native void**** ==(void ****a, i32 b){ a;b;i32.eq; }
+inline native void**** ==(void ****a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
+inline native void**** ==(void ****a, i8 b){ a;b;i32.extend8_s;i32.eq; }
+inline native void**** ==(void ****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq; }
+inline native void**** ==(void ****a, u32 b){ a;b;i32.eq; }
+inline native void**** ==(void ****a, u64 b){ a;b;i64.extend_i32_u;i32.eq; }
+inline native void**** ==(void ****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq; }
 inline native void**** cast_void****(f32**** a) { a; }
 inline native void**** cast_void****(f64**** a) { a; }
 inline native void**** cast_void****(i16**** a) { a; }
@@ -12320,6 +8330,45 @@ inline native void**** cast_void****(u16**** a) { a; }
 inline native void**** cast_void****(u32**** a) { a; }
 inline native void**** cast_void****(u64**** a) { a; }
 inline native void**** cast_void****(u8**** a) { a; }
+inline native void**** cast_void****(void* a){ a; }
+inline native void**** cast_void****(void** a){ a; }
+inline native void**** cast_void****(void*** a){ a; }
+inline native void**** cast_void****(void**** a){ a; }
+inline native void**** cast_void****(void***** a){ a; }
+inline native void**** cast_void****(void****** a){ a; }
+inline native void***** !=(void *****a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native void***** !=(void *****a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native void***** !=(void *****a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native void***** !=(void *****a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native void***** !=(void *****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native void***** !=(void *****a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native void***** !=(void *****a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native void***** !=(void *****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native void***** *(void** a){ a;i32.load; }
+inline native void***** *(void*** a){ a;i32.load; }
+inline native void***** *(void**** a){ a;i32.load; }
+inline native void***** *(void***** a){ a;i32.load; }
+inline native void***** *(void****** a){ a;i32.load; }
+inline native void***** +(void *****a, f32 b){ a;b;f32.convert_i32_s;i32.add; }
+inline native void***** +(void *****a, f64 b){ a;b;f64.convert_i32_s;i32.add; }
+inline native void***** +(void *****a, i16 b){ a;b;i32.extend16_s;i32.add; }
+inline native void***** +(void *****a, i32 b){ a;b;i32.add; }
+inline native void***** +(void *****a, i32 b){ a;b;i32.eq; }
+inline native void***** +(void *****a, i32 b){ a;b;i32.neq; }
+inline native void***** +(void *****a, i64 b){ a;b;i64.extend_i32_s;i32.add; }
+inline native void***** +(void *****a, i8 b){ a;b;i32.extend8_s;i32.add; }
+inline native void***** +(void *****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void***** +(void *****a, u32 b){ a;b;i32.add; }
+inline native void***** +(void *****a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
+inline native void***** +(void *****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void***** ==(void *****a, i16 b){ a;b;i32.extend16_s;i32.eq; }
+inline native void***** ==(void *****a, i32 b){ a;b;i32.eq; }
+inline native void***** ==(void *****a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
+inline native void***** ==(void *****a, i8 b){ a;b;i32.extend8_s;i32.eq; }
+inline native void***** ==(void *****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq; }
+inline native void***** ==(void *****a, u32 b){ a;b;i32.eq; }
+inline native void***** ==(void *****a, u64 b){ a;b;i64.extend_i32_u;i32.eq; }
+inline native void***** ==(void *****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq; }
 inline native void***** cast_void*****(f32***** a) { a; }
 inline native void***** cast_void*****(f64***** a) { a; }
 inline native void***** cast_void*****(i16***** a) { a; }
@@ -12330,6 +8379,40 @@ inline native void***** cast_void*****(u16***** a) { a; }
 inline native void***** cast_void*****(u32***** a) { a; }
 inline native void***** cast_void*****(u64***** a) { a; }
 inline native void***** cast_void*****(u8***** a) { a; }
+inline native void***** cast_void*****(void* a){ a; }
+inline native void***** cast_void*****(void** a){ a; }
+inline native void***** cast_void*****(void*** a){ a; }
+inline native void***** cast_void*****(void**** a){ a; }
+inline native void***** cast_void*****(void***** a){ a; }
+inline native void***** cast_void*****(void****** a){ a; }
+inline native void****** !=(void ******a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native void****** !=(void ******a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native void****** !=(void ******a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native void****** !=(void ******a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native void****** !=(void ******a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native void****** !=(void ******a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native void****** !=(void ******a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native void****** !=(void ******a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native void****** +(void ******a, f32 b){ a;b;f32.convert_i32_s;i32.add; }
+inline native void****** +(void ******a, f64 b){ a;b;f64.convert_i32_s;i32.add; }
+inline native void****** +(void ******a, i16 b){ a;b;i32.extend16_s;i32.add; }
+inline native void****** +(void ******a, i32 b){ a;b;i32.add; }
+inline native void****** +(void ******a, i32 b){ a;b;i32.eq; }
+inline native void****** +(void ******a, i32 b){ a;b;i32.neq; }
+inline native void****** +(void ******a, i64 b){ a;b;i64.extend_i32_s;i32.add; }
+inline native void****** +(void ******a, i8 b){ a;b;i32.extend8_s;i32.add; }
+inline native void****** +(void ******a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void****** +(void ******a, u32 b){ a;b;i32.add; }
+inline native void****** +(void ******a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
+inline native void****** +(void ******a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void****** ==(void ******a, i16 b){ a;b;i32.extend16_s;i32.eq; }
+inline native void****** ==(void ******a, i32 b){ a;b;i32.eq; }
+inline native void****** ==(void ******a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
+inline native void****** ==(void ******a, i8 b){ a;b;i32.extend8_s;i32.eq; }
+inline native void****** ==(void ******a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq; }
+inline native void****** ==(void ******a, u32 b){ a;b;i32.eq; }
+inline native void****** ==(void ******a, u64 b){ a;b;i64.extend_i32_u;i32.eq; }
+inline native void****** ==(void ******a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq; }
 inline native void****** cast_void******(f32****** a) { a; }
 inline native void****** cast_void******(f64****** a) { a; }
 inline native void****** cast_void******(i16****** a) { a; }
@@ -12340,3 +8423,9 @@ inline native void****** cast_void******(u16****** a) { a; }
 inline native void****** cast_void******(u32****** a) { a; }
 inline native void****** cast_void******(u64****** a) { a; }
 inline native void****** cast_void******(u8****** a) { a; }
+inline native void****** cast_void******(void* a){ a; }
+inline native void****** cast_void******(void** a){ a; }
+inline native void****** cast_void******(void*** a){ a; }
+inline native void****** cast_void******(void**** a){ a; }
+inline native void****** cast_void******(void***** a){ a; }
+inline native void****** cast_void******(void****** a){ a; }

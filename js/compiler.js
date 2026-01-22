@@ -272,7 +272,6 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 				inferTypes(ast.expr, context, err, globalSet, internMap)
 				const fn = overloadManager.find("cast_"+ast.returnType, [ast.expr.valueType])
 				ast.function = fn
-				console.log(fn.print())
 				ast.valueType = fn.signature.out;
 				break
 			}
@@ -356,8 +355,6 @@ function inferTypes(ast, context = {}, err = [], globalSet, internMap) {
 			}
 			inferTypes(ast.expr, context, err, globalSet, internMap);
 			fn = overloadManager.find(ast.operator, [ast.expr.valueType])
-			if (ast.operator == "*")
-				console.log(fn.print())
 			if (!fn) {
 				err.push({ err: "no overload for " + ast.expr.valueType })
 				break;

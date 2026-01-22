@@ -43,7 +43,7 @@ void *VA_ADD(void *args, f32 d){
 	set((f32 *)a, d);
 	i64 b = *(a);
 	free(a);
-	return va_add(args, b);}
+	return VA_ADD(args, b);}
 void *VA_ADD(void *args, f64 d){
 	i64 *a = malloc(8);
 	if (a == (i64*)0){
@@ -53,7 +53,7 @@ void *VA_ADD(void *args, f64 d){
 	set((f64 *)a, d);
 	i64 b = *(a);
 	free(a);
-	return va_add(args, b);}
+	return VA_ADD(args, b);}
 
 void VA_CLEAN(void *args){
 	free(args);
