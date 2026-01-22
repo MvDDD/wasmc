@@ -8,11 +8,11 @@
 #include <error.c>
 
 export beforestartup void heapInit() {
-    set((i32 *)(4), 1);           // block count
-    set((i32 *)(8 + 0), 65536);   // initial block size
-    set((i32 *)(8 + 4), 0);       // next
-    set((i32 *)(8 + 8), 0);       // prev
-    set((i32 *)(8 + 12), 0);      // flags (free)
+    set((i32 *)(4 +      __heapstart__), 1);           // block count
+    set((i32 *)(8 + 0 +  __heapstart__), 65536);   // initial block size
+    set((i32 *)(8 + 4 +  __heapstart__), 0);       // next
+    set((i32 *)(8 + 8 +  __heapstart__), 0);       // prev
+    set((i32 *)(8 + 12 + __heapstart__), 0);      // flags (free)
 }
 
 // Recursive helper to find free block
@@ -31,7 +31,7 @@ i32 find_free(i32 curr, i32 total) {
 
 export i32 malloc(i32 size) {
     i32 total = (size + 16 + 15) & -16; // align to 16
-    i32 curr = 8;
+    i32 curr = 8 + __heapstart__;
     i32 page = 65536;
 
     i32 block = find_free(curr, total);
@@ -46,7 +46,7 @@ export i32 malloc(i32 size) {
         i32 remaining = curr_size - total;
 
         if (remaining >= 32) {
-            set((i32 *)(4), *((i32 *)(4)) + 1);
+            set((i32 *)(4 + __heapstart__), *((i32 *)(4 + __heapstart__ )) + 1);
             i32 split = block + total;
 
             set((i32 *)(split), remaining);
@@ -67,7 +67,7 @@ export i32 malloc(i32 size) {
         i32 addr = memory_size() * page;
         if (!memory_grow(1)) return 0;
 
-        set((i32 *)(4), *((i32 *)(4)) + 1);
+        set((i32 *)(4 + __heapstart__), *((i32 *)(4 + __heapstart__ )) + 1);
 
         set((i32 *)(addr), page); // size
         set((i32 *)(addr + 4), 0); // next
@@ -75,7 +75,7 @@ export i32 malloc(i32 size) {
         set((i32 *)(addr + 12), 0); // free
 
         // Find last block
-        i32 last = 8;
+        i32 last = 8 + __heapstart__;
         while (*((i32 *)(last + 4)) != 0) {
             last = *((i32 *)(last + 4));
         }
@@ -86,7 +86,7 @@ export i32 malloc(i32 size) {
 
         // Merge with last if free
         if ((*((i32 *)(last + 12)) & 1) == 0) {
-            set((i32 *)(4), *((i32 *)(4)) - 1);
+            set((i32 *)(4 + __heapstart__ ), *((i32 *)(4 + __heapstart__ )) - 1);
             i32 combined_size = *((i32 *)(last)) + page;
             i32 next_ptr = *((i32 *)(addr + 4));
 
@@ -116,7 +116,7 @@ export void free(i32 ptr) {
 
         // Coalesce with next
         if (nextBlock != 0 && (*((i32 *)(nextBlock + 12)) & 1) == 0) {
-            set((i32 *)(4), *((i32 *)(4)) - 1);
+            set((i32 *)(4+__heapstart__), *((i32 *)(4 + __heapstart__ )) - 1);
             size += *((i32 *)(nextBlock));
             i32 nextNext = *((i32 *)(nextBlock + 4));
 
@@ -129,7 +129,7 @@ export void free(i32 ptr) {
 
         // Coalesce with prev
         if (prevBlock != 0 && (*((i32 *)(prevBlock + 12)) & 1) == 0) {
-            set((i32 *)(4), *((i32 *)(4)) - 1);
+            set((i32 *)(4+__heapstart__), *((i32 *)(4+__heapstart__)) - 1);
             size += *((i32 *)(prevBlock));
             i32 next_ptr = *((i32 *)(block + 4));
 
@@ -145,7 +145,7 @@ export void free(i32 ptr) {
 
     // Validate heap list
     i32 count = 0;
-    i32 curr = 8;
+    i32 curr = 8 + __heapstart__;
     i32 memsize = memory_size() * 65536;
 
     while (curr != 0) {
@@ -158,7 +158,7 @@ export void free(i32 ptr) {
         curr = next;
     }
 
-    if (count != (i32)*((i32 *)(4))) {
+    if (count != (i32)*((i32 *)(4 + __heapstart__ ))) {
         throw("invalid free: block count mismatch\n");
     }
 }
