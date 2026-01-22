@@ -27,13 +27,13 @@ void *VA_ADD(void *args, i64 d){
 	return args;
 }
 
-void *VA_ADD(void *args, i8 d){return va_add(args, (i64)d);}
-void *VA_ADD(void *args, u8 d){return va_add(args, (i64)d);}
-void *VA_ADD(void *args, i16 d){return va_add(args, (i64)d);}
-void *VA_ADD(void *args, u16 d){return va_add(args, (i64)d);}
-void *VA_ADD(void *args, i32 d){return va_add(args, (i64)d);}
-void *VA_ADD(void *args, u32 d){return va_add(args, (i64)d);}
-void *VA_ADD(void *args, u64 d){return va_add(args, (i64)d);}
+void *VA_ADD(void *args, i8 d){return VA_ADD(args, (i64)d);}
+void *VA_ADD(void *args, u8 d){return VA_ADD(args, (i64)d);}
+void *VA_ADD(void *args, i16 d){return VA_ADD(args, (i64)d);}
+void *VA_ADD(void *args, u16 d){return VA_ADD(args, (i64)d);}
+void *VA_ADD(void *args, i32 d){return VA_ADD(args, (i64)d);}
+void *VA_ADD(void *args, u32 d){return VA_ADD(args, (i64)d);}
+void *VA_ADD(void *args, u64 d){return VA_ADD(args, (i64)d);}
 void *VA_ADD(void *args, f32 d){
 	i64 *a = malloc(8);
 	if (a == (i64*)0){

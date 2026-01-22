@@ -101,11 +101,11 @@ export i32 malloc(i32 size) {
     }
 }
 
-export void free(i32 ptr) {
-    if (ptr < 16) return;
+export void free(void* ptr) {
+    if (ptr < (void *)16) return;
 
-    i32 block = ptr - 16;
-    i32 flags = *((i32 *)(block + 12));
+    void *block = ptr - 16;
+    i32 *flags = *((i32 *)(block + 12));
 
     if ((flags & 1) != 0) {
         set((i32 *)(block + 12), flags & ~1); // mark free
@@ -231,3 +231,64 @@ export i32 realloc(i32 ptr, i32 new_size) {
     free(ptr);
     return new_ptr;
 }
+
+void free(i8* a) {free((void *)a);}
+void free(i8** a) {free((void *)a);}
+void free(i8*** a) {free((void *)a);}
+void free(i8**** a) {free((void *)a);}
+void free(i8***** a) {free((void *)a);}
+void free(i8****** a) {free((void *)a);}
+void free(u8* a) {free((void *)a);}
+void free(u8** a) {free((void *)a);}
+void free(u8*** a) {free((void *)a);}
+void free(u8**** a) {free((void *)a);}
+void free(u8***** a) {free((void *)a);}
+void free(u8****** a) {free((void *)a);}
+void free(i16* a) {free((void *)a);}
+void free(i16** a) {free((void *)a);}
+void free(i16*** a) {free((void *)a);}
+void free(i16**** a) {free((void *)a);}
+void free(i16***** a) {free((void *)a);}
+void free(i16****** a) {free((void *)a);}
+void free(u16* a) {free((void *)a);}
+void free(u16** a) {free((void *)a);}
+void free(u16*** a) {free((void *)a);}
+void free(u16**** a) {free((void *)a);}
+void free(u16***** a) {free((void *)a);}
+void free(u16****** a) {free((void *)a);}
+void free(i32* a) {free((void *)a);}
+void free(i32** a) {free((void *)a);}
+void free(i32*** a) {free((void *)a);}
+void free(i32**** a) {free((void *)a);}
+void free(i32***** a) {free((void *)a);}
+void free(i32****** a) {free((void *)a);}
+void free(u32* a) {free((void *)a);}
+void free(u32** a) {free((void *)a);}
+void free(u32*** a) {free((void *)a);}
+void free(u32**** a) {free((void *)a);}
+void free(u32***** a) {free((void *)a);}
+void free(u32****** a) {free((void *)a);}
+void free(i64* a) {free((void *)a);}
+void free(i64** a) {free((void *)a);}
+void free(i64*** a) {free((void *)a);}
+void free(i64**** a) {free((void *)a);}
+void free(i64***** a) {free((void *)a);}
+void free(i64****** a) {free((void *)a);}
+void free(u64* a) {free((void *)a);}
+void free(u64** a) {free((void *)a);}
+void free(u64*** a) {free((void *)a);}
+void free(u64**** a) {free((void *)a);}
+void free(u64***** a) {free((void *)a);}
+void free(u64****** a) {free((void *)a);}
+void free(f32* a) {free((void *)a);}
+void free(f32** a) {free((void *)a);}
+void free(f32*** a) {free((void *)a);}
+void free(f32**** a) {free((void *)a);}
+void free(f32***** a) {free((void *)a);}
+void free(f32****** a) {free((void *)a);}
+void free(f64* a) {free((void *)a);}
+void free(f64** a) {free((void *)a);}
+void free(f64*** a) {free((void *)a);}
+void free(f64**** a) {free((void *)a);}
+void free(f64***** a) {free((void *)a);}
+void free(f64****** a) {free((void *)a);}

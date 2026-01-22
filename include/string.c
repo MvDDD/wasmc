@@ -1,7 +1,7 @@
-i32 strlen(i8* ptr){
+i32 strlen(i8* a){
 	i32 count = 0;
-	while (*ptr != 0) {
-		ptr += 1;
+	while (*a != 0) {
+		a += 1;
 		count += 1;
 	}
 	return count;
