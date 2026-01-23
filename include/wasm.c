@@ -1,3 +1,5 @@
+
+
 f32 __isNaN32__;
 f64 __isNaN64__;
 inline native f32 *(f32 a, f32 b) { a;b;f32.mul; }
@@ -2256,7 +2258,7 @@ inline native i32 !=(void****** a, void****** b) { a;b;i32.neq; }
 inline native i32 %(i32 a, i32 b) { a;b;i32.rem_s; }
 inline native i32 &&(f32 a, f32 b) { a;f32.const 0;f32.ne;if i32;b;f32.const 0;f32.ne;else;i32.const 0;end; }
 inline native i32 &&(f64 a, f64 b) { a;f64.const 0;f64.ne;if i32;b;f64.const 0;f64.ne;else;i32.const 0;end; }
-inline native i32 &&(i32 a, i32 b) { a;i32.const 0;i32.ne;if i32;b;i32.const 0;i32.ne;else;i32.const 0;end; }
+
 inline native i32 &&(i64 a, i64 b) { a;i64.const 0;i64.ne;if i32;b;i64.const 0;i64.ne;else;i32.const 0;end; }
 inline native i32 &(i32 a, i32 b) { a;b;i32.and; }
 inline native i32 *(i16 a, i32 b) { a;b;i32.mul; }
@@ -3292,6 +3294,12 @@ inline native i32 cast_i32(u8*** a) { a; }
 inline native i32 cast_i32(u8**** a) { a; }
 inline native i32 cast_i32(u8***** a) { a; }
 inline native i32 cast_i32(u8****** a) { a; }
+inline native i32 cast_i32(void* a) { a; }
+inline native i32 cast_i32(void** a) { a; }
+inline native i32 cast_i32(void*** a) { a; }
+inline native i32 cast_i32(void**** a) { a; }
+inline native i32 cast_i32(void***** a) { a; }
+inline native i32 cast_i32(void****** a) { a; }
 inline native i32 isNaN(f32 a) { a;global.set __isNaN32__;global.get __isNaN32__;get __isNaN32__;f32.ne; }
 inline native i32 isNaN(f64 a) { a;a;f64.ne; }
 inline native i32 memory_grow(i32 a) { a;memory.grow 0; }
@@ -8090,14 +8098,14 @@ inline native void set(void****** a, void** b){ a;b;i32.store; }
 inline native void set(void****** a, void*** b){ a;b;i32.store; }
 inline native void set(void****** a, void**** b){ a;b;i32.store; }
 inline native void set(void****** a, void***** b){ a;b;i32.store; }
-inline native void* !=(void *a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
-inline native void* !=(void *a, i32 b){ a;b;i32.eq;i32.eqz; }
-inline native void* !=(void *a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
-inline native void* !=(void *a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
-inline native void* !=(void *a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
-inline native void* !=(void *a, u32 b){ a;b;i32.eq;i32.eqz; }
-inline native void* !=(void *a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
-inline native void* !=(void *a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void *a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native i32 !=(void *a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void *a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native i32 !=(void *a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native i32 !=(void *a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void *a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void *a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native i32 !=(void *a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
 inline native void* *(void** a){ a;i32.load; }
 inline native void* *(void*** a){ a;i32.load; }
 inline native void* *(void**** a){ a;i32.load; }
@@ -8115,6 +8123,22 @@ inline native void* +(void *a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.add; }
 inline native void* +(void *a, u32 b){ a;b;i32.add; }
 inline native void* +(void *a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
 inline native void* +(void *a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void* +(void* a, i16 b) { a;b;i32.extend16_s;i32.add; }
+inline native void* +(void* a, i32 b) { a;b;i32.add; }
+inline native void* +(void* a, i64 b) { a;b;i64.extend_i32_s;i32.add; }
+inline native void* +(void* a, i8 b) { a;b;i32.extend8_s;i32.add; }
+inline native void* +(void* a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void* +(void* a, u32 b) { a;b;i32.add; }
+inline native void* +(void* a, u64 b) { a;b;i64.extend_i32_u;i32.add; }
+inline native void* +(void* a, u8 b) { a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void* -(void* a, i16 b) { a;b;i32.extend16_s;i32.sub; }
+inline native void* -(void* a, i32 b) { a;b;i32.sub; }
+inline native void* -(void* a, i64 b) { a;b;i64.extend_i32_s;i32.sub; }
+inline native void* -(void* a, i8 b) { a;b;i32.extend8_s;i32.sub; }
+inline native void* -(void* a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.sub; }
+inline native void* -(void* a, u32 b) { a;b;i32.sub; }
+inline native void* -(void* a, u64 b) { a;b;i64.extend_i32_u;i32.sub; }
+inline native void* -(void* a, u8 b) { a;b;i32.const 0xff;i32.and;i32.sub; }
 inline native void* ==(void *a, i16 b){ a;b;i32.extend16_s;i32.eq; }
 inline native void* ==(void *a, i32 b){ a;b;i32.eq; }
 inline native void* ==(void *a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
@@ -8189,14 +8213,14 @@ inline native void* cast_void*(void*** a){ a; }
 inline native void* cast_void*(void**** a){ a; }
 inline native void* cast_void*(void***** a){ a; }
 inline native void* cast_void*(void****** a){ a; }
-inline native void** !=(void **a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
-inline native void** !=(void **a, i32 b){ a;b;i32.eq;i32.eqz; }
-inline native void** !=(void **a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
-inline native void** !=(void **a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
-inline native void** !=(void **a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
-inline native void** !=(void **a, u32 b){ a;b;i32.eq;i32.eqz; }
-inline native void** !=(void **a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
-inline native void** !=(void **a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void **a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native i32 !=(void **a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void **a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native i32 !=(void **a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native i32 !=(void **a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void **a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void **a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native i32 !=(void **a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
 inline native void** *(void** a){ a;i32.load; }
 inline native void** *(void*** a){ a;i32.load; }
 inline native void** *(void**** a){ a;i32.load; }
@@ -8214,6 +8238,22 @@ inline native void** +(void **a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.add; }
 inline native void** +(void **a, u32 b){ a;b;i32.add; }
 inline native void** +(void **a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
 inline native void** +(void **a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void** +(void** a, i16 b) { a;b;i32.extend16_s;i32.add; }
+inline native void** +(void** a, i32 b) { a;b;i32.add; }
+inline native void** +(void** a, i64 b) { a;b;i64.extend_i32_s;i32.add; }
+inline native void** +(void** a, i8 b) { a;b;i32.extend8_s;i32.add; }
+inline native void** +(void** a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void** +(void** a, u32 b) { a;b;i32.add; }
+inline native void** +(void** a, u64 b) { a;b;i64.extend_i32_u;i32.add; }
+inline native void** +(void** a, u8 b) { a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void** -(void** a, i16 b) { a;b;i32.extend16_s;i32.sub; }
+inline native void** -(void** a, i32 b) { a;b;i32.sub; }
+inline native void** -(void** a, i64 b) { a;b;i64.extend_i32_s;i32.sub; }
+inline native void** -(void** a, i8 b) { a;b;i32.extend8_s;i32.sub; }
+inline native void** -(void** a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.sub; }
+inline native void** -(void** a, u32 b) { a;b;i32.sub; }
+inline native void** -(void** a, u64 b) { a;b;i64.extend_i32_u;i32.sub; }
+inline native void** -(void** a, u8 b) { a;b;i32.const 0xff;i32.and;i32.sub; }
 inline native void** ==(void **a, i16 b){ a;b;i32.extend16_s;i32.eq; }
 inline native void** ==(void **a, i32 b){ a;b;i32.eq; }
 inline native void** ==(void **a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
@@ -8238,14 +8278,14 @@ inline native void** cast_void**(void*** a){ a; }
 inline native void** cast_void**(void**** a){ a; }
 inline native void** cast_void**(void***** a){ a; }
 inline native void** cast_void**(void****** a){ a; }
-inline native void*** !=(void ***a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
-inline native void*** !=(void ***a, i32 b){ a;b;i32.eq;i32.eqz; }
-inline native void*** !=(void ***a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
-inline native void*** !=(void ***a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
-inline native void*** !=(void ***a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
-inline native void*** !=(void ***a, u32 b){ a;b;i32.eq;i32.eqz; }
-inline native void*** !=(void ***a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
-inline native void*** !=(void ***a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void ***a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native i32 !=(void ***a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void ***a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native i32 !=(void ***a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native i32 !=(void ***a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void ***a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void ***a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native i32 !=(void ***a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
 inline native void*** *(void** a){ a;i32.load; }
 inline native void*** *(void*** a){ a;i32.load; }
 inline native void*** *(void**** a){ a;i32.load; }
@@ -8263,6 +8303,22 @@ inline native void*** +(void ***a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.add;
 inline native void*** +(void ***a, u32 b){ a;b;i32.add; }
 inline native void*** +(void ***a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
 inline native void*** +(void ***a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void*** +(void*** a, i16 b) { a;b;i32.extend16_s;i32.add; }
+inline native void*** +(void*** a, i32 b) { a;b;i32.add; }
+inline native void*** +(void*** a, i64 b) { a;b;i64.extend_i32_s;i32.add; }
+inline native void*** +(void*** a, i8 b) { a;b;i32.extend8_s;i32.add; }
+inline native void*** +(void*** a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void*** +(void*** a, u32 b) { a;b;i32.add; }
+inline native void*** +(void*** a, u64 b) { a;b;i64.extend_i32_u;i32.add; }
+inline native void*** +(void*** a, u8 b) { a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void*** -(void*** a, i16 b) { a;b;i32.extend16_s;i32.sub; }
+inline native void*** -(void*** a, i32 b) { a;b;i32.sub; }
+inline native void*** -(void*** a, i64 b) { a;b;i64.extend_i32_s;i32.sub; }
+inline native void*** -(void*** a, i8 b) { a;b;i32.extend8_s;i32.sub; }
+inline native void*** -(void*** a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.sub; }
+inline native void*** -(void*** a, u32 b) { a;b;i32.sub; }
+inline native void*** -(void*** a, u64 b) { a;b;i64.extend_i32_u;i32.sub; }
+inline native void*** -(void*** a, u8 b) { a;b;i32.const 0xff;i32.and;i32.sub; }
 inline native void*** ==(void ***a, i16 b){ a;b;i32.extend16_s;i32.eq; }
 inline native void*** ==(void ***a, i32 b){ a;b;i32.eq; }
 inline native void*** ==(void ***a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
@@ -8287,14 +8343,14 @@ inline native void*** cast_void***(void*** a){ a; }
 inline native void*** cast_void***(void**** a){ a; }
 inline native void*** cast_void***(void***** a){ a; }
 inline native void*** cast_void***(void****** a){ a; }
-inline native void**** !=(void ****a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
-inline native void**** !=(void ****a, i32 b){ a;b;i32.eq;i32.eqz; }
-inline native void**** !=(void ****a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
-inline native void**** !=(void ****a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
-inline native void**** !=(void ****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
-inline native void**** !=(void ****a, u32 b){ a;b;i32.eq;i32.eqz; }
-inline native void**** !=(void ****a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
-inline native void**** !=(void ****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void ****a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native i32 !=(void ****a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void ****a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native i32 !=(void ****a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native i32 !=(void ****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void ****a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void ****a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native i32 !=(void ****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
 inline native void**** *(void** a){ a;i32.load; }
 inline native void**** *(void*** a){ a;i32.load; }
 inline native void**** *(void**** a){ a;i32.load; }
@@ -8312,6 +8368,22 @@ inline native void**** +(void ****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.ad
 inline native void**** +(void ****a, u32 b){ a;b;i32.add; }
 inline native void**** +(void ****a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
 inline native void**** +(void ****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void**** +(void**** a, i16 b) { a;b;i32.extend16_s;i32.add; }
+inline native void**** +(void**** a, i32 b) { a;b;i32.add; }
+inline native void**** +(void**** a, i64 b) { a;b;i64.extend_i32_s;i32.add; }
+inline native void**** +(void**** a, i8 b) { a;b;i32.extend8_s;i32.add; }
+inline native void**** +(void**** a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void**** +(void**** a, u32 b) { a;b;i32.add; }
+inline native void**** +(void**** a, u64 b) { a;b;i64.extend_i32_u;i32.add; }
+inline native void**** +(void**** a, u8 b) { a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void**** -(void**** a, i16 b) { a;b;i32.extend16_s;i32.sub; }
+inline native void**** -(void**** a, i32 b) { a;b;i32.sub; }
+inline native void**** -(void**** a, i64 b) { a;b;i64.extend_i32_s;i32.sub; }
+inline native void**** -(void**** a, i8 b) { a;b;i32.extend8_s;i32.sub; }
+inline native void**** -(void**** a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.sub; }
+inline native void**** -(void**** a, u32 b) { a;b;i32.sub; }
+inline native void**** -(void**** a, u64 b) { a;b;i64.extend_i32_u;i32.sub; }
+inline native void**** -(void**** a, u8 b) { a;b;i32.const 0xff;i32.and;i32.sub; }
 inline native void**** ==(void ****a, i16 b){ a;b;i32.extend16_s;i32.eq; }
 inline native void**** ==(void ****a, i32 b){ a;b;i32.eq; }
 inline native void**** ==(void ****a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
@@ -8336,14 +8408,14 @@ inline native void**** cast_void****(void*** a){ a; }
 inline native void**** cast_void****(void**** a){ a; }
 inline native void**** cast_void****(void***** a){ a; }
 inline native void**** cast_void****(void****** a){ a; }
-inline native void***** !=(void *****a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
-inline native void***** !=(void *****a, i32 b){ a;b;i32.eq;i32.eqz; }
-inline native void***** !=(void *****a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
-inline native void***** !=(void *****a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
-inline native void***** !=(void *****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
-inline native void***** !=(void *****a, u32 b){ a;b;i32.eq;i32.eqz; }
-inline native void***** !=(void *****a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
-inline native void***** !=(void *****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void *****a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native i32 !=(void *****a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void *****a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native i32 !=(void *****a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native i32 !=(void *****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void *****a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void *****a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native i32 !=(void *****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
 inline native void***** *(void** a){ a;i32.load; }
 inline native void***** *(void*** a){ a;i32.load; }
 inline native void***** *(void**** a){ a;i32.load; }
@@ -8361,6 +8433,22 @@ inline native void***** +(void *****a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.
 inline native void***** +(void *****a, u32 b){ a;b;i32.add; }
 inline native void***** +(void *****a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
 inline native void***** +(void *****a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void***** +(void***** a, i16 b) { a;b;i32.extend16_s;i32.add; }
+inline native void***** +(void***** a, i32 b) { a;b;i32.add; }
+inline native void***** +(void***** a, i64 b) { a;b;i64.extend_i32_s;i32.add; }
+inline native void***** +(void***** a, i8 b) { a;b;i32.extend8_s;i32.add; }
+inline native void***** +(void***** a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void***** +(void***** a, u32 b) { a;b;i32.add; }
+inline native void***** +(void***** a, u64 b) { a;b;i64.extend_i32_u;i32.add; }
+inline native void***** +(void***** a, u8 b) { a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void***** -(void***** a, i16 b) { a;b;i32.extend16_s;i32.sub; }
+inline native void***** -(void***** a, i32 b) { a;b;i32.sub; }
+inline native void***** -(void***** a, i64 b) { a;b;i64.extend_i32_s;i32.sub; }
+inline native void***** -(void***** a, i8 b) { a;b;i32.extend8_s;i32.sub; }
+inline native void***** -(void***** a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.sub; }
+inline native void***** -(void***** a, u32 b) { a;b;i32.sub; }
+inline native void***** -(void***** a, u64 b) { a;b;i64.extend_i32_u;i32.sub; }
+inline native void***** -(void***** a, u8 b) { a;b;i32.const 0xff;i32.and;i32.sub; }
 inline native void***** ==(void *****a, i16 b){ a;b;i32.extend16_s;i32.eq; }
 inline native void***** ==(void *****a, i32 b){ a;b;i32.eq; }
 inline native void***** ==(void *****a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
@@ -8385,14 +8473,14 @@ inline native void***** cast_void*****(void*** a){ a; }
 inline native void***** cast_void*****(void**** a){ a; }
 inline native void***** cast_void*****(void***** a){ a; }
 inline native void***** cast_void*****(void****** a){ a; }
-inline native void****** !=(void ******a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
-inline native void****** !=(void ******a, i32 b){ a;b;i32.eq;i32.eqz; }
-inline native void****** !=(void ******a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
-inline native void****** !=(void ******a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
-inline native void****** !=(void ******a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
-inline native void****** !=(void ******a, u32 b){ a;b;i32.eq;i32.eqz; }
-inline native void****** !=(void ******a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
-inline native void****** !=(void ******a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void ******a, i16 b){ a;b;i32.extend16_s;i32.eq;i32.eqz; }
+inline native i32 !=(void ******a, i32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void ******a, i64 b){ a;b;i64.extend_i32_s;i32.eq;i32.eqz; }
+inline native i32 !=(void ******a, i8 b){ a;b;i32.extend8_s;i32.eq;i32.eqz; }
+inline native i32 !=(void ******a, u16 b){ a;b;i32.const 0xffff;i32.and;i32.eq;i32.eqz; }
+inline native i32 !=(void ******a, u32 b){ a;b;i32.eq;i32.eqz; }
+inline native i32 !=(void ******a, u64 b){ a;b;i64.extend_i32_u;i32.eq;i32.eqz; }
+inline native i32 !=(void ******a, u8 b){ a;b;i32.const 0xff;i32.and;i32.eq;i32.eqz; }
 inline native void****** +(void ******a, f32 b){ a;b;f32.convert_i32_s;i32.add; }
 inline native void****** +(void ******a, f64 b){ a;b;f64.convert_i32_s;i32.add; }
 inline native void****** +(void ******a, i16 b){ a;b;i32.extend16_s;i32.add; }
@@ -8405,6 +8493,22 @@ inline native void****** +(void ******a, u16 b){ a;b;i32.const 0xffff;i32.and;i3
 inline native void****** +(void ******a, u32 b){ a;b;i32.add; }
 inline native void****** +(void ******a, u64 b){ a;b;i64.extend_i32_u;i32.add; }
 inline native void****** +(void ******a, u8 b){ a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void****** +(void****** a, i16 b) { a;b;i32.extend16_s;i32.add; }
+inline native void****** +(void****** a, i32 b) { a;b;i32.add; }
+inline native void****** +(void****** a, i64 b) { a;b;i64.extend_i32_s;i32.add; }
+inline native void****** +(void****** a, i8 b) { a;b;i32.extend8_s;i32.add; }
+inline native void****** +(void****** a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.add; }
+inline native void****** +(void****** a, u32 b) { a;b;i32.add; }
+inline native void****** +(void****** a, u64 b) { a;b;i64.extend_i32_u;i32.add; }
+inline native void****** +(void****** a, u8 b) { a;b;i32.const 0xff;i32.and;i32.add; }
+inline native void****** -(void****** a, i16 b) { a;b;i32.extend16_s;i32.sub; }
+inline native void****** -(void****** a, i32 b) { a;b;i32.sub; }
+inline native void****** -(void****** a, i64 b) { a;b;i64.extend_i32_s;i32.sub; }
+inline native void****** -(void****** a, i8 b) { a;b;i32.extend8_s;i32.sub; }
+inline native void****** -(void****** a, u16 b) { a;b;i32.const 0xffff;i32.and;i32.sub; }
+inline native void****** -(void****** a, u32 b) { a;b;i32.sub; }
+inline native void****** -(void****** a, u64 b) { a;b;i64.extend_i32_u;i32.sub; }
+inline native void****** -(void****** a, u8 b) { a;b;i32.const 0xff;i32.and;i32.sub; }
 inline native void****** ==(void ******a, i16 b){ a;b;i32.extend16_s;i32.eq; }
 inline native void****** ==(void ******a, i32 b){ a;b;i32.eq; }
 inline native void****** ==(void ******a, i64 b){ a;b;i64.extend_i32_s;i32.eq; }
