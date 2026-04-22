@@ -30,7 +30,7 @@ class StringInterner {
 			
 			for (let i = 0; i < this.baseMap.length; i++) {
 				if (this.baseMap[i].endsWith(str)) {
-					const offset = this.baseMap[i].indexOf(str);
+					const offset = this.baseMap[i].length - str.length;
 					this.offsetMap[str] = { origin: i, offset };
 					solved = true;
 					break;
